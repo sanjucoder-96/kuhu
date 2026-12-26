@@ -1,0 +1,18 @@
+# https for Kuhu.  Caddy fetches the certificate for this name and sends http visitors to https.
+{
+	admin off
+}
+
+{$KUHU_DOMAIN} {
+	{$KUHU_TLS}
+	encode zstd gzip
+	# a minute of speech is just under 2 MB; nothing Kuhu accepts is larger
+	request_body {
+		max_size 2MB
+	}
+	reverse_proxy {$KUHU_UPSTREAM:kuhu:8000} {
+		# Caddy sets X-Forwarded-For and X-Forwarded-Proto itself and drops what a visitor sent
+		flush_interval -1
+	}
+	header -Server
+}

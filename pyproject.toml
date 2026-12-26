@@ -1,0 +1,17 @@
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 180
+
+[tool.ruff.lint]
+# plain mistakes (E, F), likely bugs (B), order of imports (I), security (S)
+select = ["E4", "E7", "E9", "F", "B", "I", "S"]
+ignore = ["S311"]  # chance is used for exercises, waiting times and made-up people; keys and codes come from ``secrets``
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S"]  # tests assert, start programs and use known secrets on purpose
+"bench/**" = ["S101", "S603", "S607", "S310", "S314"]  # run by hand on the developer's own machine
+"scripts/**" = ["S603", "S607"]
+"deploy/**" = ["S310"]

@@ -1,0 +1,287 @@
+{
+ "name": "patients-mdvr",
+ "evidence": "patients",
+ "about": "MDVR-KCL: People with early to advanced Parkinson's and controls in London, reading and talking on a phone (Moto G4), English.",
+ "limits": [
+  "Recordings made once, by other people, for another purpose. They cannot show change over time or any effect of practice.",
+  "Noise and the 6 dB change were added by computer.",
+  "Group differences are described, not used: they are not a test for an illness.",
+  "The first 20 seconds of each call are left out: they are about 15 dB quieter, so the task had not begun.",
+  "One limit in Kuhu was adjusted on the speakers with odd numbers. How often it answers, agrees and errs is reported for the even ones."
+ ],
+ "sets": [
+  {
+   "name": "MDVR-KCL",
+   "licence": "CC BY 4.0",
+   "source": "https://zenodo.org/records/2867216"
+  }
+ ],
+ "differences": [
+  {
+   "measure": "pitch_sd_st",
+   "task": "reading",
+   "patients": 16,
+   "controls": 21,
+   "patient_median": 2.224,
+   "control_median": 2.453,
+   "patient_above_control": 0.339,
+   "interval_95": [
+    0.164,
+    0.527
+   ]
+  },
+  {
+   "measure": "pause_share",
+   "task": "reading",
+   "patients": 15,
+   "controls": 21,
+   "patient_median": 0.215,
+   "control_median": 0.154,
+   "patient_above_control": 0.771,
+   "interval_95": [
+    0.6,
+    0.914
+   ]
+  },
+  {
+   "measure": "longest_pause_s",
+   "task": "reading",
+   "patients": 15,
+   "controls": 21,
+   "patient_median": 1.055,
+   "control_median": 0.84,
+   "patient_above_control": 0.776,
+   "interval_95": [
+    0.603,
+    0.911
+   ]
+  },
+  {
+   "measure": "pitch_sd_st",
+   "task": "talk",
+   "patients": 15,
+   "controls": 21,
+   "patient_median": 2.619,
+   "control_median": 2.864,
+   "patient_above_control": 0.321,
+   "interval_95": [
+    0.146,
+    0.511
+   ]
+  },
+  {
+   "measure": "pause_share",
+   "task": "talk",
+   "patients": 14,
+   "controls": 21,
+   "patient_median": 0.291,
+   "control_median": 0.199,
+   "patient_above_control": 0.653,
+   "interval_95": [
+    0.459,
+    0.84
+   ]
+  },
+  {
+   "measure": "longest_pause_s",
+   "task": "talk",
+   "patients": 14,
+   "controls": 21,
+   "patient_median": 1.775,
+   "control_median": 1.04,
+   "patient_above_control": 0.599,
+   "interval_95": [
+    0.395,
+    0.799
+   ]
+  }
+ ],
+ "pieces_as_days": [
+  {
+   "measure": "loudness_db",
+   "true_change_db": 0,
+   "recordings": 7,
+   "said_changed": 0,
+   "days_median": 12,
+   "days_most": 14
+  },
+  {
+   "measure": "pitch_sd_st",
+   "true_change_db": 0,
+   "recordings": 5,
+   "said_changed": 0,
+   "days_median": 12,
+   "days_most": 14
+  },
+  {
+   "measure": "pause_share",
+   "true_change_db": 0,
+   "recordings": 5,
+   "said_changed": 0,
+   "days_median": 12,
+   "days_most": 14
+  },
+  {
+   "measure": "loudness_db",
+   "true_change_db": 5,
+   "recordings": 7,
+   "said_changed": 6,
+   "days_median": 12,
+   "days_most": 14
+  },
+  {
+   "measure": "loudness_db",
+   "true_change_db": 3,
+   "recordings": 7,
+   "said_changed": 2,
+   "days_median": 12,
+   "days_most": 14
+  }
+ ],
+ "rows": [
+  {
+   "group": "parkinson",
+   "speakers": 10,
+   "pieces": 109,
+   "voice_above_room_db": 33.2,
+   "answered": {
+    "loudness_db": 1.0,
+    "pitch_sd_st": 0.936,
+    "pause_share": 0.936
+   },
+   "why_not": {
+    "sudden_noise": 4,
+    "other_voice": 3
+   },
+   "known_change": {
+    "n": 330,
+    "right": 0.415,
+    "refused": 0.561,
+    "wrong_unwarned": 0.024,
+    "median_error_db": 0.2
+   },
+   "within_a_recording": {
+    "reading": {
+     "loudness_db": {
+      "recordings": 15,
+      "sd": 1.409,
+      "middle": 1.296,
+      "p90": 1.858
+     },
+     "pitch_sd_st": {
+      "recordings": 16,
+      "sd": 0.835,
+      "middle": 0.37,
+      "p90": 1.474
+     },
+     "pause_share": {
+      "recordings": 14,
+      "sd": 0.1,
+      "middle": 0.084,
+      "p90": 0.162
+     }
+    },
+    "talk": {
+     "loudness_db": {
+      "recordings": 14,
+      "sd": 1.696,
+      "middle": 1.627,
+      "p90": 1.951
+     },
+     "pitch_sd_st": {
+      "recordings": 14,
+      "sd": 1.31,
+      "middle": 0.809,
+      "p90": 1.926
+     },
+     "pause_share": {
+      "recordings": 14,
+      "sd": 0.222,
+      "middle": 0.199,
+      "p90": 0.292
+     }
+    }
+   }
+  },
+  {
+   "group": "control",
+   "speakers": 9,
+   "pieces": 108,
+   "voice_above_room_db": 30.6,
+   "answered": {
+    "loudness_db": 0.972,
+    "pitch_sd_st": 0.917,
+    "pause_share": 0.889
+   },
+   "why_not": {
+    "noisy": 6,
+    "other_voice": 6,
+    "very_noisy": 2,
+    "sudden_noise": 1
+   },
+   "known_change": {
+    "n": 324,
+    "right": 0.41,
+    "refused": 0.574,
+    "wrong_unwarned": 0.015,
+    "median_error_db": 0.24
+   },
+   "within_a_recording": {
+    "reading": {
+     "loudness_db": {
+      "recordings": 21,
+      "sd": 1.464,
+      "middle": 1.195,
+      "p90": 2.023
+     },
+     "pitch_sd_st": {
+      "recordings": 21,
+      "sd": 0.866,
+      "middle": 0.476,
+      "p90": 1.079
+     },
+     "pause_share": {
+      "recordings": 21,
+      "sd": 0.118,
+      "middle": 0.096,
+      "p90": 0.172
+     }
+    },
+    "talk": {
+     "loudness_db": {
+      "recordings": 21,
+      "sd": 2.265,
+      "middle": 1.832,
+      "p90": 3.469
+     },
+     "pitch_sd_st": {
+      "recordings": 21,
+      "sd": 1.336,
+      "middle": 0.845,
+      "p90": 1.997
+     },
+     "pause_share": {
+      "recordings": 20,
+      "sd": 0.202,
+      "middle": 0.169,
+      "p90": 0.29
+     }
+    }
+   }
+  }
+ ],
+ "run": {
+  "command": "python -m bench.patients",
+  "at": "2026-12-25T15:46+00:00",
+  "seconds": 92.9,
+  "python": "3.13.18",
+  "packages": {
+   "numpy": "2.5.5",
+   "praat-parselmouth": "0.4.7",
+   "librosa": "1.1.0",
+   "silero-vad": "6.3",
+   "pyroomacoustics": "0.11.1",
+   "sarvamai": "0.1.52"
+  }
+ }
+}

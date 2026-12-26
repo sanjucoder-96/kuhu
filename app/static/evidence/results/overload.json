@@ -1,0 +1,407 @@
+{
+ "name": "overload",
+ "evidence": "patients",
+ "about": "Clean voices of volunteers and of people with Parkinson's, cut at full scale by computer.",
+ "limits": [
+  "Peaks are cut hard here. Microphones that round them off are a separate, weaker spot (see the microphones section)."
+ ],
+ "sets": [
+  {
+   "name": "FLEURS, development part",
+   "licence": "CC BY 4.0",
+   "source": "https://storage.googleapis.com/xtreme_translations/FLEURS102/{lang}.tar.gz"
+  },
+  {
+   "name": "MDVR-KCL",
+   "licence": "CC BY 4.0",
+   "source": "https://zenodo.org/records/2867216"
+  },
+  {
+   "name": "AVID",
+   "licence": "CC BY 4.0",
+   "source": "https://zenodo.org/records/10524873"
+  }
+ ],
+ "held_out": {
+  "voices": 104,
+  "table": [
+   {
+    "from": 0,
+    "to": 0.0001,
+    "n": 71,
+    "loudness_middle_db": 0.01,
+    "loudness_p99_db": 0.04,
+    "loudness_worst_db": 0.04,
+    "balance_p95_db": 0.08,
+    "balance_worst_db": 0.1
+   },
+   {
+    "from": 0.0001,
+    "to": 0.0005,
+    "n": 166,
+    "loudness_middle_db": 0.01,
+    "loudness_p99_db": 0.09,
+    "loudness_worst_db": 0.11,
+    "balance_p95_db": 0.22,
+    "balance_worst_db": 0.43
+   },
+   {
+    "from": 0.0005,
+    "to": 0.001,
+    "n": 76,
+    "loudness_middle_db": -0.0,
+    "loudness_p99_db": 0.14,
+    "loudness_worst_db": 0.28,
+    "balance_p95_db": 0.55,
+    "balance_worst_db": 0.76
+   },
+   {
+    "from": 0.001,
+    "to": 0.003,
+    "n": 163,
+    "loudness_middle_db": -0.04,
+    "loudness_p99_db": 0.35,
+    "loudness_worst_db": 0.57,
+    "balance_p95_db": 0.7,
+    "balance_worst_db": 1.25
+   },
+   {
+    "from": 0.003,
+    "to": 0.005,
+    "n": 98,
+    "loudness_middle_db": -0.11,
+    "loudness_p99_db": 1.09,
+    "loudness_worst_db": 1.11,
+    "balance_p95_db": 1.0,
+    "balance_worst_db": 2.03
+   },
+   {
+    "from": 0.005,
+    "to": 0.01,
+    "n": 128,
+    "loudness_middle_db": -0.29,
+    "loudness_p99_db": 1.89,
+    "loudness_worst_db": 2.08,
+    "balance_p95_db": 1.01,
+    "balance_worst_db": 1.35
+   },
+   {
+    "from": 0.01,
+    "to": 0.02,
+    "n": 132,
+    "loudness_middle_db": -0.51,
+    "loudness_p99_db": 2.54,
+    "loudness_worst_db": 2.82,
+    "balance_p95_db": 1.29,
+    "balance_worst_db": 1.71
+   },
+   {
+    "from": 0.02,
+    "to": 0.05,
+    "n": 118,
+    "loudness_middle_db": -1.0,
+    "loudness_p99_db": 2.23,
+    "loudness_worst_db": 2.56,
+    "balance_p95_db": 1.62,
+    "balance_worst_db": 3.03
+   },
+   {
+    "from": 0.05,
+    "to": 1,
+    "n": 18,
+    "loudness_middle_db": -1.78,
+    "loudness_p99_db": 2.99,
+    "loudness_worst_db": 3.11,
+    "balance_p95_db": 2.85,
+    "balance_worst_db": 3.03
+   }
+  ],
+  "limits": [
+   {
+    "limit": 0.0005,
+    "n": 970,
+    "kept": 0.244,
+    "kept_but_wrong_by_more_than_1_db": 0.0,
+    "worst_kept_db": 0.11,
+    "refused_although_right": 0.645
+   },
+   {
+    "limit": 0.001,
+    "n": 970,
+    "kept": 0.323,
+    "kept_but_wrong_by_more_than_1_db": 0.0,
+    "worst_kept_db": 0.28,
+    "refused_although_right": 0.567
+   },
+   {
+    "limit": 0.003,
+    "n": 970,
+    "kept": 0.491,
+    "kept_but_wrong_by_more_than_1_db": 0.0,
+    "worst_kept_db": 0.57,
+    "refused_although_right": 0.399
+   },
+   {
+    "limit": 0.005,
+    "n": 970,
+    "kept": 0.592,
+    "kept_but_wrong_by_more_than_1_db": 0.0021,
+    "worst_kept_db": 1.11,
+    "refused_although_right": 0.3
+   },
+   {
+    "limit": 0.01,
+    "n": 970,
+    "kept": 0.724,
+    "kept_but_wrong_by_more_than_1_db": 0.0124,
+    "worst_kept_db": 2.08,
+    "refused_although_right": 0.178
+   }
+  ]
+ },
+ "tuning": {
+  "voices": 52,
+  "table": [
+   {
+    "from": 0,
+    "to": 0.0001,
+    "n": 47,
+    "loudness_middle_db": 0.01,
+    "loudness_p99_db": 0.07,
+    "loudness_worst_db": 0.07,
+    "balance_p95_db": 0.08,
+    "balance_worst_db": 0.1
+   },
+   {
+    "from": 0.0001,
+    "to": 0.0005,
+    "n": 111,
+    "loudness_middle_db": 0.01,
+    "loudness_p99_db": 0.08,
+    "loudness_worst_db": 0.1,
+    "balance_p95_db": 0.21,
+    "balance_worst_db": 0.44
+   },
+   {
+    "from": 0.0005,
+    "to": 0.001,
+    "n": 51,
+    "loudness_middle_db": 0.0,
+    "loudness_p99_db": 0.1,
+    "loudness_worst_db": 0.1,
+    "balance_p95_db": 0.39,
+    "balance_worst_db": 0.7
+   },
+   {
+    "from": 0.001,
+    "to": 0.003,
+    "n": 112,
+    "loudness_middle_db": -0.04,
+    "loudness_p99_db": 0.32,
+    "loudness_worst_db": 0.7,
+    "balance_p95_db": 0.78,
+    "balance_worst_db": 1.68
+   },
+   {
+    "from": 0.003,
+    "to": 0.005,
+    "n": 56,
+    "loudness_middle_db": -0.12,
+    "loudness_p99_db": 0.79,
+    "loudness_worst_db": 0.82,
+    "balance_p95_db": 1.1,
+    "balance_worst_db": 1.76
+   },
+   {
+    "from": 0.005,
+    "to": 0.01,
+    "n": 100,
+    "loudness_middle_db": -0.28,
+    "loudness_p99_db": 1.65,
+    "loudness_worst_db": 2.68,
+    "balance_p95_db": 1.4,
+    "balance_worst_db": 2.69
+   },
+   {
+    "from": 0.01,
+    "to": 0.02,
+    "n": 88,
+    "loudness_middle_db": -0.7,
+    "loudness_p99_db": 2.37,
+    "loudness_worst_db": 2.65,
+    "balance_p95_db": 1.6,
+    "balance_worst_db": 3.44
+   },
+   {
+    "from": 0.02,
+    "to": 0.05,
+    "n": 87,
+    "loudness_middle_db": -1.21,
+    "loudness_p99_db": 2.42,
+    "loudness_worst_db": 3.03,
+    "balance_p95_db": 2.83,
+    "balance_worst_db": 4.38
+   },
+   {
+    "from": 0.05,
+    "to": 1,
+    "n": 18,
+    "loudness_middle_db": -1.88,
+    "loudness_p99_db": 2.69,
+    "loudness_worst_db": 2.7,
+    "balance_p95_db": 4.03,
+    "balance_worst_db": 4.11
+   }
+  ],
+  "limits": [
+   {
+    "limit": 0.0005,
+    "n": 670,
+    "kept": 0.236,
+    "kept_but_wrong_by_more_than_1_db": 0.0,
+    "worst_kept_db": 0.1,
+    "refused_although_right": 0.616
+   },
+   {
+    "limit": 0.001,
+    "n": 670,
+    "kept": 0.312,
+    "kept_but_wrong_by_more_than_1_db": 0.0,
+    "worst_kept_db": 0.1,
+    "refused_although_right": 0.54
+   },
+   {
+    "limit": 0.003,
+    "n": 670,
+    "kept": 0.479,
+    "kept_but_wrong_by_more_than_1_db": 0.0,
+    "worst_kept_db": 0.7,
+    "refused_although_right": 0.373
+   },
+   {
+    "limit": 0.005,
+    "n": 670,
+    "kept": 0.563,
+    "kept_but_wrong_by_more_than_1_db": 0.0,
+    "worst_kept_db": 0.82,
+    "refused_although_right": 0.29
+   },
+   {
+    "limit": 0.01,
+    "n": 670,
+    "kept": 0.712,
+    "kept_but_wrong_by_more_than_1_db": 0.0075,
+    "worst_kept_db": 2.68,
+    "refused_although_right": 0.148
+   }
+  ]
+ },
+ "used": 0.003,
+ "before": 0.0005,
+ "rows": [
+  {
+   "from": 0,
+   "to": 0.0001,
+   "n": 71,
+   "loudness_middle_db": 0.01,
+   "loudness_p99_db": 0.04,
+   "loudness_worst_db": 0.04,
+   "balance_p95_db": 0.08,
+   "balance_worst_db": 0.1
+  },
+  {
+   "from": 0.0001,
+   "to": 0.0005,
+   "n": 166,
+   "loudness_middle_db": 0.01,
+   "loudness_p99_db": 0.09,
+   "loudness_worst_db": 0.11,
+   "balance_p95_db": 0.22,
+   "balance_worst_db": 0.43
+  },
+  {
+   "from": 0.0005,
+   "to": 0.001,
+   "n": 76,
+   "loudness_middle_db": -0.0,
+   "loudness_p99_db": 0.14,
+   "loudness_worst_db": 0.28,
+   "balance_p95_db": 0.55,
+   "balance_worst_db": 0.76
+  },
+  {
+   "from": 0.001,
+   "to": 0.003,
+   "n": 163,
+   "loudness_middle_db": -0.04,
+   "loudness_p99_db": 0.35,
+   "loudness_worst_db": 0.57,
+   "balance_p95_db": 0.7,
+   "balance_worst_db": 1.25
+  },
+  {
+   "from": 0.003,
+   "to": 0.005,
+   "n": 98,
+   "loudness_middle_db": -0.11,
+   "loudness_p99_db": 1.09,
+   "loudness_worst_db": 1.11,
+   "balance_p95_db": 1.0,
+   "balance_worst_db": 2.03
+  },
+  {
+   "from": 0.005,
+   "to": 0.01,
+   "n": 128,
+   "loudness_middle_db": -0.29,
+   "loudness_p99_db": 1.89,
+   "loudness_worst_db": 2.08,
+   "balance_p95_db": 1.01,
+   "balance_worst_db": 1.35
+  },
+  {
+   "from": 0.01,
+   "to": 0.02,
+   "n": 132,
+   "loudness_middle_db": -0.51,
+   "loudness_p99_db": 2.54,
+   "loudness_worst_db": 2.82,
+   "balance_p95_db": 1.29,
+   "balance_worst_db": 1.71
+  },
+  {
+   "from": 0.02,
+   "to": 0.05,
+   "n": 118,
+   "loudness_middle_db": -1.0,
+   "loudness_p99_db": 2.23,
+   "loudness_worst_db": 2.56,
+   "balance_p95_db": 1.62,
+   "balance_worst_db": 3.03
+  },
+  {
+   "from": 0.05,
+   "to": 1,
+   "n": 18,
+   "loudness_middle_db": -1.78,
+   "loudness_p99_db": 2.99,
+   "loudness_worst_db": 3.11,
+   "balance_p95_db": 2.85,
+   "balance_worst_db": 3.03
+  }
+ ],
+ "run": {
+  "command": "python -m bench.overload",
+  "at": "2026-12-25T15:42+00:00",
+  "seconds": 55.5,
+  "python": "3.13.18",
+  "packages": {
+   "numpy": "2.5.5",
+   "praat-parselmouth": "0.4.7",
+   "librosa": "1.1.0",
+   "silero-vad": "6.3",
+   "pyroomacoustics": "0.11.1",
+   "sarvamai": "0.1.52"
+  }
+ }
+}

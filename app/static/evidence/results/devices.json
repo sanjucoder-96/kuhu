@@ -1,0 +1,380 @@
+{
+ "name": "devices",
+ "evidence": "volunteers",
+ "about": "42 volunteers' recordings, overloaded and passed through simulated microphones.",
+ "limits": [
+  "Microphones are simple filters, not measurements of real phones."
+ ],
+ "sets": [
+  {
+   "name": "FLEURS, development part",
+   "licence": "CC BY 4.0",
+   "source": "https://storage.googleapis.com/xtreme_translations/FLEURS102/{lang}.tar.gz"
+  }
+ ],
+ "overload": [
+  {
+   "clipping": "hard",
+   "over_full_scale_db": -6,
+   "n": 42,
+   "noticed_by_server": 0.0,
+   "noticed_with_recorder": 0.0,
+   "loudness_error_if_missed": {
+    "n": 41,
+    "median": 0.0,
+    "p95": 0.0,
+    "worst": 0.0
+   },
+   "loudness_error_when_not_noticed": {
+    "n": 41,
+    "median": 0.0,
+    "p95": 0.0,
+    "worst": 0.0
+   }
+  },
+  {
+   "clipping": "hard",
+   "over_full_scale_db": 0,
+   "n": 42,
+   "noticed_by_server": 0.0,
+   "noticed_with_recorder": 0.0,
+   "loudness_error_if_missed": {
+    "n": 41,
+    "median": 0.0,
+    "p95": 0.0,
+    "worst": 0.0
+   },
+   "loudness_error_when_not_noticed": {
+    "n": 41,
+    "median": 0.0,
+    "p95": 0.0,
+    "worst": 0.0
+   }
+  },
+  {
+   "clipping": "hard",
+   "over_full_scale_db": 3,
+   "n": 42,
+   "noticed_by_server": 0.0,
+   "noticed_with_recorder": 0.0,
+   "loudness_error_if_missed": {
+    "n": 41,
+    "median": 0.0039,
+    "p95": 0.0532,
+    "worst": 0.0567
+   },
+   "loudness_error_when_not_noticed": {
+    "n": 41,
+    "median": 0.0039,
+    "p95": 0.0532,
+    "worst": 0.0567
+   }
+  },
+  {
+   "clipping": "hard",
+   "over_full_scale_db": 6,
+   "n": 42,
+   "noticed_by_server": 0.69,
+   "noticed_with_recorder": 0.69,
+   "loudness_error_if_missed": {
+    "n": 41,
+    "median": 0.1798,
+    "p95": 0.4048,
+    "worst": 0.448
+   },
+   "loudness_error_when_not_noticed": {
+    "n": 13,
+    "median": 0.0572,
+    "p95": 0.2042,
+    "worst": 0.2307
+   }
+  },
+  {
+   "clipping": "hard",
+   "over_full_scale_db": 12,
+   "n": 42,
+   "noticed_by_server": 1.0,
+   "noticed_with_recorder": 1.0,
+   "loudness_error_if_missed": {
+    "n": 41,
+    "median": 1.675,
+    "p95": 3.0751,
+    "worst": 3.6259
+   },
+   "loudness_error_when_not_noticed": {
+    "n": 0
+   }
+  },
+  {
+   "clipping": "soft",
+   "over_full_scale_db": -6,
+   "n": 42,
+   "noticed_by_server": 0.0,
+   "noticed_with_recorder": 0.0,
+   "loudness_error_if_missed": {
+    "n": 41,
+    "median": 0.0,
+    "p95": 0.0,
+    "worst": 0.0
+   },
+   "loudness_error_when_not_noticed": {
+    "n": 41,
+    "median": 0.0,
+    "p95": 0.0,
+    "worst": 0.0
+   }
+  },
+  {
+   "clipping": "soft",
+   "over_full_scale_db": 0,
+   "n": 42,
+   "noticed_by_server": 0.0,
+   "noticed_with_recorder": 0.0,
+   "loudness_error_if_missed": {
+    "n": 41,
+    "median": 0.3307,
+    "p95": 0.5346,
+    "worst": 0.5572
+   },
+   "loudness_error_when_not_noticed": {
+    "n": 41,
+    "median": 0.3307,
+    "p95": 0.5346,
+    "worst": 0.5572
+   }
+  },
+  {
+   "clipping": "soft",
+   "over_full_scale_db": 3,
+   "n": 42,
+   "noticed_by_server": 0.0,
+   "noticed_with_recorder": 0.0,
+   "loudness_error_if_missed": {
+    "n": 41,
+    "median": 0.6249,
+    "p95": 0.9703,
+    "worst": 1.0347
+   },
+   "loudness_error_when_not_noticed": {
+    "n": 41,
+    "median": 0.6249,
+    "p95": 0.9703,
+    "worst": 1.0347
+   }
+  },
+  {
+   "clipping": "soft",
+   "over_full_scale_db": 6,
+   "n": 42,
+   "noticed_by_server": 0.0,
+   "noticed_with_recorder": 0.0,
+   "loudness_error_if_missed": {
+    "n": 41,
+    "median": 1.1135,
+    "p95": 1.6951,
+    "worst": 1.8335
+   },
+   "loudness_error_when_not_noticed": {
+    "n": 41,
+    "median": 1.1135,
+    "p95": 1.6951,
+    "worst": 1.8335
+   }
+  },
+  {
+   "clipping": "soft",
+   "over_full_scale_db": 12,
+   "n": 42,
+   "noticed_by_server": 0.619,
+   "noticed_with_recorder": 0.619,
+   "loudness_error_if_missed": {
+    "n": 41,
+    "median": 2.9861,
+    "p95": 4.1723,
+    "worst": 4.6306
+   },
+   "loudness_error_when_not_noticed": {
+    "n": 16,
+    "median": 2.5028,
+    "p95": 3.0109,
+    "worst": 3.287
+   }
+  }
+ ],
+ "rows": [
+  {
+   "device": "bright phone, 4 dB hotter",
+   "n": 42,
+   "narrowband_noticed": 0.0,
+   "loudness_db": {
+    "mean": 3.208,
+    "n": 40,
+    "median": 3.4347,
+    "p95": 3.8859,
+    "worst": 4.1348
+   },
+   "balance_db": {
+    "mean": 1.129,
+    "n": 40,
+    "median": 0.9032,
+    "p95": 2.7056,
+    "worst": 2.8906
+   },
+   "pitch_hz": {
+    "mean": 0.129,
+    "n": 42,
+    "median": 0.3832,
+    "p95": 1.7315,
+    "worst": 4.0046
+   },
+   "pitch_sd_st": {
+    "mean": 0.019,
+    "n": 42,
+    "median": 0.0366,
+    "p95": 2.0519,
+    "worst": 2.3687
+   },
+   "pause_share": {
+    "mean": 0.024,
+    "n": 38,
+    "median": 0.0018,
+    "p95": 0.0786,
+    "worst": 0.1315
+   }
+  },
+  {
+   "device": "dull tablet, 5 dB quieter",
+   "n": 42,
+   "narrowband_noticed": 0.0,
+   "loudness_db": {
+    "mean": -5.69,
+    "n": 41,
+    "median": 5.6312,
+    "p95": 6.0777,
+    "worst": 6.6967
+   },
+   "balance_db": {
+    "mean": -0.943,
+    "n": 41,
+    "median": 0.9879,
+    "p95": 1.4692,
+    "worst": 2.5049
+   },
+   "pitch_hz": {
+    "mean": -0.01,
+    "n": 42,
+    "median": 0.1489,
+    "p95": 1.4156,
+    "worst": 3.428
+   },
+   "pitch_sd_st": {
+    "mean": -0.072,
+    "n": 42,
+    "median": 0.0216,
+    "p95": 0.298,
+    "worst": 2.2539
+   },
+   "pause_share": {
+    "mean": 0.002,
+    "n": 41,
+    "median": 0.0,
+    "p95": 0.0405,
+    "worst": 0.0626
+   }
+  },
+  {
+   "device": "thin old phone",
+   "n": 42,
+   "narrowband_noticed": 0.0,
+   "loudness_db": {
+    "mean": -1.888,
+    "n": 39,
+    "median": 1.544,
+    "p95": 4.1997,
+    "worst": 4.9115
+   },
+   "balance_db": {
+    "mean": 2.632,
+    "n": 39,
+    "median": 1.9388,
+    "p95": 4.9413,
+    "worst": 5.2143
+   },
+   "pitch_hz": {
+    "mean": 0.673,
+    "n": 42,
+    "median": 0.6461,
+    "p95": 3.6436,
+    "worst": 4.8663
+   },
+   "pitch_sd_st": {
+    "mean": 0.228,
+    "n": 42,
+    "median": 0.1084,
+    "p95": 2.0456,
+    "worst": 6.9883
+   },
+   "pause_share": {
+    "mean": 0.027,
+    "n": 37,
+    "median": 0.0097,
+    "p95": 0.0993,
+    "worst": 0.1339
+   }
+  },
+  {
+   "device": "Bluetooth headset (telephone band)",
+   "n": 42,
+   "narrowband_noticed": 1.0,
+   "loudness_db": {
+    "mean": -1.811,
+    "n": 39,
+    "median": 1.5968,
+    "p95": 4.0277,
+    "worst": 4.3786
+   },
+   "balance_db": {
+    "mean": 2.138,
+    "n": 39,
+    "median": 1.7552,
+    "p95": 4.3671,
+    "worst": 4.7068
+   },
+   "pitch_hz": {
+    "mean": 0.749,
+    "n": 42,
+    "median": 0.6519,
+    "p95": 3.0651,
+    "worst": 4.7503
+   },
+   "pitch_sd_st": {
+    "mean": 0.31,
+    "n": 42,
+    "median": 0.1318,
+    "p95": 2.2583,
+    "worst": 7.0163
+   },
+   "pause_share": {
+    "mean": 0.019,
+    "n": 39,
+    "median": 0.0021,
+    "p95": 0.0752,
+    "worst": 0.1106
+   }
+  }
+ ],
+ "run": {
+  "command": "python -m bench.devices",
+  "at": "2026-12-25T15:56+00:00",
+  "seconds": 22.9,
+  "python": "3.13.18",
+  "packages": {
+   "numpy": "2.5.5",
+   "praat-parselmouth": "0.4.7",
+   "librosa": "1.1.0",
+   "silero-vad": "6.3",
+   "pyroomacoustics": "0.11.1",
+   "sarvamai": "0.1.52"
+  }
+ }
+}

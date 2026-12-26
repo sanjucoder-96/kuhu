@@ -1,0 +1,3081 @@
+{
+ "name": "noise",
+ "evidence": "volunteers",
+ "about": "36 volunteers reading in Hindi, Telugu and English, mixed with real noises; the true loudness change is 6 dB.",
+ "limits": [
+  "Healthy volunteers, not people with Parkinson's or dysarthria.",
+  "Noise was mixed in by computer. A person in a noisy room also raises their voice, which this does not capture."
+ ],
+ "sets": [
+  {
+   "name": "FLEURS, development part",
+   "licence": "CC BY 4.0",
+   "source": "https://storage.googleapis.com/xtreme_translations/FLEURS102/{lang}.tar.gz"
+  },
+  {
+   "name": "MS-SNSD test noises",
+   "licence": "code MIT, noises CC0 and CC BY-SA 3.0",
+   "source": "https://github.com/microsoft/MS-SNSD"
+  }
+ ],
+ "overall": {
+  "new": {
+   "loudness": {
+    "right": 0.6007,
+    "refused": 0.382,
+    "wrong_unwarned": 0.0174
+   },
+   "pause_share": {
+    "right": 0.4403,
+    "refused": 0.4653,
+    "wrong_unwarned": 0.0945
+   },
+   "pitch_spread": {
+    "right": 0.6875,
+    "refused": 0.257,
+    "wrong_unwarned": 0.0556
+   }
+  },
+  "old": {
+   "loudness": {
+    "right": 0.8188,
+    "refused": 0.1028,
+    "wrong_unwarned": 0.0784
+   },
+   "pause_share": {
+    "right": 0.4209,
+    "refused": 0.2577,
+    "wrong_unwarned": 0.3215
+   },
+   "pitch_spread": {
+    "right": 0.7611,
+    "refused": 0.0007,
+    "wrong_unwarned": 0.2382
+   }
+  }
+ },
+ "before": [
+  {
+   "noise": "Air conditioner",
+   "speech_above_noise_db": 30,
+   "n": 36,
+   "loudness": {
+    "right": 1.0,
+    "refused": 0.0,
+    "wrong_unwarned": 0.0,
+    "error": {
+     "n": 36,
+     "median": 0.0136,
+     "p95": 0.2343,
+     "worst": 0.2766
+    }
+   },
+   "pause_share": {
+    "right": 0.861,
+    "refused": 0.0,
+    "wrong_unwarned": 0.139,
+    "error": {
+     "n": 36,
+     "median": 0.0005,
+     "p95": 0.0657,
+     "worst": 0.0872
+    }
+   },
+   "pitch_spread": {
+    "right": 0.944,
+    "refused": 0.0,
+    "wrong_unwarned": 0.056,
+    "error": {
+     "n": 36,
+     "median": 0.057,
+     "p95": 0.4806,
+     "worst": 1.4852
+    }
+   }
+  },
+  {
+   "noise": "Air conditioner",
+   "speech_above_noise_db": 20,
+   "n": 36,
+   "loudness": {
+    "right": 1.0,
+    "refused": 0.0,
+    "wrong_unwarned": 0.0,
+    "error": {
+     "n": 36,
+     "median": 0.0396,
+     "p95": 0.1189,
+     "worst": 0.5116
+    }
+   },
+   "pause_share": {
+    "right": 0.5,
+    "refused": 0.222,
+    "wrong_unwarned": 0.278,
+    "error": {
+     "n": 28,
+     "median": 0.0358,
+     "p95": 0.0956,
+     "worst": 0.1468
+    }
+   },
+   "pitch_spread": {
+    "right": 0.833,
+    "refused": 0.0,
+    "wrong_unwarned": 0.167,
+    "error": {
+     "n": 36,
+     "median": 0.1323,
+     "p95": 1.3381,
+     "worst": 2.3592
+    }
+   }
+  },
+  {
+   "noise": "Air conditioner",
+   "speech_above_noise_db": 15,
+   "n": 36,
+   "loudness": {
+    "right": 0.694,
+    "refused": 0.306,
+    "wrong_unwarned": 0.0,
+    "error": {
+     "n": 25,
+     "median": 0.0747,
+     "p95": 0.175,
+     "worst": 0.1816
+    }
+   },
+   "pause_share": {
+    "right": 0.0,
+    "refused": 1.0,
+    "wrong_unwarned": 0.0,
+    "error": {
+     "n": 0
+    }
+   },
+   "pitch_spread": {
+    "right": 0.722,
+    "refused": 0.028,
+    "wrong_unwarned": 0.25,
+    "error": {
+     "n": 35,
+     "median": 0.1956,
+     "p95": 1.6634,
+     "worst": 4.1209
+    }
+   }
+  },
+  {
+   "noise": "Air conditioner",
+   "speech_above_noise_db": 10,
+   "n": 36,
+   "loudness": {
+    "right": 0.167,
+    "refused": 0.833,
+    "wrong_unwarned": 0.0,
+    "error": {
+     "n": 6,
+     "median": 0.1466,
+     "p95": 0.3568,
+     "worst": 0.3779
+    }
+   },
+   "pause_share": {
+    "right": 0.0,
+    "refused": 1.0,
+    "wrong_unwarned": 0.0,
+    "error": {
+     "n": 0
+    }
+   },
+   "pitch_spread": {
+    "right": 0.528,
+    "refused": 0.0,
+    "wrong_unwarned": 0.472,
+    "error": {
+     "n": 36,
+     "median": 0.4636,
+     "p95": 2.2564,
+     "worst": 3.5268
+    }
+   }
+  },
+  {
+   "noise": "Vacuum cleaner",
+   "speech_above_noise_db": 30,
+   "n": 36,
+   "loudness": {
+    "right": 1.0,
+    "refused": 0.0,
+    "wrong_unwarned": 0.0,
+    "error": {
+     "n": 36,
+     "median": 0.0118,
+     "p95": 0.3138,
+     "worst": 0.5539
+    }
+   },
+   "pause_share": {
+    "right": 0.889,
+    "refused": 0.0,
+    "wrong_unwarned": 0.111,
+    "error": {
+     "n": 36,
+     "median": 0.0005,
+     "p95": 0.0583,
+     "worst": 0.0985
+    }
+   },
+   "pitch_spread": {
+    "right": 0.917,
+    "refused": 0.0,
+    "wrong_unwarned": 0.083,
+    "error": {
+     "n": 36,
+     "median": 0.048,
+     "p95": 0.7564,
+     "worst": 1.1421
+    }
+   }
+  },
+  {
+   "noise": "Vacuum cleaner",
+   "speech_above_noise_db": 20,
+   "n": 36,
+   "loudness": {
+    "right": 1.0,
+    "refused": 0.0,
+    "wrong_unwarned": 0.0,
+    "error": {
+     "n": 36,
+     "median": 0.0626,
+     "p95": 0.5235,
+     "worst": 0.6457
+    }
+   },
+   "pause_share": {
+    "right": 0.694,
+    "refused": 0.111,
+    "wrong_unwarned": 0.194,
+    "error": {
+     "n": 32,
+     "median": 0.0235,
+     "p95": 0.0953,
+     "worst": 0.1307
+    }
+   },
+   "pitch_spread": {
+    "right": 0.861,
+    "refused": 0.0,
+    "wrong_unwarned": 0.139,
+    "error": {
+     "n": 36,
+     "median": 0.1435,
+     "p95": 1.3315,
+     "worst": 1.9399
+    }
+   }
+  },
+  {
+   "noise": "Vacuum cleaner",
+   "speech_above_noise_db": 15,
+   "n": 36,
+   "loudness": {
+    "right": 1.0,
+    "refused": 0.0,
+    "wrong_unwarned": 0.0,
+    "error": {
+     "n": 36,
+     "median": 0.161,
+     "p95": 0.5773,
+     "worst": 0.6701
+    }
+   },
+   "pause_share": {
+    "right": 0.0,
+    "refused": 1.0,
+    "wrong_unwarned": 0.0,
+    "error": {
+     "n": 0
+    }
+   },
+   "pitch_spread": {
+    "right": 0.833,
+    "refused": 0.0,
+    "wrong_unwarned": 0.167,
+    "error": {
+     "n": 36,
+     "median": 0.1808,
+     "p95": 1.3857,
+     "worst": 2.1818
+    }
+   }
+  },
+  {
+   "noise": "Vacuum cleaner",
+   "speech_above_noise_db": 10,
+   "n": 36,
+   "loudness": {
+    "right": 0.0,
+    "refused": 1.0,
+    "wrong_unwarned": 0.0,
+    "error": {
+     "n": 0
+    }
+   },
+   "pause_share": {
+    "right": 0.0,
+    "refused": 1.0,
+    "wrong_unwarned": 0.0,
+    "error": {
+     "n": 0
+    }
+   },
+   "pitch_spread": {
+    "right": 0.833,
+    "refused": 0.0,
+    "wrong_unwarned": 0.167,
+    "error": {
+     "n": 36,
+     "median": 0.2154,
+     "p95": 1.026,
+     "worst": 2.5512
+    }
+   }
+  },
+  {
+   "noise": "Copy machine",
+   "speech_above_noise_db": 30,
+   "n": 36,
+   "loudness": {
+    "right": 1.0,
+    "refused": 0.0,
+    "wrong_unwarned": 0.0,
+    "error": {
+     "n": 36,
+     "median": 0.0475,
+     "p95": 0.5613,
+     "worst": 0.9849
+    }
+   },
+   "pause_share": {
+    "right": 0.778,
+    "refused": 0.0,
+    "wrong_unwarned": 0.222,
+    "error": {
+     "n": 36,
+     "median": 0.0014,
+     "p95": 0.1015,
+     "worst": 0.3169
+    }
+   },
+   "pitch_spread": {
+    "right": 0.944,
+    "refused": 0.0,
+    "wrong_unwarned": 0.056,
+    "error": {
+     "n": 36,
+     "median": 0.0411,
+     "p95": 0.7417,
+     "worst": 2.4714
+    }
+   }
+  },
+  {
+   "noise": "Copy machine",
+   "speech_above_noise_db": 20,
+   "n": 36,
+   "loudness": {
+    "right": 0.694,
+    "refused": 0.306,
+    "wrong_unwarned": 0.0,
+    "error": {
+     "n": 25,
+     "median": 0.2198,
+     "p95": 0.7574,
+     "worst": 0.9833
+    }
+   },
+   "pause_share": {
+    "right": 0.444,
+    "refused": 0.083,
+    "wrong_unwarned": 0.472,
+    "error": {
+     "n": 33,
+     "median": 0.0504,
+     "p95": 0.2093,
+     "worst": 0.2941
+    }
+   },
+   "pitch_spread": {
+    "right": 0.861,
+    "refused": 0.0,
+    "wrong_unwarned": 0.139,
+    "error": {
+     "n": 36,
+     "median": 0.1294,
+     "p95": 1.2974,
+     "worst": 2.3861
+    }
+   }
+  },
+  {
+   "noise": "Copy machine",
+   "speech_above_noise_db": 15,
+   "n": 36,
+   "loudness": {
+    "right": 0.583,
+    "refused": 0.389,
+    "wrong_unwarned": 0.028,
+    "error": {
+     "n": 22,
+     "median": 0.4987,
+     "p95": 1.4845,
+     "worst": 1.5981
+    }
+   },
+   "pause_share": {
+    "right": 0.083,
+    "refused": 0.556,
+    "wrong_unwarned": 0.361,
+    "error": {
+     "n": 16,
+     "median": 0.1097,
+     "p95": 0.3044,
+     "worst": 0.3273
+    }
+   },
+   "pitch_spread": {
+    "right": 0.778,
+    "refused": 0.0,
+    "wrong_unwarned": 0.222,
+    "error": {
+     "n": 36,
+     "median": 0.1325,
+     "p95": 1.4056,
+     "worst": 2.4807
+    }
+   }
+  },
+  {
+   "noise": "Copy machine",
+   "speech_above_noise_db": 10,
+   "n": 36,
+   "loudness": {
+    "right": 0.5,
+    "refused": 0.389,
+    "wrong_unwarned": 0.111,
+    "error": {
+     "n": 22,
+     "median": 0.4813,
+     "p95": 4.4009,
+     "worst": 4.5362
+    }
+   },
+   "pause_share": {
+    "right": 0.056,
+    "refused": 0.917,
+    "wrong_unwarned": 0.028,
+    "error": {
+     "n": 3,
+     "median": 0.0194,
+     "p95": 0.138,
+     "worst": 0.1511
+    }
+   },
+   "pitch_spread": {
+    "right": 0.833,
+    "refused": 0.0,
+    "wrong_unwarned": 0.167,
+    "error": {
+     "n": 36,
+     "median": 0.1592,
+     "p95": 1.4285,
+     "worst": 2.653
+    }
+   }
+  },
+  {
+   "noise": "Typing",
+   "speech_above_noise_db": 30,
+   "n": 36,
+   "loudness": {
+    "right": 1.0,
+    "refused": 0.0,
+    "wrong_unwarned": 0.0,
+    "error": {
+     "n": 36,
+     "median": 0.1173,
+     "p95": 0.897,
+     "worst": 1.0891
+    }
+   },
+   "pause_share": {
+    "right": 0.944,
+    "refused": 0.0,
+    "wrong_unwarned": 0.056,
+    "error": {
+     "n": 36,
+     "median": 0.0,
+     "p95": 0.0486,
+     "worst": 0.1615
+    }
+   },
+   "pitch_spread": {
+    "right": 1.0,
+    "refused": 0.0,
+    "wrong_unwarned": 0.0,
+    "error": {
+     "n": 36,
+     "median": 0.0285,
+     "p95": 0.1965,
+     "worst": 0.2437
+    }
+   }
+  },
+  {
+   "noise": "Typing",
+   "speech_above_noise_db": 20,
+   "n": 36,
+   "loudness": {
+    "right": 1.0,
+    "refused": 0.0,
+    "wrong_unwarned": 0.0,
+    "error": {
+     "n": 36,
+     "median": 0.1499,
+     "p95": 0.555,
+     "worst": 0.7828
+    }
+   },
+   "pause_share": {
+    "right": 0.611,
+    "refused": 0.0,
+    "wrong_unwarned": 0.389,
+    "error": {
+     "n": 36,
+     "median": 0.029,
+     "p95": 0.1786,
+     "worst": 0.2921
+    }
+   },
+   "pitch_spread": {
+    "right": 0.972,
+    "refused": 0.0,
+    "wrong_unwarned": 0.028,
+    "error": {
+     "n": 36,
+     "median": 0.0666,
+     "p95": 0.4545,
+     "worst": 1.0556
+    }
+   }
+  },
+  {
+   "noise": "Typing",
+   "speech_above_noise_db": 15,
+   "n": 36,
+   "loudness": {
+    "right": 0.972,
+    "refused": 0.0,
+    "wrong_unwarned": 0.028,
+    "error": {
+     "n": 36,
+     "median": 0.3774,
+     "p95": 1.2582,
+     "worst": 1.6416
+    }
+   },
+   "pause_share": {
+    "right": 0.361,
+    "refused": 0.0,
+    "wrong_unwarned": 0.639,
+    "error": {
+     "n": 36,
+     "median": 0.062,
+     "p95": 0.2515,
+     "worst": 0.2616
+    }
+   },
+   "pitch_spread": {
+    "right": 0.861,
+    "refused": 0.0,
+    "wrong_unwarned": 0.139,
+    "error": {
+     "n": 36,
+     "median": 0.1276,
+     "p95": 1.1937,
+     "worst": 1.2833
+    }
+   }
+  },
+  {
+   "noise": "Typing",
+   "speech_above_noise_db": 10,
+   "n": 36,
+   "loudness": {
+    "right": 0.556,
+    "refused": 0.0,
+    "wrong_unwarned": 0.444,
+    "error": {
+     "n": 36,
+     "median": 1.0924,
+     "p95": 3.8095,
+     "worst": 4.2163
+    }
+   },
+   "pause_share": {
+    "right": 0.361,
+    "refused": 0.25,
+    "wrong_unwarned": 0.389,
+    "error": {
+     "n": 27,
+     "median": 0.0507,
+     "p95": 0.1863,
+     "worst": 0.2578
+    }
+   },
+   "pitch_spread": {
+    "right": 0.667,
+    "refused": 0.0,
+    "wrong_unwarned": 0.333,
+    "error": {
+     "n": 36,
+     "median": 0.1684,
+     "p95": 1.2996,
+     "worst": 1.8001
+    }
+   }
+  },
+  {
+   "noise": "Door shutting",
+   "speech_above_noise_db": 30,
+   "n": 36,
+   "loudness": {
+    "right": 1.0,
+    "refused": 0.0,
+    "wrong_unwarned": 0.0,
+    "error": {
+     "n": 36,
+     "median": 0.2414,
+     "p95": 0.7457,
+     "worst": 1.2563
+    }
+   },
+   "pause_share": {
+    "right": 0.667,
+    "refused": 0.0,
+    "wrong_unwarned": 0.333,
+    "error": {
+     "n": 36,
+     "median": 0.015,
+     "p95": 0.1804,
+     "worst": 0.2441
+    }
+   },
+   "pitch_spread": {
+    "right": 0.944,
+    "refused": 0.0,
+    "wrong_unwarned": 0.056,
+    "error": {
+     "n": 36,
+     "median": 0.0315,
+     "p95": 0.572,
+     "worst": 0.8243
+    }
+   }
+  },
+  {
+   "noise": "Door shutting",
+   "speech_above_noise_db": 20,
+   "n": 36,
+   "loudness": {
+    "right": 0.889,
+    "refused": 0.0,
+    "wrong_unwarned": 0.111,
+    "error": {
+     "n": 36,
+     "median": 0.4118,
+     "p95": 1.9182,
+     "worst": 2.6294
+    }
+   },
+   "pause_share": {
+    "right": 0.417,
+    "refused": 0.0,
+    "wrong_unwarned": 0.583,
+    "error": {
+     "n": 36,
+     "median": 0.0682,
+     "p95": 0.1903,
+     "worst": 0.2087
+    }
+   },
+   "pitch_spread": {
+    "right": 0.861,
+    "refused": 0.0,
+    "wrong_unwarned": 0.139,
+    "error": {
+     "n": 36,
+     "median": 0.0508,
+     "p95": 1.0888,
+     "worst": 1.6611
+    }
+   }
+  },
+  {
+   "noise": "Door shutting",
+   "speech_above_noise_db": 15,
+   "n": 36,
+   "loudness": {
+    "right": 0.667,
+    "refused": 0.0,
+    "wrong_unwarned": 0.333,
+    "error": {
+     "n": 36,
+     "median": 0.6078,
+     "p95": 5.6004,
+     "worst": 6.6158
+    }
+   },
+   "pause_share": {
+    "right": 0.333,
+    "refused": 0.0,
+    "wrong_unwarned": 0.667,
+    "error": {
+     "n": 36,
+     "median": 0.0742,
+     "p95": 0.2096,
+     "worst": 0.2571
+    }
+   },
+   "pitch_spread": {
+    "right": 0.806,
+    "refused": 0.0,
+    "wrong_unwarned": 0.194,
+    "error": {
+     "n": 36,
+     "median": 0.1772,
+     "p95": 1.4469,
+     "worst": 1.8854
+    }
+   }
+  },
+  {
+   "noise": "Door shutting",
+   "speech_above_noise_db": 10,
+   "n": 36,
+   "loudness": {
+    "right": 0.611,
+    "refused": 0.0,
+    "wrong_unwarned": 0.389,
+    "error": {
+     "n": 36,
+     "median": 1.251,
+     "p95": 10.2158,
+     "worst": 10.8872
+    }
+   },
+   "pause_share": {
+    "right": 0.333,
+    "refused": 0.056,
+    "wrong_unwarned": 0.611,
+    "error": {
+     "n": 34,
+     "median": 0.0899,
+     "p95": 0.1885,
+     "worst": 0.2077
+    }
+   },
+   "pitch_spread": {
+    "right": 0.611,
+    "refused": 0.0,
+    "wrong_unwarned": 0.389,
+    "error": {
+     "n": 36,
+     "median": 0.3802,
+     "p95": 1.5822,
+     "worst": 2.0786
+    }
+   }
+  },
+  {
+   "noise": "Munching",
+   "speech_above_noise_db": 30,
+   "n": 36,
+   "loudness": {
+    "right": 1.0,
+    "refused": 0.0,
+    "wrong_unwarned": 0.0,
+    "error": {
+     "n": 36,
+     "median": 0.142,
+     "p95": 0.5703,
+     "worst": 1.1002
+    }
+   },
+   "pause_share": {
+    "right": 0.611,
+    "refused": 0.0,
+    "wrong_unwarned": 0.389,
+    "error": {
+     "n": 36,
+     "median": 0.0095,
+     "p95": 0.1542,
+     "worst": 0.2624
+    }
+   },
+   "pitch_spread": {
+    "right": 0.944,
+    "refused": 0.0,
+    "wrong_unwarned": 0.056,
+    "error": {
+     "n": 36,
+     "median": 0.0252,
+     "p95": 0.4643,
+     "worst": 1.6254
+    }
+   }
+  },
+  {
+   "noise": "Munching",
+   "speech_above_noise_db": 20,
+   "n": 36,
+   "loudness": {
+    "right": 0.861,
+    "refused": 0.0,
+    "wrong_unwarned": 0.139,
+    "error": {
+     "n": 36,
+     "median": 0.2704,
+     "p95": 3.3858,
+     "worst": 4.9872
+    }
+   },
+   "pause_share": {
+    "right": 0.389,
+    "refused": 0.0,
+    "wrong_unwarned": 0.611,
+    "error": {
+     "n": 36,
+     "median": 0.0768,
+     "p95": 0.2219,
+     "worst": 0.3015
+    }
+   },
+   "pitch_spread": {
+    "right": 0.861,
+    "refused": 0.0,
+    "wrong_unwarned": 0.139,
+    "error": {
+     "n": 36,
+     "median": 0.081,
+     "p95": 1.0565,
+     "worst": 1.954
+    }
+   }
+  },
+  {
+   "noise": "Munching",
+   "speech_above_noise_db": 15,
+   "n": 36,
+   "loudness": {
+    "right": 0.806,
+    "refused": 0.0,
+    "wrong_unwarned": 0.194,
+    "error": {
+     "n": 36,
+     "median": 0.3586,
+     "p95": 7.3627,
+     "worst": 9.4231
+    }
+   },
+   "pause_share": {
+    "right": 0.361,
+    "refused": 0.028,
+    "wrong_unwarned": 0.611,
+    "error": {
+     "n": 35,
+     "median": 0.0919,
+     "p95": 0.215,
+     "worst": 0.2946
+    }
+   },
+   "pitch_spread": {
+    "right": 0.778,
+    "refused": 0.0,
+    "wrong_unwarned": 0.222,
+    "error": {
+     "n": 36,
+     "median": 0.1758,
+     "p95": 1.7529,
+     "worst": 2.1548
+    }
+   }
+  },
+  {
+   "noise": "Munching",
+   "speech_above_noise_db": 10,
+   "n": 36,
+   "loudness": {
+    "right": 0.611,
+    "refused": 0.0,
+    "wrong_unwarned": 0.389,
+    "error": {
+     "n": 36,
+     "median": 0.744,
+     "p95": 12.0394,
+     "worst": 14.0361
+    }
+   },
+   "pause_share": {
+    "right": 0.278,
+    "refused": 0.111,
+    "wrong_unwarned": 0.611,
+    "error": {
+     "n": 32,
+     "median": 0.0899,
+     "p95": 0.187,
+     "worst": 0.2909
+    }
+   },
+   "pitch_spread": {
+    "right": 0.667,
+    "refused": 0.0,
+    "wrong_unwarned": 0.333,
+    "error": {
+     "n": 36,
+     "median": 0.3386,
+     "p95": 2.1834,
+     "worst": 3.7907
+    }
+   }
+  },
+  {
+   "noise": "Neighbours talking",
+   "speech_above_noise_db": 30,
+   "n": 36,
+   "loudness": {
+    "right": 1.0,
+    "refused": 0.0,
+    "wrong_unwarned": 0.0,
+    "error": {
+     "n": 36,
+     "median": 0.1188,
+     "p95": 0.5255,
+     "worst": 0.7718
+    }
+   },
+   "pause_share": {
+    "right": 0.722,
+    "refused": 0.0,
+    "wrong_unwarned": 0.278,
+    "error": {
+     "n": 36,
+     "median": 0.0049,
+     "p95": 0.1678,
+     "worst": 0.2579
+    }
+   },
+   "pitch_spread": {
+    "right": 0.889,
+    "refused": 0.0,
+    "wrong_unwarned": 0.111,
+    "error": {
+     "n": 36,
+     "median": 0.05,
+     "p95": 0.9593,
+     "worst": 2.5573
+    }
+   }
+  },
+  {
+   "noise": "Neighbours talking",
+   "speech_above_noise_db": 20,
+   "n": 36,
+   "loudness": {
+    "right": 0.861,
+    "refused": 0.0,
+    "wrong_unwarned": 0.139,
+    "error": {
+     "n": 36,
+     "median": 0.1652,
+     "p95": 6.4107,
+     "worst": 7.1849
+    }
+   },
+   "pause_share": {
+    "right": 0.306,
+    "refused": 0.0,
+    "wrong_unwarned": 0.694,
+    "error": {
+     "n": 36,
+     "median": 0.0756,
+     "p95": 0.1979,
+     "worst": 0.2127
+    }
+   },
+   "pitch_spread": {
+    "right": 0.611,
+    "refused": 0.0,
+    "wrong_unwarned": 0.389,
+    "error": {
+     "n": 36,
+     "median": 0.4733,
+     "p95": 1.36,
+     "worst": 3.2841
+    }
+   }
+  },
+  {
+   "noise": "Neighbours talking",
+   "speech_above_noise_db": 15,
+   "n": 36,
+   "loudness": {
+    "right": 0.861,
+    "refused": 0.0,
+    "wrong_unwarned": 0.139,
+    "error": {
+     "n": 36,
+     "median": 0.2514,
+     "p95": 11.0698,
+     "worst": 12.0231
+    }
+   },
+   "pause_share": {
+    "right": 0.333,
+    "refused": 0.056,
+    "wrong_unwarned": 0.611,
+    "error": {
+     "n": 34,
+     "median": 0.0625,
+     "p95": 0.1977,
+     "worst": 0.2093
+    }
+   },
+   "pitch_spread": {
+    "right": 0.389,
+    "refused": 0.0,
+    "wrong_unwarned": 0.611,
+    "error": {
+     "n": 36,
+     "median": 0.7397,
+     "p95": 1.9775,
+     "worst": 3.5159
+    }
+   }
+  },
+  {
+   "noise": "Neighbours talking",
+   "speech_above_noise_db": 10,
+   "n": 36,
+   "loudness": {
+    "right": 0.806,
+    "refused": 0.0,
+    "wrong_unwarned": 0.194,
+    "error": {
+     "n": 36,
+     "median": 0.7847,
+     "p95": 15.8253,
+     "worst": 16.817
+    }
+   },
+   "pause_share": {
+    "right": 0.306,
+    "refused": 0.361,
+    "wrong_unwarned": 0.333,
+    "error": {
+     "n": 23,
+     "median": 0.0549,
+     "p95": 0.1813,
+     "worst": 0.1977
+    }
+   },
+   "pitch_spread": {
+    "right": 0.306,
+    "refused": 0.0,
+    "wrong_unwarned": 0.694,
+    "error": {
+     "n": 36,
+     "median": 0.9282,
+     "p95": 2.5947,
+     "worst": 3.6755
+    }
+   }
+  },
+  {
+   "noise": "Crowd babble",
+   "speech_above_noise_db": 30,
+   "n": 36,
+   "loudness": {
+    "right": 1.0,
+    "refused": 0.0,
+    "wrong_unwarned": 0.0,
+    "error": {
+     "n": 36,
+     "median": 0.0493,
+     "p95": 0.6252,
+     "worst": 1.0651
+    }
+   },
+   "pause_share": {
+    "right": 0.889,
+    "refused": 0.0,
+    "wrong_unwarned": 0.111,
+    "error": {
+     "n": 36,
+     "median": 0.0001,
+     "p95": 0.0753,
+     "worst": 0.1628
+    }
+   },
+   "pitch_spread": {
+    "right": 0.972,
+    "refused": 0.0,
+    "wrong_unwarned": 0.028,
+    "error": {
+     "n": 36,
+     "median": 0.067,
+     "p95": 0.303,
+     "worst": 1.5047
+    }
+   }
+  },
+  {
+   "noise": "Crowd babble",
+   "speech_above_noise_db": 20,
+   "n": 36,
+   "loudness": {
+    "right": 1.0,
+    "refused": 0.0,
+    "wrong_unwarned": 0.0,
+    "error": {
+     "n": 36,
+     "median": 0.2963,
+     "p95": 0.7948,
+     "worst": 1.0653
+    }
+   },
+   "pause_share": {
+    "right": 0.528,
+    "refused": 0.056,
+    "wrong_unwarned": 0.417,
+    "error": {
+     "n": 34,
+     "median": 0.0437,
+     "p95": 0.1865,
+     "worst": 0.2012
+    }
+   },
+   "pitch_spread": {
+    "right": 0.861,
+    "refused": 0.0,
+    "wrong_unwarned": 0.139,
+    "error": {
+     "n": 36,
+     "median": 0.204,
+     "p95": 1.1053,
+     "worst": 1.5077
+    }
+   }
+  },
+  {
+   "noise": "Crowd babble",
+   "speech_above_noise_db": 15,
+   "n": 36,
+   "loudness": {
+    "right": 0.806,
+    "refused": 0.167,
+    "wrong_unwarned": 0.028,
+    "error": {
+     "n": 30,
+     "median": 0.4892,
+     "p95": 1.1411,
+     "worst": 1.6522
+    }
+   },
+   "pause_share": {
+    "right": 0.028,
+    "refused": 0.667,
+    "wrong_unwarned": 0.306,
+    "error": {
+     "n": 12,
+     "median": 0.1247,
+     "p95": 0.2124,
+     "worst": 0.2276
+    }
+   },
+   "pitch_spread": {
+    "right": 0.75,
+    "refused": 0.0,
+    "wrong_unwarned": 0.25,
+    "error": {
+     "n": 36,
+     "median": 0.3118,
+     "p95": 1.4125,
+     "worst": 1.8797
+    }
+   }
+  },
+  {
+   "noise": "Crowd babble",
+   "speech_above_noise_db": 10,
+   "n": 36,
+   "loudness": {
+    "right": 0.528,
+    "refused": 0.361,
+    "wrong_unwarned": 0.111,
+    "error": {
+     "n": 23,
+     "median": 0.5669,
+     "p95": 3.3856,
+     "worst": 4.3246
+    }
+   },
+   "pause_share": {
+    "right": 0.028,
+    "refused": 0.889,
+    "wrong_unwarned": 0.083,
+    "error": {
+     "n": 4,
+     "median": 0.1458,
+     "p95": 0.1639,
+     "worst": 0.1651
+    }
+   },
+   "pitch_spread": {
+    "right": 0.528,
+    "refused": 0.0,
+    "wrong_unwarned": 0.472,
+    "error": {
+     "n": 36,
+     "median": 0.5583,
+     "p95": 1.5709,
+     "worst": 1.9866
+    }
+   }
+  },
+  {
+   "noise": "Announcements",
+   "speech_above_noise_db": 30,
+   "n": 36,
+   "loudness": {
+    "right": 1.0,
+    "refused": 0.0,
+    "wrong_unwarned": 0.0,
+    "error": {
+     "n": 36,
+     "median": 0.0315,
+     "p95": 0.5397,
+     "worst": 0.7989
+    }
+   },
+   "pause_share": {
+    "right": 0.806,
+    "refused": 0.0,
+    "wrong_unwarned": 0.194,
+    "error": {
+     "n": 36,
+     "median": 0.0007,
+     "p95": 0.0832,
+     "worst": 0.3109
+    }
+   },
+   "pitch_spread": {
+    "right": 0.917,
+    "refused": 0.0,
+    "wrong_unwarned": 0.083,
+    "error": {
+     "n": 36,
+     "median": 0.0503,
+     "p95": 0.7729,
+     "worst": 1.5653
+    }
+   }
+  },
+  {
+   "noise": "Announcements",
+   "speech_above_noise_db": 20,
+   "n": 36,
+   "loudness": {
+    "right": 1.0,
+    "refused": 0.0,
+    "wrong_unwarned": 0.0,
+    "error": {
+     "n": 36,
+     "median": 0.2518,
+     "p95": 0.8251,
+     "worst": 0.8785
+    }
+   },
+   "pause_share": {
+    "right": 0.528,
+    "refused": 0.028,
+    "wrong_unwarned": 0.444,
+    "error": {
+     "n": 35,
+     "median": 0.0446,
+     "p95": 0.2021,
+     "worst": 0.2949
+    }
+   },
+   "pitch_spread": {
+    "right": 0.806,
+    "refused": 0.0,
+    "wrong_unwarned": 0.194,
+    "error": {
+     "n": 36,
+     "median": 0.1943,
+     "p95": 1.6587,
+     "worst": 2.0457
+    }
+   }
+  },
+  {
+   "noise": "Announcements",
+   "speech_above_noise_db": 15,
+   "n": 36,
+   "loudness": {
+    "right": 0.944,
+    "refused": 0.028,
+    "wrong_unwarned": 0.028,
+    "error": {
+     "n": 35,
+     "median": 0.1789,
+     "p95": 0.9696,
+     "worst": 1.5797
+    }
+   },
+   "pause_share": {
+    "right": 0.0,
+    "refused": 0.639,
+    "wrong_unwarned": 0.361,
+    "error": {
+     "n": 13,
+     "median": 0.0942,
+     "p95": 0.2686,
+     "worst": 0.2909
+    }
+   },
+   "pitch_spread": {
+    "right": 0.722,
+    "refused": 0.0,
+    "wrong_unwarned": 0.278,
+    "error": {
+     "n": 36,
+     "median": 0.2366,
+     "p95": 1.6314,
+     "worst": 2.3051
+    }
+   }
+  },
+  {
+   "noise": "Announcements",
+   "speech_above_noise_db": 10,
+   "n": 36,
+   "loudness": {
+    "right": 0.556,
+    "refused": 0.333,
+    "wrong_unwarned": 0.111,
+    "error": {
+     "n": 24,
+     "median": 0.4401,
+     "p95": 3.2546,
+     "worst": 3.9059
+    }
+   },
+   "pause_share": {
+    "right": 0.0,
+    "refused": 0.944,
+    "wrong_unwarned": 0.056,
+    "error": {
+     "n": 2,
+     "median": 0.069,
+     "p95": 0.0785,
+     "worst": 0.0796
+    }
+   },
+   "pitch_spread": {
+    "right": 0.667,
+    "refused": 0.0,
+    "wrong_unwarned": 0.333,
+    "error": {
+     "n": 36,
+     "median": 0.3166,
+     "p95": 1.5563,
+     "worst": 2.4714
+    }
+   }
+  },
+  {
+   "noise": "One other talker (TV)",
+   "speech_above_noise_db": 30,
+   "n": 36,
+   "loudness": {
+    "right": 1.0,
+    "refused": 0.0,
+    "wrong_unwarned": 0.0,
+    "error": {
+     "n": 36,
+     "median": 0.1703,
+     "p95": 0.4996,
+     "worst": 0.6075
+    }
+   },
+   "pause_share": {
+    "right": 0.833,
+    "refused": 0.0,
+    "wrong_unwarned": 0.167,
+    "error": {
+     "n": 36,
+     "median": 0.0033,
+     "p95": 0.1536,
+     "worst": 0.2128
+    }
+   },
+   "pitch_spread": {
+    "right": 0.861,
+    "refused": 0.0,
+    "wrong_unwarned": 0.139,
+    "error": {
+     "n": 36,
+     "median": 0.0613,
+     "p95": 1.1699,
+     "worst": 2.4749
+    }
+   }
+  },
+  {
+   "noise": "One other talker (TV)",
+   "speech_above_noise_db": 20,
+   "n": 36,
+   "loudness": {
+    "right": 1.0,
+    "refused": 0.0,
+    "wrong_unwarned": 0.0,
+    "error": {
+     "n": 36,
+     "median": 0.1683,
+     "p95": 0.533,
+     "worst": 0.6333
+    }
+   },
+   "pause_share": {
+    "right": 0.528,
+    "refused": 0.028,
+    "wrong_unwarned": 0.444,
+    "error": {
+     "n": 35,
+     "median": 0.0387,
+     "p95": 0.184,
+     "worst": 0.215
+    }
+   },
+   "pitch_spread": {
+    "right": 0.528,
+    "refused": 0.0,
+    "wrong_unwarned": 0.472,
+    "error": {
+     "n": 36,
+     "median": 0.5616,
+     "p95": 1.6476,
+     "worst": 3.1777
+    }
+   }
+  },
+  {
+   "noise": "One other talker (TV)",
+   "speech_above_noise_db": 15,
+   "n": 36,
+   "loudness": {
+    "right": 0.972,
+    "refused": 0.0,
+    "wrong_unwarned": 0.028,
+    "error": {
+     "n": 36,
+     "median": 0.27,
+     "p95": 0.96,
+     "worst": 1.8059
+    }
+   },
+   "pause_share": {
+    "right": 0.528,
+    "refused": 0.083,
+    "wrong_unwarned": 0.389,
+    "error": {
+     "n": 33,
+     "median": 0.0343,
+     "p95": 0.1497,
+     "worst": 0.219
+    }
+   },
+   "pitch_spread": {
+    "right": 0.417,
+    "refused": 0.0,
+    "wrong_unwarned": 0.583,
+    "error": {
+     "n": 36,
+     "median": 0.8118,
+     "p95": 3.2049,
+     "worst": 3.3968
+    }
+   }
+  },
+  {
+   "noise": "One other talker (TV)",
+   "speech_above_noise_db": 10,
+   "n": 36,
+   "loudness": {
+    "right": 0.806,
+    "refused": 0.0,
+    "wrong_unwarned": 0.194,
+    "error": {
+     "n": 36,
+     "median": 0.9611,
+     "p95": 3.1967,
+     "worst": 4.9797
+    }
+   },
+   "pause_share": {
+    "right": 0.5,
+    "refused": 0.222,
+    "wrong_unwarned": 0.278,
+    "error": {
+     "n": 28,
+     "median": 0.0293,
+     "p95": 0.1439,
+     "worst": 0.1687
+    }
+   },
+   "pitch_spread": {
+    "right": 0.361,
+    "refused": 0.0,
+    "wrong_unwarned": 0.639,
+    "error": {
+     "n": 36,
+     "median": 1.0087,
+     "p95": 2.9718,
+     "worst": 4.2032
+    }
+   }
+  }
+ ],
+ "wrong_when": {
+  "loudness": 1.5,
+  "pause_share": 0.05,
+  "pitch_spread": 0.6
+ },
+ "rows": [
+  {
+   "noise": "Air conditioner",
+   "speech_above_noise_db": 30,
+   "n": 36,
+   "loudness": {
+    "right": 0.972,
+    "refused": 0.028,
+    "wrong_unwarned": 0.0,
+    "error": {
+     "n": 35,
+     "median": 0.0236,
+     "p95": 0.0831,
+     "worst": 0.1668
+    }
+   },
+   "pause_share": {
+    "right": 0.917,
+    "refused": 0.028,
+    "wrong_unwarned": 0.056,
+    "error": {
+     "n": 35,
+     "median": 0.0,
+     "p95": 0.0507,
+     "worst": 0.0931
+    }
+   },
+   "pitch_spread": {
+    "right": 1.0,
+    "refused": 0.0,
+    "wrong_unwarned": 0.0,
+    "error": {
+     "n": 36,
+     "median": 0.0086,
+     "p95": 0.0855,
+     "worst": 0.2223
+    }
+   }
+  },
+  {
+   "noise": "Air conditioner",
+   "speech_above_noise_db": 20,
+   "n": 36,
+   "loudness": {
+    "right": 0.944,
+    "refused": 0.056,
+    "wrong_unwarned": 0.0,
+    "error": {
+     "n": 34,
+     "median": 0.2238,
+     "p95": 0.5855,
+     "worst": 0.7231
+    }
+   },
+   "pause_share": {
+    "right": 0.25,
+    "refused": 0.722,
+    "wrong_unwarned": 0.028,
+    "error": {
+     "n": 10,
+     "median": 0.0121,
+     "p95": 0.0814,
+     "worst": 0.1102
+    }
+   },
+   "pitch_spread": {
+    "right": 0.972,
+    "refused": 0.0,
+    "wrong_unwarned": 0.028,
+    "error": {
+     "n": 36,
+     "median": 0.0572,
+     "p95": 0.2386,
+     "worst": 2.0647
+    }
+   }
+  },
+  {
+   "noise": "Air conditioner",
+   "speech_above_noise_db": 15,
+   "n": 36,
+   "loudness": {
+    "right": 0.222,
+    "refused": 0.778,
+    "wrong_unwarned": 0.0,
+    "error": {
+     "n": 8,
+     "median": 0.1334,
+     "p95": 0.2674,
+     "worst": 0.27
+    }
+   },
+   "pause_share": {
+    "right": 0.0,
+    "refused": 1.0,
+    "wrong_unwarned": 0.0,
+    "error": {
+     "n": 0
+    }
+   },
+   "pitch_spread": {
+    "right": 0.639,
+    "refused": 0.361,
+    "wrong_unwarned": 0.0,
+    "error": {
+     "n": 23,
+     "median": 0.078,
+     "p95": 0.2634,
+     "worst": 0.4867
+    }
+   }
+  },
+  {
+   "noise": "Air conditioner",
+   "speech_above_noise_db": 10,
+   "n": 36,
+   "loudness": {
+    "right": 0.0,
+    "refused": 1.0,
+    "wrong_unwarned": 0.0,
+    "error": {
+     "n": 0
+    }
+   },
+   "pause_share": {
+    "right": 0.0,
+    "refused": 1.0,
+    "wrong_unwarned": 0.0,
+    "error": {
+     "n": 0
+    }
+   },
+   "pitch_spread": {
+    "right": 0.417,
+    "refused": 0.528,
+    "wrong_unwarned": 0.056,
+    "error": {
+     "n": 17,
+     "median": 0.1325,
+     "p95": 1.1165,
+     "worst": 2.8495
+    }
+   }
+  },
+  {
+   "noise": "Vacuum cleaner",
+   "speech_above_noise_db": 30,
+   "n": 36,
+   "loudness": {
+    "right": 0.944,
+    "refused": 0.056,
+    "wrong_unwarned": 0.0,
+    "error": {
+     "n": 34,
+     "median": 0.0329,
+     "p95": 0.1822,
+     "worst": 0.2305
+    }
+   },
+   "pause_share": {
+    "right": 0.833,
+    "refused": 0.028,
+    "wrong_unwarned": 0.139,
+    "error": {
+     "n": 35,
+     "median": 0.0,
+     "p95": 0.1566,
+     "worst": 0.2274
+    }
+   },
+   "pitch_spread": {
+    "right": 0.972,
+    "refused": 0.0,
+    "wrong_unwarned": 0.028,
+    "error": {
+     "n": 36,
+     "median": 0.0215,
+     "p95": 0.1916,
+     "worst": 1.5088
+    }
+   }
+  },
+  {
+   "noise": "Vacuum cleaner",
+   "speech_above_noise_db": 20,
+   "n": 36,
+   "loudness": {
+    "right": 0.861,
+    "refused": 0.139,
+    "wrong_unwarned": 0.0,
+    "error": {
+     "n": 31,
+     "median": 0.1866,
+     "p95": 0.6993,
+     "worst": 0.8926
+    }
+   },
+   "pause_share": {
+    "right": 0.389,
+    "refused": 0.556,
+    "wrong_unwarned": 0.056,
+    "error": {
+     "n": 16,
+     "median": 0.0177,
+     "p95": 0.0657,
+     "worst": 0.106
+    }
+   },
+   "pitch_spread": {
+    "right": 0.806,
+    "refused": 0.139,
+    "wrong_unwarned": 0.056,
+    "error": {
+     "n": 31,
+     "median": 0.0424,
+     "p95": 0.6469,
+     "worst": 2.4502
+    }
+   }
+  },
+  {
+   "noise": "Vacuum cleaner",
+   "speech_above_noise_db": 15,
+   "n": 36,
+   "loudness": {
+    "right": 0.25,
+    "refused": 0.75,
+    "wrong_unwarned": 0.0,
+    "error": {
+     "n": 9,
+     "median": 0.2751,
+     "p95": 0.6701,
+     "worst": 0.7298
+    }
+   },
+   "pause_share": {
+    "right": 0.0,
+    "refused": 1.0,
+    "wrong_unwarned": 0.0,
+    "error": {
+     "n": 0
+    }
+   },
+   "pitch_spread": {
+    "right": 0.056,
+    "refused": 0.944,
+    "wrong_unwarned": 0.0,
+    "error": {
+     "n": 2,
+     "median": 0.0119,
+     "p95": 0.012,
+     "worst": 0.012
+    }
+   }
+  },
+  {
+   "noise": "Vacuum cleaner",
+   "speech_above_noise_db": 10,
+   "n": 36,
+   "loudness": {
+    "right": 0.0,
+    "refused": 1.0,
+    "wrong_unwarned": 0.0,
+    "error": {
+     "n": 0
+    }
+   },
+   "pause_share": {
+    "right": 0.0,
+    "refused": 1.0,
+    "wrong_unwarned": 0.0,
+    "error": {
+     "n": 0
+    }
+   },
+   "pitch_spread": {
+    "right": 0.028,
+    "refused": 0.972,
+    "wrong_unwarned": 0.0,
+    "error": {
+     "n": 1,
+     "median": 0.1791,
+     "p95": 0.1791,
+     "worst": 0.1791
+    }
+   }
+  },
+  {
+   "noise": "Copy machine",
+   "speech_above_noise_db": 30,
+   "n": 36,
+   "loudness": {
+    "right": 0.944,
+    "refused": 0.056,
+    "wrong_unwarned": 0.0,
+    "error": {
+     "n": 34,
+     "median": 0.0746,
+     "p95": 0.2609,
+     "worst": 0.3315
+    }
+   },
+   "pause_share": {
+    "right": 0.917,
+    "refused": 0.056,
+    "wrong_unwarned": 0.028,
+    "error": {
+     "n": 34,
+     "median": 0.0,
+     "p95": 0.045,
+     "worst": 0.0578
+    }
+   },
+   "pitch_spread": {
+    "right": 1.0,
+    "refused": 0.0,
+    "wrong_unwarned": 0.0,
+    "error": {
+     "n": 36,
+     "median": 0.0066,
+     "p95": 0.093,
+     "worst": 0.5321
+    }
+   }
+  },
+  {
+   "noise": "Copy machine",
+   "speech_above_noise_db": 20,
+   "n": 36,
+   "loudness": {
+    "right": 0.528,
+    "refused": 0.472,
+    "wrong_unwarned": 0.0,
+    "error": {
+     "n": 19,
+     "median": 0.0527,
+     "p95": 0.2886,
+     "worst": 1.2051
+    }
+   },
+   "pause_share": {
+    "right": 0.611,
+    "refused": 0.167,
+    "wrong_unwarned": 0.222,
+    "error": {
+     "n": 30,
+     "median": 0.0222,
+     "p95": 0.1999,
+     "worst": 0.2692
+    }
+   },
+   "pitch_spread": {
+    "right": 1.0,
+    "refused": 0.0,
+    "wrong_unwarned": 0.0,
+    "error": {
+     "n": 36,
+     "median": 0.033,
+     "p95": 0.4574,
+     "worst": 0.5458
+    }
+   }
+  },
+  {
+   "noise": "Copy machine",
+   "speech_above_noise_db": 15,
+   "n": 36,
+   "loudness": {
+    "right": 0.528,
+    "refused": 0.444,
+    "wrong_unwarned": 0.028,
+    "error": {
+     "n": 20,
+     "median": 0.1121,
+     "p95": 1.2902,
+     "worst": 2.1817
+    }
+   },
+   "pause_share": {
+    "right": 0.194,
+    "refused": 0.806,
+    "wrong_unwarned": 0.0,
+    "error": {
+     "n": 7,
+     "median": 0.0037,
+     "p95": 0.0287,
+     "worst": 0.0302
+    }
+   },
+   "pitch_spread": {
+    "right": 1.0,
+    "refused": 0.0,
+    "wrong_unwarned": 0.0,
+    "error": {
+     "n": 36,
+     "median": 0.06,
+     "p95": 0.3114,
+     "worst": 0.5547
+    }
+   }
+  },
+  {
+   "noise": "Copy machine",
+   "speech_above_noise_db": 10,
+   "n": 36,
+   "loudness": {
+    "right": 0.472,
+    "refused": 0.528,
+    "wrong_unwarned": 0.0,
+    "error": {
+     "n": 17,
+     "median": 0.1349,
+     "p95": 0.6568,
+     "worst": 0.6974
+    }
+   },
+   "pause_share": {
+    "right": 0.0,
+    "refused": 1.0,
+    "wrong_unwarned": 0.0,
+    "error": {
+     "n": 0
+    }
+   },
+   "pitch_spread": {
+    "right": 0.944,
+    "refused": 0.0,
+    "wrong_unwarned": 0.056,
+    "error": {
+     "n": 36,
+     "median": 0.1105,
+     "p95": 0.557,
+     "worst": 5.4791
+    }
+   }
+  },
+  {
+   "noise": "Typing",
+   "speech_above_noise_db": 30,
+   "n": 36,
+   "loudness": {
+    "right": 0.972,
+    "refused": 0.028,
+    "wrong_unwarned": 0.0,
+    "error": {
+     "n": 35,
+     "median": 0.0177,
+     "p95": 0.3241,
+     "worst": 0.3833
+    }
+   },
+   "pause_share": {
+    "right": 0.944,
+    "refused": 0.028,
+    "wrong_unwarned": 0.028,
+    "error": {
+     "n": 35,
+     "median": 0.0,
+     "p95": 0.0428,
+     "worst": 0.0592
+    }
+   },
+   "pitch_spread": {
+    "right": 1.0,
+    "refused": 0.0,
+    "wrong_unwarned": 0.0,
+    "error": {
+     "n": 36,
+     "median": 0.0038,
+     "p95": 0.0292,
+     "worst": 0.0566
+    }
+   }
+  },
+  {
+   "noise": "Typing",
+   "speech_above_noise_db": 20,
+   "n": 36,
+   "loudness": {
+    "right": 0.833,
+    "refused": 0.167,
+    "wrong_unwarned": 0.0,
+    "error": {
+     "n": 30,
+     "median": 0.1368,
+     "p95": 0.7003,
+     "worst": 0.9184
+    }
+   },
+   "pause_share": {
+    "right": 0.722,
+    "refused": 0.111,
+    "wrong_unwarned": 0.167,
+    "error": {
+     "n": 32,
+     "median": 0.0063,
+     "p95": 0.1224,
+     "worst": 0.2033
+    }
+   },
+   "pitch_spread": {
+    "right": 1.0,
+    "refused": 0.0,
+    "wrong_unwarned": 0.0,
+    "error": {
+     "n": 36,
+     "median": 0.0268,
+     "p95": 0.1557,
+     "worst": 0.3971
+    }
+   }
+  },
+  {
+   "noise": "Typing",
+   "speech_above_noise_db": 15,
+   "n": 36,
+   "loudness": {
+    "right": 0.694,
+    "refused": 0.306,
+    "wrong_unwarned": 0.0,
+    "error": {
+     "n": 25,
+     "median": 0.2005,
+     "p95": 0.4361,
+     "worst": 0.9824
+    }
+   },
+   "pause_share": {
+    "right": 0.389,
+    "refused": 0.417,
+    "wrong_unwarned": 0.194,
+    "error": {
+     "n": 21,
+     "median": 0.0222,
+     "p95": 0.186,
+     "worst": 0.2114
+    }
+   },
+   "pitch_spread": {
+    "right": 0.972,
+    "refused": 0.0,
+    "wrong_unwarned": 0.028,
+    "error": {
+     "n": 36,
+     "median": 0.0703,
+     "p95": 0.2983,
+     "worst": 0.7317
+    }
+   }
+  },
+  {
+   "noise": "Typing",
+   "speech_above_noise_db": 10,
+   "n": 36,
+   "loudness": {
+    "right": 0.306,
+    "refused": 0.694,
+    "wrong_unwarned": 0.0,
+    "error": {
+     "n": 11,
+     "median": 0.4719,
+     "p95": 1.1354,
+     "worst": 1.1803
+    }
+   },
+   "pause_share": {
+    "right": 0.306,
+    "refused": 0.611,
+    "wrong_unwarned": 0.083,
+    "error": {
+     "n": 14,
+     "median": 0.011,
+     "p95": 0.1136,
+     "worst": 0.1791
+    }
+   },
+   "pitch_spread": {
+    "right": 0.694,
+    "refused": 0.25,
+    "wrong_unwarned": 0.056,
+    "error": {
+     "n": 27,
+     "median": 0.0872,
+     "p95": 0.5514,
+     "worst": 0.8212
+    }
+   }
+  },
+  {
+   "noise": "Door shutting",
+   "speech_above_noise_db": 30,
+   "n": 36,
+   "loudness": {
+    "right": 0.972,
+    "refused": 0.028,
+    "wrong_unwarned": 0.0,
+    "error": {
+     "n": 35,
+     "median": 0.0171,
+     "p95": 0.5674,
+     "worst": 0.7691
+    }
+   },
+   "pause_share": {
+    "right": 0.917,
+    "refused": 0.028,
+    "wrong_unwarned": 0.056,
+    "error": {
+     "n": 35,
+     "median": 0.0,
+     "p95": 0.0471,
+     "worst": 0.0595
+    }
+   },
+   "pitch_spread": {
+    "right": 1.0,
+    "refused": 0.0,
+    "wrong_unwarned": 0.0,
+    "error": {
+     "n": 36,
+     "median": 0.0041,
+     "p95": 0.0523,
+     "worst": 0.0722
+    }
+   }
+  },
+  {
+   "noise": "Door shutting",
+   "speech_above_noise_db": 20,
+   "n": 36,
+   "loudness": {
+    "right": 0.806,
+    "refused": 0.167,
+    "wrong_unwarned": 0.028,
+    "error": {
+     "n": 30,
+     "median": 0.1341,
+     "p95": 0.879,
+     "worst": 1.908
+    }
+   },
+   "pause_share": {
+    "right": 0.861,
+    "refused": 0.028,
+    "wrong_unwarned": 0.111,
+    "error": {
+     "n": 35,
+     "median": 0.0,
+     "p95": 0.1002,
+     "worst": 0.1276
+    }
+   },
+   "pitch_spread": {
+    "right": 0.972,
+    "refused": 0.0,
+    "wrong_unwarned": 0.028,
+    "error": {
+     "n": 36,
+     "median": 0.0265,
+     "p95": 0.3962,
+     "worst": 4.1337
+    }
+   }
+  },
+  {
+   "noise": "Door shutting",
+   "speech_above_noise_db": 15,
+   "n": 36,
+   "loudness": {
+    "right": 0.667,
+    "refused": 0.25,
+    "wrong_unwarned": 0.083,
+    "error": {
+     "n": 27,
+     "median": 0.2505,
+     "p95": 1.5257,
+     "worst": 1.9567
+    }
+   },
+   "pause_share": {
+    "right": 0.694,
+    "refused": 0.139,
+    "wrong_unwarned": 0.167,
+    "error": {
+     "n": 31,
+     "median": 0.006,
+     "p95": 0.1323,
+     "worst": 0.2199
+    }
+   },
+   "pitch_spread": {
+    "right": 0.861,
+    "refused": 0.028,
+    "wrong_unwarned": 0.111,
+    "error": {
+     "n": 35,
+     "median": 0.0472,
+     "p95": 2.2504,
+     "worst": 4.3966
+    }
+   }
+  },
+  {
+   "noise": "Door shutting",
+   "speech_above_noise_db": 10,
+   "n": 36,
+   "loudness": {
+    "right": 0.639,
+    "refused": 0.361,
+    "wrong_unwarned": 0.0,
+    "error": {
+     "n": 23,
+     "median": 0.3772,
+     "p95": 0.8854,
+     "worst": 1.1588
+    }
+   },
+   "pause_share": {
+    "right": 0.528,
+    "refused": 0.361,
+    "wrong_unwarned": 0.111,
+    "error": {
+     "n": 23,
+     "median": 0.0121,
+     "p95": 0.136,
+     "worst": 0.14
+    }
+   },
+   "pitch_spread": {
+    "right": 0.861,
+    "refused": 0.056,
+    "wrong_unwarned": 0.083,
+    "error": {
+     "n": 34,
+     "median": 0.0975,
+     "p95": 4.5829,
+     "worst": 6.3337
+    }
+   }
+  },
+  {
+   "noise": "Munching",
+   "speech_above_noise_db": 30,
+   "n": 36,
+   "loudness": {
+    "right": 0.972,
+    "refused": 0.028,
+    "wrong_unwarned": 0.0,
+    "error": {
+     "n": 35,
+     "median": 0.0172,
+     "p95": 0.4347,
+     "worst": 0.6149
+    }
+   },
+   "pause_share": {
+    "right": 0.917,
+    "refused": 0.028,
+    "wrong_unwarned": 0.056,
+    "error": {
+     "n": 35,
+     "median": 0.0,
+     "p95": 0.0488,
+     "worst": 0.193
+    }
+   },
+   "pitch_spread": {
+    "right": 1.0,
+    "refused": 0.0,
+    "wrong_unwarned": 0.0,
+    "error": {
+     "n": 36,
+     "median": 0.0049,
+     "p95": 0.0905,
+     "worst": 0.1709
+    }
+   }
+  },
+  {
+   "noise": "Munching",
+   "speech_above_noise_db": 20,
+   "n": 36,
+   "loudness": {
+    "right": 0.889,
+    "refused": 0.056,
+    "wrong_unwarned": 0.056,
+    "error": {
+     "n": 34,
+     "median": 0.0692,
+     "p95": 1.246,
+     "worst": 2.1295
+    }
+   },
+   "pause_share": {
+    "right": 0.694,
+    "refused": 0.111,
+    "wrong_unwarned": 0.194,
+    "error": {
+     "n": 32,
+     "median": 0.002,
+     "p95": 0.1454,
+     "worst": 0.1609
+    }
+   },
+   "pitch_spread": {
+    "right": 0.917,
+    "refused": 0.0,
+    "wrong_unwarned": 0.083,
+    "error": {
+     "n": 36,
+     "median": 0.0176,
+     "p95": 0.7203,
+     "worst": 6.8718
+    }
+   }
+  },
+  {
+   "noise": "Munching",
+   "speech_above_noise_db": 15,
+   "n": 36,
+   "loudness": {
+    "right": 0.75,
+    "refused": 0.25,
+    "wrong_unwarned": 0.0,
+    "error": {
+     "n": 27,
+     "median": 0.1295,
+     "p95": 0.58,
+     "worst": 0.7157
+    }
+   },
+   "pause_share": {
+    "right": 0.667,
+    "refused": 0.139,
+    "wrong_unwarned": 0.194,
+    "error": {
+     "n": 31,
+     "median": 0.0082,
+     "p95": 0.1366,
+     "worst": 0.1794
+    }
+   },
+   "pitch_spread": {
+    "right": 0.861,
+    "refused": 0.028,
+    "wrong_unwarned": 0.111,
+    "error": {
+     "n": 35,
+     "median": 0.047,
+     "p95": 2.4945,
+     "worst": 6.8683
+    }
+   }
+  },
+  {
+   "noise": "Munching",
+   "speech_above_noise_db": 10,
+   "n": 36,
+   "loudness": {
+    "right": 0.611,
+    "refused": 0.389,
+    "wrong_unwarned": 0.0,
+    "error": {
+     "n": 22,
+     "median": 0.2537,
+     "p95": 0.9446,
+     "worst": 0.9761
+    }
+   },
+   "pause_share": {
+    "right": 0.472,
+    "refused": 0.444,
+    "wrong_unwarned": 0.083,
+    "error": {
+     "n": 20,
+     "median": 0.0049,
+     "p95": 0.0993,
+     "worst": 0.1151
+    }
+   },
+   "pitch_spread": {
+    "right": 0.833,
+    "refused": 0.056,
+    "wrong_unwarned": 0.111,
+    "error": {
+     "n": 34,
+     "median": 0.1043,
+     "p95": 3.2655,
+     "worst": 6.8763
+    }
+   }
+  },
+  {
+   "noise": "Neighbours talking",
+   "speech_above_noise_db": 30,
+   "n": 36,
+   "loudness": {
+    "right": 0.861,
+    "refused": 0.111,
+    "wrong_unwarned": 0.028,
+    "error": {
+     "n": 32,
+     "median": 0.0329,
+     "p95": 0.1773,
+     "worst": 1.6778
+    }
+   },
+   "pause_share": {
+    "right": 0.944,
+    "refused": 0.028,
+    "wrong_unwarned": 0.028,
+    "error": {
+     "n": 35,
+     "median": 0.0,
+     "p95": 0.0439,
+     "worst": 0.0596
+    }
+   },
+   "pitch_spread": {
+    "right": 1.0,
+    "refused": 0.0,
+    "wrong_unwarned": 0.0,
+    "error": {
+     "n": 36,
+     "median": 0.0146,
+     "p95": 0.0562,
+     "worst": 0.1618
+    }
+   }
+  },
+  {
+   "noise": "Neighbours talking",
+   "speech_above_noise_db": 20,
+   "n": 36,
+   "loudness": {
+    "right": 0.667,
+    "refused": 0.25,
+    "wrong_unwarned": 0.083,
+    "error": {
+     "n": 27,
+     "median": 0.276,
+     "p95": 6.0384,
+     "worst": 7.5225
+    }
+   },
+   "pause_share": {
+    "right": 0.278,
+    "refused": 0.361,
+    "wrong_unwarned": 0.361,
+    "error": {
+     "n": 23,
+     "median": 0.0727,
+     "p95": 0.1903,
+     "worst": 0.3472
+    }
+   },
+   "pitch_spread": {
+    "right": 0.528,
+    "refused": 0.333,
+    "wrong_unwarned": 0.139,
+    "error": {
+     "n": 24,
+     "median": 0.1005,
+     "p95": 1.1017,
+     "worst": 1.9778
+    }
+   }
+  },
+  {
+   "noise": "Neighbours talking",
+   "speech_above_noise_db": 15,
+   "n": 36,
+   "loudness": {
+    "right": 0.389,
+    "refused": 0.528,
+    "wrong_unwarned": 0.083,
+    "error": {
+     "n": 17,
+     "median": 0.6999,
+     "p95": 11.2025,
+     "worst": 12.3297
+    }
+   },
+   "pause_share": {
+    "right": 0.167,
+    "refused": 0.611,
+    "wrong_unwarned": 0.222,
+    "error": {
+     "n": 14,
+     "median": 0.072,
+     "p95": 0.1773,
+     "worst": 0.1968
+    }
+   },
+   "pitch_spread": {
+    "right": 0.194,
+    "refused": 0.556,
+    "wrong_unwarned": 0.25,
+    "error": {
+     "n": 16,
+     "median": 0.744,
+     "p95": 2.6011,
+     "worst": 2.6349
+    }
+   }
+  },
+  {
+   "noise": "Neighbours talking",
+   "speech_above_noise_db": 10,
+   "n": 36,
+   "loudness": {
+    "right": 0.194,
+    "refused": 0.639,
+    "wrong_unwarned": 0.167,
+    "error": {
+     "n": 13,
+     "median": 1.4479,
+     "p95": 16.2819,
+     "worst": 17.1548
+    }
+   },
+   "pause_share": {
+    "right": 0.139,
+    "refused": 0.694,
+    "wrong_unwarned": 0.167,
+    "error": {
+     "n": 11,
+     "median": 0.0565,
+     "p95": 0.1654,
+     "worst": 0.1672
+    }
+   },
+   "pitch_spread": {
+    "right": 0.139,
+    "refused": 0.556,
+    "wrong_unwarned": 0.306,
+    "error": {
+     "n": 16,
+     "median": 0.7841,
+     "p95": 2.6169,
+     "worst": 2.8316
+    }
+   }
+  },
+  {
+   "noise": "Crowd babble",
+   "speech_above_noise_db": 30,
+   "n": 36,
+   "loudness": {
+    "right": 0.972,
+    "refused": 0.028,
+    "wrong_unwarned": 0.0,
+    "error": {
+     "n": 35,
+     "median": 0.0263,
+     "p95": 0.1584,
+     "worst": 0.3469
+    }
+   },
+   "pause_share": {
+    "right": 0.917,
+    "refused": 0.028,
+    "wrong_unwarned": 0.056,
+    "error": {
+     "n": 35,
+     "median": 0.0,
+     "p95": 0.0476,
+     "worst": 0.0596
+    }
+   },
+   "pitch_spread": {
+    "right": 1.0,
+    "refused": 0.0,
+    "wrong_unwarned": 0.0,
+    "error": {
+     "n": 36,
+     "median": 0.0084,
+     "p95": 0.0429,
+     "worst": 0.1012
+    }
+   }
+  },
+  {
+   "noise": "Crowd babble",
+   "speech_above_noise_db": 20,
+   "n": 36,
+   "loudness": {
+    "right": 0.694,
+    "refused": 0.306,
+    "wrong_unwarned": 0.0,
+    "error": {
+     "n": 25,
+     "median": 0.1225,
+     "p95": 0.6383,
+     "worst": 0.6536
+    }
+   },
+   "pause_share": {
+    "right": 0.306,
+    "refused": 0.5,
+    "wrong_unwarned": 0.194,
+    "error": {
+     "n": 18,
+     "median": 0.0245,
+     "p95": 0.2439,
+     "worst": 0.2656
+    }
+   },
+   "pitch_spread": {
+    "right": 0.806,
+    "refused": 0.194,
+    "wrong_unwarned": 0.0,
+    "error": {
+     "n": 29,
+     "median": 0.0423,
+     "p95": 0.3105,
+     "worst": 0.5673
+    }
+   }
+  },
+  {
+   "noise": "Crowd babble",
+   "speech_above_noise_db": 15,
+   "n": 36,
+   "loudness": {
+    "right": 0.389,
+    "refused": 0.611,
+    "wrong_unwarned": 0.0,
+    "error": {
+     "n": 14,
+     "median": 0.1009,
+     "p95": 0.7492,
+     "worst": 0.9324
+    }
+   },
+   "pause_share": {
+    "right": 0.028,
+    "refused": 0.889,
+    "wrong_unwarned": 0.083,
+    "error": {
+     "n": 4,
+     "median": 0.1105,
+     "p95": 0.2426,
+     "worst": 0.2584
+    }
+   },
+   "pitch_spread": {
+    "right": 0.417,
+    "refused": 0.528,
+    "wrong_unwarned": 0.056,
+    "error": {
+     "n": 17,
+     "median": 0.069,
+     "p95": 1.1163,
+     "worst": 2.7377
+    }
+   }
+  },
+  {
+   "noise": "Crowd babble",
+   "speech_above_noise_db": 10,
+   "n": 36,
+   "loudness": {
+    "right": 0.028,
+    "refused": 0.972,
+    "wrong_unwarned": 0.0,
+    "error": {
+     "n": 1,
+     "median": 1.2261,
+     "p95": 1.2261,
+     "worst": 1.2261
+    }
+   },
+   "pause_share": {
+    "right": 0.0,
+    "refused": 1.0,
+    "wrong_unwarned": 0.0,
+    "error": {
+     "n": 0
+    }
+   },
+   "pitch_spread": {
+    "right": 0.222,
+    "refused": 0.694,
+    "wrong_unwarned": 0.083,
+    "error": {
+     "n": 11,
+     "median": 0.1611,
+     "p95": 1.6365,
+     "worst": 1.8166
+    }
+   }
+  },
+  {
+   "noise": "Announcements",
+   "speech_above_noise_db": 30,
+   "n": 36,
+   "loudness": {
+    "right": 0.972,
+    "refused": 0.028,
+    "wrong_unwarned": 0.0,
+    "error": {
+     "n": 35,
+     "median": 0.0203,
+     "p95": 0.2145,
+     "worst": 0.4456
+    }
+   },
+   "pause_share": {
+    "right": 0.889,
+    "refused": 0.028,
+    "wrong_unwarned": 0.083,
+    "error": {
+     "n": 35,
+     "median": 0.0,
+     "p95": 0.056,
+     "worst": 0.2278
+    }
+   },
+   "pitch_spread": {
+    "right": 1.0,
+    "refused": 0.0,
+    "wrong_unwarned": 0.0,
+    "error": {
+     "n": 36,
+     "median": 0.0126,
+     "p95": 0.0704,
+     "worst": 0.2457
+    }
+   }
+  },
+  {
+   "noise": "Announcements",
+   "speech_above_noise_db": 20,
+   "n": 36,
+   "loudness": {
+    "right": 0.75,
+    "refused": 0.25,
+    "wrong_unwarned": 0.0,
+    "error": {
+     "n": 27,
+     "median": 0.1721,
+     "p95": 0.6197,
+     "worst": 0.6912
+    }
+   },
+   "pause_share": {
+    "right": 0.444,
+    "refused": 0.389,
+    "wrong_unwarned": 0.167,
+    "error": {
+     "n": 22,
+     "median": 0.0176,
+     "p95": 0.1087,
+     "worst": 0.1559
+    }
+   },
+   "pitch_spread": {
+    "right": 0.75,
+    "refused": 0.139,
+    "wrong_unwarned": 0.111,
+    "error": {
+     "n": 31,
+     "median": 0.041,
+     "p95": 0.8186,
+     "worst": 1.5122
+    }
+   }
+  },
+  {
+   "noise": "Announcements",
+   "speech_above_noise_db": 15,
+   "n": 36,
+   "loudness": {
+    "right": 0.306,
+    "refused": 0.694,
+    "wrong_unwarned": 0.0,
+    "error": {
+     "n": 11,
+     "median": 0.2313,
+     "p95": 0.7278,
+     "worst": 0.8588
+    }
+   },
+   "pause_share": {
+    "right": 0.028,
+    "refused": 0.944,
+    "wrong_unwarned": 0.028,
+    "error": {
+     "n": 2,
+     "median": 0.0657,
+     "p95": 0.1095,
+     "worst": 0.1143
+    }
+   },
+   "pitch_spread": {
+    "right": 0.139,
+    "refused": 0.806,
+    "wrong_unwarned": 0.056,
+    "error": {
+     "n": 7,
+     "median": 0.0617,
+     "p95": 1.4861,
+     "worst": 1.5534
+    }
+   }
+  },
+  {
+   "noise": "Announcements",
+   "speech_above_noise_db": 10,
+   "n": 36,
+   "loudness": {
+    "right": 0.0,
+    "refused": 0.972,
+    "wrong_unwarned": 0.028,
+    "error": {
+     "n": 1,
+     "median": 2.5295,
+     "p95": 2.5295,
+     "worst": 2.5295
+    }
+   },
+   "pause_share": {
+    "right": 0.0,
+    "refused": 0.972,
+    "wrong_unwarned": 0.028,
+    "error": {
+     "n": 1,
+     "median": 0.1143,
+     "p95": 0.1143,
+     "worst": 0.1143
+    }
+   },
+   "pitch_spread": {
+    "right": 0.056,
+    "refused": 0.917,
+    "wrong_unwarned": 0.028,
+    "error": {
+     "n": 3,
+     "median": 0.0632,
+     "p95": 1.6287,
+     "worst": 1.8026
+    }
+   }
+  },
+  {
+   "noise": "One other talker (TV)",
+   "speech_above_noise_db": 30,
+   "n": 36,
+   "loudness": {
+    "right": 0.972,
+    "refused": 0.028,
+    "wrong_unwarned": 0.0,
+    "error": {
+     "n": 35,
+     "median": 0.033,
+     "p95": 0.3419,
+     "worst": 0.3973
+    }
+   },
+   "pause_share": {
+    "right": 0.917,
+    "refused": 0.028,
+    "wrong_unwarned": 0.056,
+    "error": {
+     "n": 35,
+     "median": 0.0,
+     "p95": 0.0513,
+     "worst": 0.0912
+    }
+   },
+   "pitch_spread": {
+    "right": 0.972,
+    "refused": 0.0,
+    "wrong_unwarned": 0.028,
+    "error": {
+     "n": 36,
+     "median": 0.0104,
+     "p95": 0.0605,
+     "worst": 0.6487
+    }
+   }
+  },
+  {
+   "noise": "One other talker (TV)",
+   "speech_above_noise_db": 20,
+   "n": 36,
+   "loudness": {
+    "right": 0.667,
+    "refused": 0.306,
+    "wrong_unwarned": 0.028,
+    "error": {
+     "n": 25,
+     "median": 0.2869,
+     "p95": 1.1636,
+     "worst": 1.7298
+    }
+   },
+   "pause_share": {
+    "right": 0.167,
+    "refused": 0.694,
+    "wrong_unwarned": 0.139,
+    "error": {
+     "n": 11,
+     "median": 0.0124,
+     "p95": 0.1148,
+     "worst": 0.1341
+    }
+   },
+   "pitch_spread": {
+    "right": 0.278,
+    "refused": 0.667,
+    "wrong_unwarned": 0.056,
+    "error": {
+     "n": 12,
+     "median": 0.2133,
+     "p95": 2.3098,
+     "worst": 3.1363
+    }
+   }
+  },
+  {
+   "noise": "One other talker (TV)",
+   "speech_above_noise_db": 15,
+   "n": 36,
+   "loudness": {
+    "right": 0.306,
+    "refused": 0.694,
+    "wrong_unwarned": 0.0,
+    "error": {
+     "n": 11,
+     "median": 0.167,
+     "p95": 0.3861,
+     "worst": 0.4922
+    }
+   },
+   "pause_share": {
+    "right": 0.056,
+    "refused": 0.861,
+    "wrong_unwarned": 0.083,
+    "error": {
+     "n": 5,
+     "median": 0.068,
+     "p95": 0.1234,
+     "worst": 0.1341
+    }
+   },
+   "pitch_spread": {
+    "right": 0.083,
+    "refused": 0.806,
+    "wrong_unwarned": 0.111,
+    "error": {
+     "n": 7,
+     "median": 1.0614,
+     "p95": 3.3457,
+     "worst": 3.3879
+    }
+   }
+  },
+  {
+   "noise": "One other talker (TV)",
+   "speech_above_noise_db": 10,
+   "n": 36,
+   "loudness": {
+    "right": 0.083,
+    "refused": 0.833,
+    "wrong_unwarned": 0.083,
+    "error": {
+     "n": 6,
+     "median": 1.4377,
+     "p95": 2.6292,
+     "worst": 2.9606
+    }
+   },
+   "pause_share": {
+    "right": 0.111,
+    "refused": 0.778,
+    "wrong_unwarned": 0.111,
+    "error": {
+     "n": 8,
+     "median": 0.0541,
+     "p95": 0.1227,
+     "worst": 0.133
+    }
+   },
+   "pitch_spread": {
+    "right": 0.111,
+    "refused": 0.722,
+    "wrong_unwarned": 0.167,
+    "error": {
+     "n": 10,
+     "median": 1.3232,
+     "p95": 3.9959,
+     "worst": 4.1889
+    }
+   }
+  }
+ ],
+ "run": {
+  "command": "python -m bench.noise",
+  "at": "2026-12-25T15:57+00:00",
+  "seconds": 57.9,
+  "python": "3.13.18",
+  "packages": {
+   "numpy": "2.5.5",
+   "praat-parselmouth": "0.4.7",
+   "librosa": "1.1.0",
+   "silero-vad": "6.3",
+   "pyroomacoustics": "0.11.1",
+   "sarvamai": "0.1.52"
+  }
+ }
+}

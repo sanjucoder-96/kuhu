@@ -1,0 +1,177 @@
+{
+ "name": "timing",
+ "evidence": "synthetic",
+ "about": "Made-up syllable trains and held vowels whose speed and length are known.",
+ "limits": [
+  "Synthetic sounds are cleaner and more regular than people. Slurred syllables that run together will be harder."
+ ],
+ "sets": [],
+ "rows": [
+  {
+   "measure": "Pa-ta-ka speed, error in %",
+   "case": "2 a second",
+   "n": 216,
+   "refused": 0.042,
+   "median": 0.11,
+   "p95": 30.145
+  },
+  {
+   "measure": "Pa-ta-ka speed, error in %",
+   "case": "3 a second",
+   "n": 216,
+   "refused": 0.056,
+   "median": 0.131,
+   "p95": 5.854
+  },
+  {
+   "measure": "Pa-ta-ka speed, error in %",
+   "case": "4 a second",
+   "n": 216,
+   "refused": 0.083,
+   "median": 0.084,
+   "p95": 0.46
+  },
+  {
+   "measure": "Pa-ta-ka speed, error in %",
+   "case": "5 a second",
+   "n": 216,
+   "refused": 0.083,
+   "median": 0.069,
+   "p95": 0.675
+  },
+  {
+   "measure": "Pa-ta-ka speed, error in %",
+   "case": "6 a second",
+   "n": 216,
+   "refused": 0.083,
+   "median": 0.103,
+   "p95": 0.612
+  },
+  {
+   "measure": "Pa-ta-ka speed, error in %",
+   "case": "7 a second",
+   "n": 216,
+   "refused": 0.083,
+   "median": 0.094,
+   "p95": 2.673
+  },
+  {
+   "measure": "Pa-ta-ka speed, error in %",
+   "case": "timing 5% uneven",
+   "n": 432,
+   "refused": 0.069,
+   "median": 0.037,
+   "p95": 0.955
+  },
+  {
+   "measure": "Pa-ta-ka speed, error in %",
+   "case": "timing 15% uneven",
+   "n": 432,
+   "refused": 0.069,
+   "median": 0.119,
+   "p95": 0.891
+  },
+  {
+   "measure": "Pa-ta-ka speed, error in %",
+   "case": "timing 30% uneven",
+   "n": 432,
+   "refused": 0.076,
+   "median": 0.196,
+   "p95": 12.227
+  },
+  {
+   "measure": "Pa-ta-ka speed, error in %",
+   "case": "puff of air 15 dB below the vowel",
+   "n": 324,
+   "refused": 0.096,
+   "median": 0.072,
+   "p95": 0.325
+  },
+  {
+   "measure": "Pa-ta-ka speed, error in %",
+   "case": "puff of air 6 dB below the vowel",
+   "n": 324,
+   "refused": 0.096,
+   "median": 0.077,
+   "p95": 0.342
+  },
+  {
+   "measure": "Pa-ta-ka speed, error in %",
+   "case": "puff of air as strong as the vowel",
+   "n": 324,
+   "refused": 0.096,
+   "median": 0.087,
+   "p95": 0.504
+  },
+  {
+   "measure": "Pa-ta-ka speed, error in %",
+   "case": "puff of air 4 dB above the vowel",
+   "n": 324,
+   "refused": 0.0,
+   "median": 0.324,
+   "p95": 29.898
+  },
+  {
+   "measure": "Pa-ta-ka evenness, error",
+   "case": "timing 5% uneven",
+   "n": 432,
+   "refused": 0.069,
+   "median": 0.005,
+   "p95": 0.08
+  },
+  {
+   "measure": "Pa-ta-ka evenness, error",
+   "case": "timing 15% uneven",
+   "n": 432,
+   "refused": 0.069,
+   "median": 0.014,
+   "p95": 0.05
+  },
+  {
+   "measure": "Pa-ta-ka evenness, error",
+   "case": "timing 30% uneven",
+   "n": 432,
+   "refused": 0.076,
+   "median": 0.032,
+   "p95": 0.08
+  },
+  {
+   "measure": "Length of a held sound, error in s",
+   "case": "noise 35 dB below",
+   "n": 60,
+   "refused": 0.0,
+   "median": 0.01,
+   "p95": 0.01
+  },
+  {
+   "measure": "Length of a held sound, error in s",
+   "case": "noise 20 dB below",
+   "n": 60,
+   "refused": 0.0,
+   "median": 0.01,
+   "p95": 0.01
+  },
+  {
+   "measure": "Length of a held sound, error in s",
+   "case": "noise 12 dB below",
+   "n": 60,
+   "refused": 0.15,
+   "median": 0.03,
+   "p95": 0.03
+  }
+ ],
+ "run": {
+  "command": "python -m bench.timing",
+  "at": "2026-12-25T15:50+00:00",
+  "seconds": 23.9,
+  "python": "3.13.18",
+  "packages": {
+   "numpy": "2.5.5",
+   "praat-parselmouth": "0.4.7",
+   "librosa": "1.1.0",
+   "silero-vad": "6.3",
+   "pyroomacoustics": "0.11.1",
+   "sarvamai": "0.1.52"
+  }
+ }
+}

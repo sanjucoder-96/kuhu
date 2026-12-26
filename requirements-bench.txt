@@ -1,0 +1,8 @@
+librosa>=0.10
+scipy>=1.11
+soundfile>=0.12
+praat-parselmouth>=0.4.3
+silero-vad>=5
+onnxruntime>=1.17
+pyroomacoustics>=0.7
+playwright>=1.45

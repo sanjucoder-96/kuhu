@@ -1,0 +1,455 @@
+{
+  "reviewed_by": null,
+  "hold": "aaaah",
+  "train": "pa ta ka, pa ta ka, pa ta ka",
+  "reading": "Every morning I open the window and let the light in. The street is quiet, and the milk has just arrived. I make two cups of tea, one for me and one for my neighbour. We sit outside and talk about the day.",
+  "loudness": {
+    "1": [
+      {
+        "text": "Good morning!"
+      },
+      {
+        "text": "Come in."
+      },
+      {
+        "text": "Water, please."
+      },
+      {
+        "text": "I am here."
+      },
+      {
+        "text": "Thank you."
+      },
+      {
+        "text": "Wait for me."
+      }
+    ],
+    "2": [
+      {
+        "text": "Please open the door."
+      },
+      {
+        "text": "What time is lunch?"
+      },
+      {
+        "text": "I would like some tea."
+      },
+      {
+        "text": "Turn on the fan, please."
+      },
+      {
+        "text": "Where are my glasses?"
+      },
+      {
+        "text": "Call me in the evening."
+      }
+    ],
+    "3": [
+      {
+        "text": "I am going to the market to buy vegetables."
+      },
+      {
+        "text": "Can you help me find my blue shirt?"
+      },
+      {
+        "text": "The doctor asked me to come back on Monday."
+      },
+      {
+        "text": "Let us sit outside, the weather is lovely."
+      },
+      {
+        "text": "Tell everyone that dinner is ready now."
+      },
+      {
+        "text": "My grandson starts at his new school today."
+      }
+    ],
+    "4": [
+      {
+        "text": "Yesterday we took the early train, and by the time we arrived the whole town was awake."
+      },
+      {
+        "text": "First wash the rice, then add two cups of water, and cook it slowly with the lid on."
+      },
+      {
+        "text": "When I was young we walked to school, and we knew every shopkeeper along the road."
+      },
+      {
+        "text": "The meeting has moved to Friday afternoon, so please tell your brother and your aunt."
+      },
+      {
+        "text": "I read the newspaper from the last page, because the sports news is always at the back."
+      },
+      {
+        "text": "If it rains tomorrow, we can stay at home and listen to old songs together."
+      }
+    ]
+  },
+  "pitch": [
+    {
+      "text": "You are coming today?",
+      "cue": "Ask it. Let your voice climb at the end."
+    },
+    {
+      "text": "You are coming today!",
+      "cue": "Say it with delight."
+    },
+    {
+      "text": "I wanted the RED one, not the blue one.",
+      "cue": "Lift your voice on RED."
+    },
+    {
+      "text": "Really? That is wonderful news!",
+      "cue": "Start surprised, then happy."
+    },
+    {
+      "text": "Is this seat free?",
+      "cue": "Ask it politely. End high."
+    },
+    {
+      "text": "No, thank you. I am full!",
+      "cue": "Friendly, with a smile you can hear."
+    }
+  ],
+  "articulation": [
+    {
+      "text": "Peter bought a big basket.",
+      "cue": "Give every b and p a firm start."
+    },
+    {
+      "text": "Ten tiny tigers took a taxi.",
+      "cue": "Tap each t."
+    },
+    {
+      "text": "Kiran keeps the kettle in the kitchen.",
+      "cue": "Make each k crisp."
+    },
+    {
+      "text": "Buttercup, buttercup, buttercup.",
+      "cue": "Open your mouth wide for each part."
+    },
+    {
+      "text": "The first, the fifth and the sixth.",
+      "cue": "Finish every word."
+    },
+    {
+      "text": "Red lorry, yellow lorry.",
+      "cue": "Unhurried. Shape every sound."
+    }
+  ],
+  "pacing": [
+    {
+      "text": "I will have lunch / and then I will rest / for a little while."
+    },
+    {
+      "text": "Go straight / turn left at the temple / and stop at the blue gate."
+    },
+    {
+      "text": "My phone number / is on the paper / next to the clock."
+    },
+    {
+      "text": "After the bath / I like to sit in the sun / and read."
+    },
+    {
+      "text": "We need rice / we need oil / and we need some sugar."
+    },
+    {
+      "text": "Take one now / and take the other / after dinner."
+    }
+  ],
+  "not_heard": "Sorry, I couldn't hear you. Could you say that again?",
+  "scenes": [
+    {
+      "id": "family",
+      "title": "A call with family",
+      "partner": "a grown-up grandchild calling from another city",
+      "lines": [
+        "Hello! It's so good to hear you. How is your day going?",
+        "That sounds nice. What did you eat today?",
+        "I miss your cooking. Which dish should I learn first?",
+        "I will try it on Sunday. Shall I call you then?",
+        "Lovely. Take care, talk soon!"
+      ],
+      "hints": [
+        "Say how you are",
+        "Tell them what you ate",
+        "Name a dish",
+        "Say yes, and what time"
+      ]
+    },
+    {
+      "id": "food",
+      "title": "Ordering food",
+      "partner": "a waiter in a small restaurant",
+      "lines": [
+        "Welcome! What would you like to eat?",
+        "Good choice. Would you like it spicy or mild?",
+        "And something to drink?",
+        "It will take ten minutes. Is that all right?",
+        "Thank you. I will bring it to your table."
+      ],
+      "hints": [
+        "Name a dish",
+        "Spicy or mild",
+        "Tea, water, buttermilk",
+        "Say yes, or ask for it sooner"
+      ]
+    },
+    {
+      "id": "shop",
+      "title": "At the shop",
+      "partner": "a neighbourhood shopkeeper",
+      "lines": [
+        "Good morning! What do you need today?",
+        "How much shall I give you?",
+        "Anything else?",
+        "That is one hundred and twenty rupees. Do you want a bag?",
+        "Here you are. See you again!"
+      ],
+      "hints": [
+        "Name something to buy",
+        "Say how much",
+        "One more thing, or no",
+        "Yes or no"
+      ]
+    },
+    {
+      "id": "help",
+      "title": "Asking for help",
+      "partner": "a helpful stranger on the street",
+      "lines": [
+        "Hello, do you need some help?",
+        "Of course. Where do you want to go?",
+        "It is not far. Would you like to walk or take an auto?",
+        "Shall I call someone for you?",
+        "All right. Go carefully."
+      ],
+      "hints": [
+        "Say what you need",
+        "Name a place",
+        "Walk or auto",
+        "Say who to call, or no"
+      ]
+    },
+    {
+      "id": "doctor",
+      "title": "At the clinic desk",
+      "partner": "a receptionist at a clinic who only handles appointments and never gives medical advice",
+      "lines": [
+        "Good morning. May I have your name, please?",
+        "Which doctor would you like to see?",
+        "Is the morning or the evening better for you?",
+        "Will someone come with you?",
+        "Your appointment is booked. Please bring your old papers."
+      ],
+      "hints": [
+        "Say your name",
+        "Name the doctor or the department",
+        "Morning or evening",
+        "Say who is coming"
+      ]
+    }
+  ],
+  "ui": {
+    "tagline": "Let your voice reach across the lane.",
+    "intro": "Short daily voice practice for people living with Parkinson's or slurred, soft or unclear speech.",
+    "practise": "I want to practise",
+    "therapist": "I am a speech therapist",
+    "memory_link": "Memory cards for a family member",
+    "have_key": "I already have a key",
+    "key_label": "Your key",
+    "open": "Open",
+    "bad_key": "That key did not match. Check each letter and number.",
+    "back": "Back",
+    "next": "Next",
+    "about_you": "Before we begin",
+    "your_name": "What should we call you?",
+    "not_medical": "This is a practice aid. It does not diagnose, treat or replace a speech therapist, and it cannot promise your speech will improve.",
+    "agree_store": "Keep measurements of my voice, such as loudness and pauses, so I can see change. The recordings themselves are deleted straight away.",
+    "agree_send": "Also send some recordings to Sarvam, an Indian speech service, so that conversations can answer what I really said. Optional.",
+    "must_agree": "Please enter a name and tick the first box to go on.",
+    "begin": "Begin",
+    "keep_key": "Write this key down",
+    "keep_key_why": "It is the only way to open your records on another phone. Nobody can look it up for you.",
+    "written": "I have written it down",
+    "hello": "Hello, {name}",
+    "start_today": "Start today's practice",
+    "about_minutes": "About ten minutes. Stop whenever you like.",
+    "home": "Home",
+    "progress": "My voice",
+    "settings": "Settings",
+    "note_from": "From {name}",
+    "how_throat": "How does your throat feel?",
+    "fine": "Comfortable",
+    "tired": "Tired or dry",
+    "pain": "Sore or painful",
+    "rest_today": "Rest your voice today. If the pain or hoarseness lasts, speak to your therapist or doctor.",
+    "enough_today": "You have done enough for today. Your voice needs rest too.",
+    "urgent": "If your speech changed suddenly today, or you are choking or struggling to breathe, get medical help now. In India, call 112.",
+    "medicine": "When was your last dose of Parkinson's medicine?",
+    "medicine_why": "Speech can differ through the day. This only helps us compare fairly.",
+    "under2": "Less than 2 hours ago",
+    "2to4": "2 to 4 hours ago",
+    "over4": "More than 4 hours ago",
+    "none": "I don't take any",
+    "skip": "Skip",
+    "check_in": "Today's measure",
+    "check_why": "Use your everyday voice here. It is the same each time, so we can compare.",
+    "do_hold": "Take a breath, then hold this sound for as long as is comfortable.",
+    "do_train": "Repeat this quickly and evenly for about five seconds.",
+    "do_reading": "Read this aloud, the way you usually speak.",
+    "do_loudness": "Strong and clear. Send your voice to the lit window.",
+    "do_hidden": "Strong and clear. It is misty this time, so trust your own ear.",
+    "do_pitch": "Let your voice rise and fall.",
+    "do_articulation": "Slowly. Shape every sound.",
+    "do_pacing": "Take a small breath at every blue wave.",
+    "p_loudness": "Strong voice",
+    "p_pitch": "Lively voice",
+    "p_articulation": "Clear sounds",
+    "p_pacing": "Breath and pace",
+    "p_conversation": "Conversation",
+    "hear_it": "Hear it",
+    "speak": "Speak",
+    "get_ready": "Get ready…",
+    "listening": "Listening. Stops by itself when you finish.",
+    "stop": "Done",
+    "checking": "Measuring…",
+    "again": "Try again",
+    "end_visit": "Stop for today",
+    "step_of": "{n} / {of}",
+    "too_strong_live": "Ease off a little",
+    "f_strong": "It reached the window.",
+    "f_softer": "It stopped a little short of the window. Take a fuller breath, then send your voice across.",
+    "f_too_strong": "It went past the window. Strong should still feel easy, so ease off.",
+    "f_lively": "Your voice moved more than it usually does.",
+    "f_flat": "Close to your usual melody. Try making the high part higher.",
+    "f_breaths": "We could hear each pause.",
+    "f_rushed": "Some pauses were too short to notice. Stop fully at each wave.",
+    "f_done": "Recorded.",
+    "f_not_measured": "Good, that counts as practice. We could not measure this one fairly.",
+    "f_again": "We could not hear that well enough to measure it.",
+    "caught": "A computer listener caught {n} of {of} words. People often do better.",
+    "felt_q": "Before we look: how strong did that feel?",
+    "felt1": "Softer than usual",
+    "felt2": "Like usual",
+    "felt3": "A bit stronger",
+    "felt4": "Much stronger",
+    "felt_match": "Your ear was right: {truth}.",
+    "felt_miss": "It measured as: {truth}. This gap is common, and noticing it is the skill.",
+    "w_no_speech": "No voice reached the microphone. Bring the phone a little closer.",
+    "w_very_noisy": "The room is too noisy. Switch off the fan or TV if you can.",
+    "w_noisy": "There was some background noise, so a few numbers were left out.",
+    "w_clipped": "The sound was too strong for this microphone, so loudness was not scored. Move the phone a little further away.",
+    "w_processed": "This phone changes the sound by itself, so loudness was not scored.",
+    "w_processing_unknown": "This browser will not say whether it changes the sound, so loudness was not scored.",
+    "rest_now": "Rest your voice",
+    "sip": "Breathe. Take a sip of water if you like.",
+    "choose_scene": "Now use it in a conversation",
+    "scene_note": "You will be talking to a computer, not a real person.",
+    "no_scene": "Not today",
+    "scripted": "Written conversation: it does not depend on your words.",
+    "live": "It answers what it heard you say.",
+    "idea": "Idea: {hint}",
+    "finish": "Finish",
+    "how_now": "How does your throat feel now?",
+    "well_done": "Practice done",
+    "sum_met": "{n} of {of} measured tries reached their mark.",
+    "sum_none": "Every recording counted as practice.",
+    "rest_after": "Go gently for the rest of the day. The next visit will be shorter if your throat still feels this way.",
+    "m_loudness_db": "Everyday loudness",
+    "m_pitch_sd_st": "Rise and fall",
+    "m_hold_s": "Longest held sound",
+    "m_pause_share": "Time spent pausing",
+    "m_syllable_rate": "Reading speed",
+    "m_ddk_rate": "Pa-ta-ka speed",
+    "c_baseline": "Learning your usual. Days still needed: {n}.",
+    "c_wait": "Collecting. A change can be judged after more days: {n}.",
+    "c_steady": "No clear change yet. Ups and downs like these are normal.",
+    "c_higher": "Clearly higher than when you began.",
+    "c_lower": "Clearly lower than when you began.",
+    "band": "The shaded band covers your first week of practice days.",
+    "no_progress": "Nothing to show yet. Your first practice will appear here.",
+    "change_note": "These numbers describe recordings on this microphone. They do not show how your condition is changing. Talk to your therapist about any change that worries you.",
+    "ear": "How well your ear judged",
+    "ear_n": "Right {n} of {of} times in your last visit",
+    "visits_done": "Visits so far: {n}",
+    "share_title": "Share with your therapist",
+    "share_why": "They will see your measurements and can set your practice. They never hear recordings.",
+    "share_code": "Code from your therapist",
+    "share": "Share",
+    "no_such_code": "No therapist has that code. Please check it.",
+    "stop_sharing": "Stop sharing with {name}",
+    "therapist_unchecked": "Only therapists checked by the people who run this Kuhu have a code. Still, share only with someone you know.",
+    "language": "Language",
+    "send_on": "Send recordings to Sarvam for live conversation",
+    "download": "Download my data",
+    "sign_out": "Sign out on this phone",
+    "delete_all": "Delete everything",
+    "delete_sure": "Tap again to delete all your records. This cannot be undone.",
+    "defaults": "Your practice uses general starting limits. No therapist has set them for you.",
+    "limits_by": "Your practice was set by {name}.",
+    "mic_denied": "The microphone is blocked. Allow it in your browser's settings, then try again.",
+    "mic_missing": "No microphone was found.",
+    "mic_insecure": "The microphone only works on a secure (https) address or on this computer.",
+    "mic_failed": "The microphone did not start. Close other apps that use it and try again.",
+    "offline": "The connection dropped. Please try again.",
+    "no_voice": "No voice for this language is available here. Please read it on the screen.",
+    "do_first": "Strong and clear, as if to someone across the lane.",
+    "w_other_voice": "Another voice was heard, perhaps a television, so some numbers were left out.",
+    "w_sudden_noise": "A sudden sound got in the way, so pauses were not counted.",
+    "w_room_changed": "The sound of the room changed while you spoke, so loudness was not scored.",
+    "w_interrupted": "The recording was cut short, so some numbers were left out.",
+    "cut_off": "Something interrupted the recording. Nothing was counted. Please try again.",
+    "mic_silent": "The microphone is on but sends no sound. Close other apps, or close this browser fully and open it again.",
+    "mic_in_app": "The microphone does not work inside this app. Open this page in Chrome or Safari.",
+    "records_busy": "This could not be saved just now. Nothing was lost or counted. Please try again.",
+    "not_sent": "Your recording is still on this phone, but it could not be sent.",
+    "send_again": "Send it again",
+    "slow_down": "That was many tries in a short time. Please wait a few minutes.",
+    "enough_tries": "That is enough of this one. Let us go on.",
+    "resume": "Go on with your practice",
+    "resume_why": "You stopped in the middle. Your earlier recordings are kept.",
+    "leaf_days": "One leaf for each day you practised.",
+    "c_unsure": "Different from when you began, but there may be an ordinary reason.",
+    "c_stale": "Your last measure is more than six weeks old.",
+    "k_medicine": "Your medicine timing was different on these days.",
+    "k_fewer_days": "You practised on fewer days than at the start, and good days may be the ones we see.",
+    "k_distance": "The phone may have been nearer or further away than before.",
+    "see_numbers": "See the numbers",
+    "other_phone": "{n} days were recorded on another phone or microphone. They are not mixed in here.",
+    "other_text": "{n} days were read in another language. Another text gives other numbers, so they are not mixed in here.",
+    "phone_place": "Keep the phone in the same place every time, about two hand-spans from your mouth.",
+    "check_code": "Look up this code",
+    "share_with": "Share with {name}?",
+    "share_long": "For how long?",
+    "d90": "3 months",
+    "d180": "6 months",
+    "d365": "1 year",
+    "not_them": "No, go back",
+    "sees_until": "{name} can see your measurements until {date}.",
+    "opened_title": "Who opened your records",
+    "opened_none": "Nobody yet.",
+    "new_key": "Get a new key",
+    "new_key_why": "Use this if you lost a phone or someone saw your key. The old key stops working and every other phone is signed out.",
+    "kept_for": "Everything is erased by itself after {n} days without use.",
+    "easier": "Make it easier",
+    "big_text": "Larger letters",
+    "contrast": "Stronger contrast",
+    "calm": "Less movement",
+    "hands_free": "Hands-free practice",
+    "hands_free_why": "Reads each step aloud, listens by itself, then moves on. Tap the bar with your voice in it to stop.",
+    "next_in": "Next in {n}",
+    "wait": "Wait",
+    "a_urgent": "Is something wrong right now?",
+    "a_urgent_why": "If this is real, stop practising. Call 112, or call out to someone near you.",
+    "a_distress": "That sounded heavy.",
+    "a_distress_why": "You do not have to carry it alone. Tele-MANAS listens free of charge, day and night, in many Indian languages. If you are in danger now, call 112.",
+    "call": "Call {n}",
+    "carry_on": "I am all right. Carry on.",
+    "partner_thinks": "One moment…",
+    "check_phone": "Check this phone's microphone",
+    "tested": "What has been tested, and what has not",
+    "skip_to": "Skip to the main part",
+    "my_data": "My data and key"
+  }
+}

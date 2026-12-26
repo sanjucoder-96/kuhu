@@ -1,0 +1,114 @@
+/* The evidence page.  Each kind of proof has its own edge, drawn on every section, so that no part
+   of the page can be mistaken for a stronger kind: dotted for nothing, dashed for simulation,
+   hatched for made-up sounds, ink for volunteers, green for patients' voices. */
+.evidence { max-width: 76rem; margin: 0 auto; padding: 2rem var(--edge) 5rem; display: grid; gap: 4.5rem; }
+.evidence > *, .chapter > * { min-width: 0; }
+.evidence .top { display: grid; gap: 1.2rem; justify-items: start; }
+.evidence .top h1 { font-size: clamp(2.6rem, 1.3rem + 5.6vw, 5.4rem); max-width: 11ch; line-height: 1.02; }
+.lead { font: 400 clamp(1.15rem, 1rem + 0.7vw, 1.5rem)/1.45 var(--display); max-width: 44ch; }
+
+/* the bridge */
+.bridge ol { list-style: none; padding: 3.4rem 0 0; display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; }
+.span { position: relative; display: grid; gap: 0.2rem; align-content: start; padding-right: 1.1rem; }
+.span svg:not(.koel) { width: calc(100% + 1.1rem); height: clamp(70px, 9vw, 120px); margin-bottom: 0.5rem; overflow: visible; }
+.span path { vector-effect: non-scaling-stroke; }
+.span > svg path { fill: var(--ink); }
+.span.is-simulated > svg path { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-dasharray: 9 7; }
+.span.is-synthetic > svg path { fill: #a9b2cc; stroke: var(--ink); stroke-width: 2.5; }
+.span.is-patients > svg path { fill: var(--leaf); }
+.span.is-open > svg path { fill: none; stroke: var(--soft); stroke-width: 2.5; stroke-dasharray: 1 9; stroke-linecap: round; }
+.span a { font: 400 1.3rem/1.2 var(--display); }
+.span .bird { position: absolute; right: 0.4rem; top: -4.05rem; width: 5rem; z-index: 1; pointer-events: none; }
+.span .bird .koel { width: 5rem; height: auto; }
+
+/* chapters */
+.chapter { display: grid; gap: 2.6rem; scroll-margin-top: 1rem; }
+.chapter > header { display: grid; gap: 1rem; border-top: 10px solid var(--ink); padding-top: 1.2rem; }
+.chapter > header h2 { font-size: clamp(2rem, 1.4rem + 2.6vw, 3.3rem); line-height: 1.08; max-width: 22ch; }
+.chapter > header > p { max-width: 38rem; }
+.chapter.is-patients > header { border-color: var(--leaf); }
+.chapter.is-simulated > header { border-top-style: dashed; border-top-width: 5px; }
+.chapter.is-synthetic > header { border-image: repeating-linear-gradient(135deg, var(--ink) 0 4px, transparent 4px 10px) 10; }
+.chapter.is-open > header { border-top: 7px dotted var(--soft); }
+.chapter dl { display: grid; gap: 1rem 3rem; margin: 0; }
+.chapter dt { font-weight: 650; }
+.chapter dd { margin: 0; max-width: 36rem; }
+@media (min-width: 800px) { .chapter dl { grid-template-columns: 1fr 1fr; } }
+
+.entries { list-style: none; padding: 0; }
+.entries li { display: grid; gap: 0.5rem 2rem; padding: 1rem 0; border-top: 1.5px solid var(--line); align-items: start; }
+.entries .what { font-weight: 600; }
+@media (min-width: 800px) {
+  .entries li { grid-template-columns: minmax(0, 6fr) minmax(0, 3fr) minmax(0, 3fr); }
+  .entries.two li { grid-template-columns: 1fr 1fr; }
+}
+
+.finding { display: grid; gap: 1.6rem; border-top: 1.5px solid var(--line); padding-top: 1.6rem; min-width: 0; }
+.finding .words { display: grid; gap: 1rem; align-content: start; max-width: 34rem; }
+.finding .claim { font: 400 clamp(1.5rem, 1.2rem + 1.1vw, 2.1rem)/1.18 var(--display); text-wrap: balance; }
+.finding h4, .proof h4 { font: 650 1rem/1.35 var(--text); margin-top: 0.8rem; }
+.proof { display: grid; gap: 1rem; align-content: start; min-width: 0; }
+@media (min-width: 1000px) {
+  .finding { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 4rem; }
+  .finding .words { position: sticky; top: 1.6rem; align-self: start; } /* the claim stays beside its proof */
+}
+
+.kind { justify-self: start; border: 2px solid var(--ink); border-radius: 1.2rem; padding: 0.15rem 0.8rem; font-size: 0.8rem; line-height: 1.4; font-weight: 650; color: var(--ink); display: inline-block; }
+.kind.is-volunteers { background: var(--ink); color: #fff; }
+.kind.is-patients { background: var(--leaf); border-color: var(--leaf); color: #fff; }
+.kind.is-simulated { border-style: dashed; }
+.kind.is-open { border-style: dotted; border-color: var(--soft); }
+
+.legend { display: flex; flex-wrap: wrap; gap: 0.3rem 1.2rem; list-style: none; padding: 0; }
+.legend li { display: flex; align-items: center; gap: 0.45rem; }
+.bar { width: 100%; overflow: visible; }
+.share, .bar-row { display: grid; grid-template-columns: 8.4rem minmax(0, 1fr) 4rem; align-items: center; gap: 0.3rem 0.8rem; }
+.lengths { display: grid; gap: 0.6rem; }
+.bar-row { grid-template-columns: 11rem minmax(0, 1fr) 5.2rem; }
+.share b, .bar-row b, .range-row b { font-variant-numeric: tabular-nums; }
+.wrong-text { color: #a30f28; }
+rect.main { fill: var(--blue); }
+rect.quiet { fill: #b9c2d8; }
+rect.wrong { fill: var(--crimson); }
+.goal { stroke: var(--ink); stroke-width: 2; }
+.grid { stroke: #d5dae7; stroke-width: 1; }
+
+/* counts with their intervals: ours in blue, the others in grey, every value written out */
+.ranges { display: grid; gap: 0.25rem; }
+.range-row { display: grid; grid-template-columns: 11rem minmax(0, 1fr) 5.2rem; align-items: center; gap: 0.8rem; }
+.reachline { stroke: #7b84a3; stroke-width: 2.5; stroke-linecap: round; }
+.spot { fill: #5c6585; stroke: var(--paper); stroke-width: 2; }
+.ours span { font-weight: 650; }
+.ours .reachline { stroke: var(--blue); stroke-width: 4; }
+.ours .spot { fill: var(--blue); r: 8px; }
+.scale { display: flex; justify-content: space-between; }
+
+.series polyline, .series line { fill: none; stroke-width: 2.5; stroke-linejoin: round; }
+.series circle { stroke: var(--paper); stroke-width: 2; }
+.series circle.reach { fill: transparent; stroke: none; }
+.series.main { stroke: var(--blue); } .series.main circle:not(.reach) { fill: var(--blue); }
+.series.second { stroke: #c96a00; stroke-dasharray: 9 4; } .series.second circle:not(.reach) { fill: #c96a00; stroke-dasharray: none; }
+.series.third { stroke: #8a2f8f; stroke-dasharray: 3 4; } .series.third circle:not(.reach) { fill: #8a2f8f; stroke-dasharray: none; }
+.series.fourth { stroke: #0b8a6e; stroke-dasharray: 12 4 2 4; } .series.fourth circle:not(.reach) { fill: #0b8a6e; stroke-dasharray: none; }
+pre, code { font-family: ui-monospace, "Cascadia Mono", Menlo, monospace; font-size: 0.85em; }
+pre { background: var(--ink); color: #fff; border-radius: 18px; padding: 1.1rem 1.3rem; overflow-x: auto; }
+
+.evidence a { color: inherit; font-weight: 600; text-underline-offset: 0.3em; text-decoration-thickness: 2px; display: inline-flex; align-items: center; min-height: 48px; }
+.evidence .back { font: 400 1.6rem/1 var(--display); text-decoration: none; }
+.evidence .span a { font-weight: 400; }
+.evidence td, .evidence th { overflow-wrap: normal; }
+@media (max-width: 700px) {
+  .finding table { font-size: 0.85rem; }
+  .bridge ol { grid-auto-flow: row; padding-top: 1rem; gap: 0; }
+  .span { grid-template-columns: 74px minmax(0, 1fr); column-gap: 1rem; padding: 0 0 1rem; }
+  .span > svg:not(.koel) { width: 74px; height: 74px; grid-row: 1 / 4; margin: 0; }
+  .span > * { grid-column: 2; }
+  .span > svg { grid-column: 1; }
+  .span .bird { display: none; }
+  .span a { min-height: 44px; }
+  .bar-row, .range-row { grid-template-columns: minmax(0, 1fr) auto; row-gap: 0.1rem; }
+  .bar-row > span, .range-row > span:first-child { grid-column: 1 / 3; }
+  .range-row.foot > span:first-child { display: none; }
+  .range-row.foot > .scale { grid-column: 1; }
+  .share { grid-template-columns: 6.4rem minmax(0, 1fr) 3.2rem; }
+}

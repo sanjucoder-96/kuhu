@@ -1,0 +1,16 @@
+{
+  "name": "Kuhu: voice practice",
+  "short_name": "Kuhu",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#171a45",
+  "theme_color": "#171a45",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

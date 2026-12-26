@@ -1,0 +1,258 @@
+{
+ "name": "conventional",
+ "evidence": "patients",
+ "about": "171 recordings of volunteers and of people with and without Parkinson's (held-out speakers). The voice stays the same and only the circumstances change.",
+ "limits": [
+  "Pauses, doors and fans were added by computer.",
+  "For a clean recording from start to end, plain RMS is closer to the calibrated level than Kuhu (see the held-out test)."
+ ],
+ "sets": [
+  {
+   "name": "FLEURS, development part",
+   "licence": "CC BY 4.0",
+   "source": "https://storage.googleapis.com/xtreme_translations/FLEURS102/{lang}.tar.gz"
+  },
+  {
+   "name": "MDVR-KCL",
+   "licence": "CC BY 4.0",
+   "source": "https://zenodo.org/records/2867216"
+  },
+  {
+   "name": "MS-SNSD test noises",
+   "licence": "MIT",
+   "source": "https://github.com/microsoft/MS-SNSD"
+  }
+ ],
+ "rows": [
+  {
+   "case": "pauses twice as long",
+   "tool": "Kuhu",
+   "n": 117,
+   "refused": 0.0,
+   "median_error_db": 0.0,
+   "p95_error_db": 0.13,
+   "wrong_by_more_than_1_5_db": 0.0
+  },
+  {
+   "case": "pauses twice as long",
+   "tool": "Plain RMS",
+   "n": 117,
+   "refused": 0.0,
+   "median_error_db": 0.48,
+   "p95_error_db": 1.45,
+   "wrong_by_more_than_1_5_db": 0.051
+  },
+  {
+   "case": "pauses twice as long",
+   "tool": "Praat mean intensity",
+   "n": 117,
+   "refused": 0.0,
+   "median_error_db": 0.48,
+   "p95_error_db": 1.46,
+   "wrong_by_more_than_1_5_db": 0.051
+  },
+  {
+   "case": "pauses twice as long",
+   "tool": "Praat 90th percentile",
+   "n": 117,
+   "refused": 0.0,
+   "median_error_db": 0.36,
+   "p95_error_db": 2.78,
+   "wrong_by_more_than_1_5_db": 0.137
+  },
+  {
+   "case": "three more seconds of silence",
+   "tool": "Kuhu",
+   "n": 171,
+   "refused": 0.018,
+   "median_error_db": 0.0,
+   "p95_error_db": 0.06,
+   "wrong_by_more_than_1_5_db": 0.0
+  },
+  {
+   "case": "three more seconds of silence",
+   "tool": "Plain RMS",
+   "n": 171,
+   "refused": 0.0,
+   "median_error_db": 0.75,
+   "p95_error_db": 1.32,
+   "wrong_by_more_than_1_5_db": 0.018
+  },
+  {
+   "case": "three more seconds of silence",
+   "tool": "Praat mean intensity",
+   "n": 171,
+   "refused": 0.0,
+   "median_error_db": 0.75,
+   "p95_error_db": 1.33,
+   "wrong_by_more_than_1_5_db": 0.018
+  },
+  {
+   "case": "three more seconds of silence",
+   "tool": "Praat 90th percentile",
+   "n": 171,
+   "refused": 0.0,
+   "median_error_db": 0.62,
+   "p95_error_db": 1.7,
+   "wrong_by_more_than_1_5_db": 0.076
+  },
+  {
+   "case": "a door in a pause",
+   "tool": "Kuhu",
+   "n": 117,
+   "refused": 0.402,
+   "median_error_db": 0.01,
+   "p95_error_db": 0.1,
+   "wrong_by_more_than_1_5_db": 0.0
+  },
+  {
+   "case": "a door in a pause",
+   "tool": "Plain RMS",
+   "n": 117,
+   "refused": 0.0,
+   "median_error_db": 0.57,
+   "p95_error_db": 1.27,
+   "wrong_by_more_than_1_5_db": 0.043
+  },
+  {
+   "case": "a door in a pause",
+   "tool": "Praat mean intensity",
+   "n": 117,
+   "refused": 0.0,
+   "median_error_db": 0.54,
+   "p95_error_db": 1.2,
+   "wrong_by_more_than_1_5_db": 0.026
+  },
+  {
+   "case": "a door in a pause",
+   "tool": "Praat 90th percentile",
+   "n": 117,
+   "refused": 0.0,
+   "median_error_db": 0.38,
+   "p95_error_db": 1.64,
+   "wrong_by_more_than_1_5_db": 0.051
+  },
+  {
+   "case": "a fan, 20 dB below the voice",
+   "tool": "Kuhu",
+   "n": 171,
+   "refused": 0.023,
+   "median_error_db": 0.07,
+   "p95_error_db": 0.44,
+   "wrong_by_more_than_1_5_db": 0.0
+  },
+  {
+   "case": "a fan, 20 dB below the voice",
+   "tool": "Plain RMS",
+   "n": 171,
+   "refused": 0.0,
+   "median_error_db": 0.07,
+   "p95_error_db": 0.17,
+   "wrong_by_more_than_1_5_db": 0.0
+  },
+  {
+   "case": "a fan, 20 dB below the voice",
+   "tool": "Praat mean intensity",
+   "n": 171,
+   "refused": 0.0,
+   "median_error_db": 0.07,
+   "p95_error_db": 0.17,
+   "wrong_by_more_than_1_5_db": 0.0
+  },
+  {
+   "case": "a fan, 20 dB below the voice",
+   "tool": "Praat 90th percentile",
+   "n": 171,
+   "refused": 0.0,
+   "median_error_db": 0.03,
+   "p95_error_db": 0.18,
+   "wrong_by_more_than_1_5_db": 0.006
+  },
+  {
+   "case": "a fan, 12 dB below the voice",
+   "tool": "Kuhu",
+   "n": 171,
+   "refused": 0.211,
+   "median_error_db": 0.39,
+   "p95_error_db": 0.95,
+   "wrong_by_more_than_1_5_db": 0.029
+  },
+  {
+   "case": "a fan, 12 dB below the voice",
+   "tool": "Plain RMS",
+   "n": 171,
+   "refused": 0.0,
+   "median_error_db": 0.44,
+   "p95_error_db": 0.97,
+   "wrong_by_more_than_1_5_db": 0.012
+  },
+  {
+   "case": "a fan, 12 dB below the voice",
+   "tool": "Praat mean intensity",
+   "n": 171,
+   "refused": 0.0,
+   "median_error_db": 0.44,
+   "p95_error_db": 0.96,
+   "wrong_by_more_than_1_5_db": 0.012
+  },
+  {
+   "case": "a fan, 12 dB below the voice",
+   "tool": "Praat 90th percentile",
+   "n": 171,
+   "refused": 0.0,
+   "median_error_db": 0.17,
+   "p95_error_db": 1.14,
+   "wrong_by_more_than_1_5_db": 0.035
+  },
+  {
+   "case": "neighbours, 20 dB below the voice",
+   "tool": "Kuhu",
+   "n": 171,
+   "refused": 0.041,
+   "median_error_db": 0.11,
+   "p95_error_db": 0.85,
+   "wrong_by_more_than_1_5_db": 0.035
+  },
+  {
+   "case": "neighbours, 20 dB below the voice",
+   "tool": "Plain RMS",
+   "n": 171,
+   "refused": 0.0,
+   "median_error_db": 0.07,
+   "p95_error_db": 0.16,
+   "wrong_by_more_than_1_5_db": 0.0
+  },
+  {
+   "case": "neighbours, 20 dB below the voice",
+   "tool": "Praat mean intensity",
+   "n": 171,
+   "refused": 0.0,
+   "median_error_db": 0.07,
+   "p95_error_db": 0.16,
+   "wrong_by_more_than_1_5_db": 0.0
+  },
+  {
+   "case": "neighbours, 20 dB below the voice",
+   "tool": "Praat 90th percentile",
+   "n": 171,
+   "refused": 0.0,
+   "median_error_db": 0.03,
+   "p95_error_db": 0.22,
+   "wrong_by_more_than_1_5_db": 0.012
+  }
+ ],
+ "run": {
+  "command": "python -m bench.conventional",
+  "at": "2026-12-25T15:41+00:00",
+  "seconds": 26.6,
+  "python": "3.13.18",
+  "packages": {
+   "numpy": "2.5.5",
+   "praat-parselmouth": "0.4.7",
+   "librosa": "1.1.0",
+   "silero-vad": "6.3",
+   "pyroomacoustics": "0.11.1",
+   "sarvamai": "0.1.52"
+  }
+ }
+}

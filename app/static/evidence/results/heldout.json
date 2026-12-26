@@ -1,0 +1,995 @@
+{
+ "name": "heldout",
+ "evidence": "volunteers",
+ "about": "AVID: 50 healthy speakers who read softly, normally, loudly and very loudly in two sessions. Kuhu had never been given these voices, and the questions were written down first.",
+ "limits": [
+  "Healthy people, English. Speaking louder on request is not the same as progress in therapy.",
+  "The later values come from a second session, not from later days."
+ ],
+ "sets": [
+  {
+   "name": "AVID",
+   "licence": "CC BY 4.0",
+   "source": "https://zenodo.org/records/10524873"
+  }
+ ],
+ "first_days": 8,
+ "left_out": {
+  "nothing changed": 0,
+  "normal to loud, by the speaker": 0,
+  "soft to normal, by the speaker": 1,
+  "5 dB added by computer": 0,
+  "3 dB added by computer": 0
+ },
+ "other_measures": [
+  {
+   "measure": "pitch_sd_st",
+   "people": 49,
+   "called": 2,
+   "interval_95": [
+    0.005,
+    0.1398
+   ]
+  },
+  {
+   "measure": "pause_share",
+   "people": 49,
+   "called": 0,
+   "interval_95": [
+    0.0,
+    0.0725
+   ]
+  }
+ ],
+ "step_sizes_db": {
+  "session 2 minus session 1, both normal": {
+   "median": 0.9,
+   "p5": -1.52,
+   "p95": 2.85,
+   "sd": 1.53
+  },
+  "loud minus normal": {
+   "median": 8.52,
+   "p5": 4.94,
+   "p95": 13.45,
+   "sd": 2.6
+  },
+  "normal minus soft": {
+   "median": 6.79,
+   "p5": 3.21,
+   "p95": 10.58,
+   "sd": 2.31
+  }
+ },
+ "loudness": [
+  {
+   "room": "clean",
+   "tool": "Kuhu",
+   "asked": 600,
+   "refused": 0.007,
+   "median_error_db": 0.28,
+   "p95_error_db": 1.02,
+   "wrong_by_more_than_2_db": 0.007,
+   "weighting": "Z",
+   "only_where_kuhu_answers": false
+  },
+  {
+   "room": "clean",
+   "tool": "Plain RMS",
+   "asked": 600,
+   "refused": 0.0,
+   "median_error_db": 0.02,
+   "p95_error_db": 0.07,
+   "wrong_by_more_than_2_db": 0.012,
+   "weighting": "Z",
+   "only_where_kuhu_answers": false
+  },
+  {
+   "room": "clean",
+   "tool": "Praat mean intensity",
+   "asked": 600,
+   "refused": 0.0,
+   "median_error_db": 0.02,
+   "p95_error_db": 0.07,
+   "wrong_by_more_than_2_db": 0.008,
+   "weighting": "Z",
+   "only_where_kuhu_answers": false
+  },
+  {
+   "room": "clean",
+   "tool": "Kuhu",
+   "asked": 600,
+   "refused": 0.007,
+   "median_error_db": 1.89,
+   "p95_error_db": 3.97,
+   "wrong_by_more_than_2_db": 0.46,
+   "weighting": "A",
+   "only_where_kuhu_answers": false
+  },
+  {
+   "room": "clean",
+   "tool": "Plain RMS",
+   "asked": 600,
+   "refused": 0.0,
+   "median_error_db": 1.8,
+   "p95_error_db": 4.0,
+   "wrong_by_more_than_2_db": 0.42,
+   "weighting": "A",
+   "only_where_kuhu_answers": false
+  },
+  {
+   "room": "clean",
+   "tool": "Praat mean intensity",
+   "asked": 600,
+   "refused": 0.0,
+   "median_error_db": 1.8,
+   "p95_error_db": 4.0,
+   "wrong_by_more_than_2_db": 0.42,
+   "weighting": "A",
+   "only_where_kuhu_answers": false
+  },
+  {
+   "room": "in added noise",
+   "tool": "Kuhu",
+   "asked": 1800,
+   "refused": 0.286,
+   "median_error_db": 0.3,
+   "p95_error_db": 1.01,
+   "wrong_by_more_than_2_db": 0.004,
+   "weighting": "Z",
+   "only_where_kuhu_answers": false
+  },
+  {
+   "room": "in added noise",
+   "tool": "Plain RMS",
+   "asked": 1800,
+   "refused": 0.0,
+   "median_error_db": 0.26,
+   "p95_error_db": 1.57,
+   "wrong_by_more_than_2_db": 0.033,
+   "weighting": "Z",
+   "only_where_kuhu_answers": false
+  },
+  {
+   "room": "in added noise",
+   "tool": "Praat mean intensity",
+   "asked": 1800,
+   "refused": 0.0,
+   "median_error_db": 0.26,
+   "p95_error_db": 1.57,
+   "wrong_by_more_than_2_db": 0.032,
+   "weighting": "Z",
+   "only_where_kuhu_answers": false
+  },
+  {
+   "room": "in added noise",
+   "tool": "Kuhu",
+   "asked": 1285,
+   "refused": 0.0,
+   "median_error_db": 0.3,
+   "p95_error_db": 1.01,
+   "wrong_by_more_than_2_db": 0.005,
+   "weighting": "Z",
+   "only_where_kuhu_answers": true
+  },
+  {
+   "room": "in added noise",
+   "tool": "Plain RMS",
+   "asked": 1285,
+   "refused": 0.0,
+   "median_error_db": 0.09,
+   "p95_error_db": 0.41,
+   "wrong_by_more_than_2_db": 0.009,
+   "weighting": "Z",
+   "only_where_kuhu_answers": true
+  },
+  {
+   "room": "in added noise",
+   "tool": "Praat mean intensity",
+   "asked": 1285,
+   "refused": 0.0,
+   "median_error_db": 0.09,
+   "p95_error_db": 0.41,
+   "wrong_by_more_than_2_db": 0.009,
+   "weighting": "Z",
+   "only_where_kuhu_answers": true
+  },
+  {
+   "room": "AirConditioner 10 dB",
+   "tool": "Kuhu",
+   "asked": 300,
+   "refused": 0.417,
+   "median_error_db": 0.37,
+   "p95_error_db": 1.01,
+   "wrong_by_more_than_2_db": 0.003,
+   "weighting": "Z",
+   "only_where_kuhu_answers": false
+  },
+  {
+   "room": "AirConditioner 10 dB",
+   "tool": "Plain RMS",
+   "asked": 300,
+   "refused": 0.0,
+   "median_error_db": 0.37,
+   "p95_error_db": 2.08,
+   "wrong_by_more_than_2_db": 0.063,
+   "weighting": "Z",
+   "only_where_kuhu_answers": false
+  },
+  {
+   "room": "AirConditioner 10 dB",
+   "tool": "Praat mean intensity",
+   "asked": 300,
+   "refused": 0.0,
+   "median_error_db": 0.37,
+   "p95_error_db": 2.12,
+   "wrong_by_more_than_2_db": 0.063,
+   "weighting": "Z",
+   "only_where_kuhu_answers": false
+  },
+  {
+   "room": "AirConditioner 20 dB",
+   "tool": "Kuhu",
+   "asked": 300,
+   "refused": 0.023,
+   "median_error_db": 0.26,
+   "p95_error_db": 0.87,
+   "wrong_by_more_than_2_db": 0.0,
+   "weighting": "Z",
+   "only_where_kuhu_answers": false
+  },
+  {
+   "room": "AirConditioner 20 dB",
+   "tool": "Plain RMS",
+   "asked": 300,
+   "refused": 0.0,
+   "median_error_db": 0.04,
+   "p95_error_db": 0.29,
+   "wrong_by_more_than_2_db": 0.003,
+   "weighting": "Z",
+   "only_where_kuhu_answers": false
+  },
+  {
+   "room": "AirConditioner 20 dB",
+   "tool": "Praat mean intensity",
+   "asked": 300,
+   "refused": 0.0,
+   "median_error_db": 0.04,
+   "p95_error_db": 0.29,
+   "wrong_by_more_than_2_db": 0.003,
+   "weighting": "Z",
+   "only_where_kuhu_answers": false
+  },
+  {
+   "room": "Babble 10 dB",
+   "tool": "Kuhu",
+   "asked": 300,
+   "refused": 0.613,
+   "median_error_db": 0.33,
+   "p95_error_db": 1.08,
+   "wrong_by_more_than_2_db": 0.003,
+   "weighting": "Z",
+   "only_where_kuhu_answers": false
+  },
+  {
+   "room": "Babble 10 dB",
+   "tool": "Plain RMS",
+   "asked": 300,
+   "refused": 0.0,
+   "median_error_db": 0.37,
+   "p95_error_db": 2.09,
+   "wrong_by_more_than_2_db": 0.063,
+   "weighting": "Z",
+   "only_where_kuhu_answers": false
+  },
+  {
+   "room": "Babble 10 dB",
+   "tool": "Praat mean intensity",
+   "asked": 300,
+   "refused": 0.0,
+   "median_error_db": 0.37,
+   "p95_error_db": 2.09,
+   "wrong_by_more_than_2_db": 0.06,
+   "weighting": "Z",
+   "only_where_kuhu_answers": false
+  },
+  {
+   "room": "Babble 20 dB",
+   "tool": "Kuhu",
+   "asked": 300,
+   "refused": 0.08,
+   "median_error_db": 0.24,
+   "p95_error_db": 0.85,
+   "wrong_by_more_than_2_db": 0.0,
+   "weighting": "Z",
+   "only_where_kuhu_answers": false
+  },
+  {
+   "room": "Babble 20 dB",
+   "tool": "Plain RMS",
+   "asked": 300,
+   "refused": 0.0,
+   "median_error_db": 0.04,
+   "p95_error_db": 0.29,
+   "wrong_by_more_than_2_db": 0.003,
+   "weighting": "Z",
+   "only_where_kuhu_answers": false
+  },
+  {
+   "room": "Babble 20 dB",
+   "tool": "Praat mean intensity",
+   "asked": 300,
+   "refused": 0.0,
+   "median_error_db": 0.04,
+   "p95_error_db": 0.29,
+   "wrong_by_more_than_2_db": 0.003,
+   "weighting": "Z",
+   "only_where_kuhu_answers": false
+  },
+  {
+   "room": "Neighbor 10 dB",
+   "tool": "Kuhu",
+   "asked": 300,
+   "refused": 0.51,
+   "median_error_db": 0.47,
+   "p95_error_db": 1.59,
+   "wrong_by_more_than_2_db": 0.013,
+   "weighting": "Z",
+   "only_where_kuhu_answers": false
+  },
+  {
+   "room": "Neighbor 10 dB",
+   "tool": "Plain RMS",
+   "asked": 300,
+   "refused": 0.0,
+   "median_error_db": 0.37,
+   "p95_error_db": 2.1,
+   "wrong_by_more_than_2_db": 0.06,
+   "weighting": "Z",
+   "only_where_kuhu_answers": false
+  },
+  {
+   "room": "Neighbor 10 dB",
+   "tool": "Praat mean intensity",
+   "asked": 300,
+   "refused": 0.0,
+   "median_error_db": 0.37,
+   "p95_error_db": 2.1,
+   "wrong_by_more_than_2_db": 0.06,
+   "weighting": "Z",
+   "only_where_kuhu_answers": false
+  },
+  {
+   "room": "Neighbor 20 dB",
+   "tool": "Kuhu",
+   "asked": 300,
+   "refused": 0.073,
+   "median_error_db": 0.27,
+   "p95_error_db": 0.89,
+   "wrong_by_more_than_2_db": 0.003,
+   "weighting": "Z",
+   "only_where_kuhu_answers": false
+  },
+  {
+   "room": "Neighbor 20 dB",
+   "tool": "Plain RMS",
+   "asked": 300,
+   "refused": 0.0,
+   "median_error_db": 0.04,
+   "p95_error_db": 0.3,
+   "wrong_by_more_than_2_db": 0.003,
+   "weighting": "Z",
+   "only_where_kuhu_answers": false
+  },
+  {
+   "room": "Neighbor 20 dB",
+   "tool": "Praat mean intensity",
+   "asked": 300,
+   "refused": 0.0,
+   "median_error_db": 0.04,
+   "p95_error_db": 0.3,
+   "wrong_by_more_than_2_db": 0.003,
+   "weighting": "Z",
+   "only_where_kuhu_answers": false
+  }
+ ],
+ "why_refused": {
+  "normal": {
+   "asked": 800,
+   "refused": 0,
+   "reasons": {}
+  },
+  "loud": {
+   "asked": 400,
+   "refused": 0,
+   "reasons": {}
+  },
+  "soft": {
+   "asked": 400,
+   "refused": 1,
+   "reasons": {
+    "sudden_noise": 1
+   }
+  }
+ },
+ "rules": {
+  "Kuhu v0.3": {
+   "about": "this version",
+   "first_days": 7
+  },
+  "Kuhu v0.2": {
+   "about": "the version before",
+   "first_days": 5
+  },
+  "Kuhu v0.1": {
+   "about": "the first version",
+   "first_days": 5
+  },
+  "t-test at every visit": {
+   "about": "p < 0.05, the usual test of two means",
+   "first_days": 7
+  },
+  "Mann-Whitney at every visit": {
+   "about": "p < 0.05, the usual test without a bell shape",
+   "first_days": 7
+  },
+  "Trend line at every visit": {
+   "about": "p < 0.05 for the slope of a straight line",
+   "first_days": 7
+  },
+  "CUSUM": {
+   "about": "quality control, limit 5, slack 0.5",
+   "first_days": 7
+  },
+  "Reliable change index": {
+   "about": "clinical psychology, limit 1.96",
+   "first_days": 7
+  },
+  "2 SD off the usual": {
+   "about": "control chart, warning limit",
+   "first_days": 7
+  },
+  "3 SD off the usual": {
+   "about": "control chart, action limit",
+   "first_days": 7
+  },
+  "2 dB off the usual": {
+   "about": "a simple app",
+   "first_days": 7
+  }
+ },
+ "rows": [
+  {
+   "series": "nothing changed",
+   "true_change": 0,
+   "people": 50,
+   "called": 2,
+   "share": 0.04,
+   "interval_95": [
+    0.0049,
+    0.1371
+   ],
+   "check_ins_until_called": 4.5,
+   "rules": {
+    "Kuhu v0.3": {
+     "called": 2,
+     "share": 0.04,
+     "interval_95": [
+      0.0049,
+      0.1371
+     ]
+    },
+    "Kuhu v0.2": {
+     "called": 10,
+     "share": 0.2,
+     "interval_95": [
+      0.1003,
+      0.3372
+     ]
+    },
+    "Kuhu v0.1": {
+     "called": 10,
+     "share": 0.2,
+     "interval_95": [
+      0.1003,
+      0.3372
+     ]
+    },
+    "t-test at every visit": {
+     "called": 18,
+     "share": 0.36,
+     "interval_95": [
+      0.2292,
+      0.5081
+     ]
+    },
+    "Mann-Whitney at every visit": {
+     "called": 15,
+     "share": 0.3,
+     "interval_95": [
+      0.1786,
+      0.4461
+     ]
+    },
+    "Trend line at every visit": {
+     "called": 23,
+     "share": 0.46,
+     "interval_95": [
+      0.3181,
+      0.6068
+     ]
+    },
+    "CUSUM": {
+     "called": 18,
+     "share": 0.36,
+     "interval_95": [
+      0.2292,
+      0.5081
+     ]
+    },
+    "Reliable change index": {
+     "called": 20,
+     "share": 0.4,
+     "interval_95": [
+      0.2641,
+      0.5482
+     ]
+    },
+    "2 SD off the usual": {
+     "called": 34,
+     "share": 0.68,
+     "interval_95": [
+      0.533,
+      0.8048
+     ]
+    },
+    "3 SD off the usual": {
+     "called": 16,
+     "share": 0.32,
+     "interval_95": [
+      0.1952,
+      0.467
+     ]
+    },
+    "2 dB off the usual": {
+     "called": 42,
+     "share": 0.84,
+     "interval_95": [
+      0.7089,
+      0.9283
+     ]
+    }
+   },
+   "calibrated_shift_between_sessions_db": {
+    "all_median": 0.47,
+    "all_largest": 4.49,
+    "people_called": [
+     -2.56,
+     2.37
+    ]
+   }
+  },
+  {
+   "series": "normal to loud, by the speaker",
+   "true_change": 1,
+   "people": 50,
+   "called": 47,
+   "share": 0.94,
+   "interval_95": [
+    0.8345,
+    0.9875
+   ],
+   "check_ins_until_called": 3.0,
+   "rules": {
+    "Kuhu v0.3": {
+     "called": 47,
+     "share": 0.94,
+     "interval_95": [
+      0.8345,
+      0.9875
+     ]
+    },
+    "Kuhu v0.2": {
+     "called": 50,
+     "share": 1.0,
+     "interval_95": [
+      0.9289,
+      1.0
+     ]
+    },
+    "Kuhu v0.1": {
+     "called": 50,
+     "share": 1.0,
+     "interval_95": [
+      0.9289,
+      1.0
+     ]
+    },
+    "t-test at every visit": {
+     "called": 50,
+     "share": 1.0,
+     "interval_95": [
+      0.9289,
+      1.0
+     ]
+    },
+    "Mann-Whitney at every visit": {
+     "called": 50,
+     "share": 1.0,
+     "interval_95": [
+      0.9289,
+      1.0
+     ]
+    },
+    "Trend line at every visit": {
+     "called": 50,
+     "share": 1.0,
+     "interval_95": [
+      0.9289,
+      1.0
+     ]
+    },
+    "CUSUM": {
+     "called": 50,
+     "share": 1.0,
+     "interval_95": [
+      0.9289,
+      1.0
+     ]
+    },
+    "Reliable change index": {
+     "called": 50,
+     "share": 1.0,
+     "interval_95": [
+      0.9289,
+      1.0
+     ]
+    },
+    "2 SD off the usual": {
+     "called": 50,
+     "share": 1.0,
+     "interval_95": [
+      0.9289,
+      1.0
+     ]
+    },
+    "3 SD off the usual": {
+     "called": 50,
+     "share": 1.0,
+     "interval_95": [
+      0.9289,
+      1.0
+     ]
+    },
+    "2 dB off the usual": {
+     "called": 50,
+     "share": 1.0,
+     "interval_95": [
+      0.9289,
+      1.0
+     ]
+    }
+   }
+  },
+  {
+   "series": "soft to normal, by the speaker",
+   "true_change": 1,
+   "people": 49,
+   "called": 39,
+   "share": 0.796,
+   "interval_95": [
+    0.6566,
+    0.8976
+   ],
+   "check_ins_until_called": 3.0,
+   "rules": {
+    "Kuhu v0.3": {
+     "called": 39,
+     "share": 0.796,
+     "interval_95": [
+      0.6566,
+      0.8976
+     ]
+    },
+    "Kuhu v0.2": {
+     "called": 47,
+     "share": 0.959,
+     "interval_95": [
+      0.8602,
+      0.995
+     ]
+    },
+    "Kuhu v0.1": {
+     "called": 46,
+     "share": 0.939,
+     "interval_95": [
+      0.8313,
+      0.9872
+     ]
+    },
+    "t-test at every visit": {
+     "called": 48,
+     "share": 0.98,
+     "interval_95": [
+      0.8915,
+      0.9995
+     ]
+    },
+    "Mann-Whitney at every visit": {
+     "called": 49,
+     "share": 1.0,
+     "interval_95": [
+      0.9275,
+      1.0
+     ]
+    },
+    "Trend line at every visit": {
+     "called": 48,
+     "share": 0.98,
+     "interval_95": [
+      0.8915,
+      0.9995
+     ]
+    },
+    "CUSUM": {
+     "called": 48,
+     "share": 0.98,
+     "interval_95": [
+      0.8915,
+      0.9995
+     ]
+    },
+    "Reliable change index": {
+     "called": 46,
+     "share": 0.939,
+     "interval_95": [
+      0.8313,
+      0.9872
+     ]
+    },
+    "2 SD off the usual": {
+     "called": 48,
+     "share": 0.98,
+     "interval_95": [
+      0.8915,
+      0.9995
+     ]
+    },
+    "3 SD off the usual": {
+     "called": 46,
+     "share": 0.939,
+     "interval_95": [
+      0.8313,
+      0.9872
+     ]
+    },
+    "2 dB off the usual": {
+     "called": 49,
+     "share": 1.0,
+     "interval_95": [
+      0.9275,
+      1.0
+     ]
+    }
+   }
+  },
+  {
+   "series": "5 dB added by computer",
+   "true_change": 1,
+   "people": 50,
+   "called": 30,
+   "share": 0.6,
+   "interval_95": [
+    0.4518,
+    0.7359
+   ],
+   "check_ins_until_called": 4.0,
+   "rules": {
+    "Kuhu v0.3": {
+     "called": 30,
+     "share": 0.6,
+     "interval_95": [
+      0.4518,
+      0.7359
+     ]
+    },
+    "Kuhu v0.2": {
+     "called": 46,
+     "share": 0.92,
+     "interval_95": [
+      0.8077,
+      0.9778
+     ]
+    },
+    "Kuhu v0.1": {
+     "called": 48,
+     "share": 0.96,
+     "interval_95": [
+      0.8629,
+      0.9951
+     ]
+    },
+    "t-test at every visit": {
+     "called": 50,
+     "share": 1.0,
+     "interval_95": [
+      0.9289,
+      1.0
+     ]
+    },
+    "Mann-Whitney at every visit": {
+     "called": 50,
+     "share": 1.0,
+     "interval_95": [
+      0.9289,
+      1.0
+     ]
+    },
+    "Trend line at every visit": {
+     "called": 50,
+     "share": 1.0,
+     "interval_95": [
+      0.9289,
+      1.0
+     ]
+    },
+    "CUSUM": {
+     "called": 50,
+     "share": 1.0,
+     "interval_95": [
+      0.9289,
+      1.0
+     ]
+    },
+    "Reliable change index": {
+     "called": 49,
+     "share": 0.98,
+     "interval_95": [
+      0.8935,
+      0.9995
+     ]
+    },
+    "2 SD off the usual": {
+     "called": 49,
+     "share": 0.98,
+     "interval_95": [
+      0.8935,
+      0.9995
+     ]
+    },
+    "3 SD off the usual": {
+     "called": 48,
+     "share": 0.96,
+     "interval_95": [
+      0.8629,
+      0.9951
+     ]
+    },
+    "2 dB off the usual": {
+     "called": 50,
+     "share": 1.0,
+     "interval_95": [
+      0.9289,
+      1.0
+     ]
+    }
+   }
+  },
+  {
+   "series": "3 dB added by computer",
+   "true_change": 1,
+   "people": 50,
+   "called": 13,
+   "share": 0.26,
+   "interval_95": [
+    0.1463,
+    0.4034
+   ],
+   "check_ins_until_called": 5.0,
+   "rules": {
+    "Kuhu v0.3": {
+     "called": 13,
+     "share": 0.26,
+     "interval_95": [
+      0.1463,
+      0.4034
+     ]
+    },
+    "Kuhu v0.2": {
+     "called": 37,
+     "share": 0.74,
+     "interval_95": [
+      0.5966,
+      0.8537
+     ]
+    },
+    "Kuhu v0.1": {
+     "called": 38,
+     "share": 0.76,
+     "interval_95": [
+      0.6183,
+      0.8694
+     ]
+    },
+    "t-test at every visit": {
+     "called": 46,
+     "share": 0.92,
+     "interval_95": [
+      0.8077,
+      0.9778
+     ]
+    },
+    "Mann-Whitney at every visit": {
+     "called": 45,
+     "share": 0.9,
+     "interval_95": [
+      0.7819,
+      0.9667
+     ]
+    },
+    "Trend line at every visit": {
+     "called": 44,
+     "share": 0.88,
+     "interval_95": [
+      0.7569,
+      0.9547
+     ]
+    },
+    "CUSUM": {
+     "called": 46,
+     "share": 0.92,
+     "interval_95": [
+      0.8077,
+      0.9778
+     ]
+    },
+    "Reliable change index": {
+     "called": 43,
+     "share": 0.86,
+     "interval_95": [
+      0.7326,
+      0.9418
+     ]
+    },
+    "2 SD off the usual": {
+     "called": 48,
+     "share": 0.96,
+     "interval_95": [
+      0.8629,
+      0.9951
+     ]
+    },
+    "3 SD off the usual": {
+     "called": 39,
+     "share": 0.78,
+     "interval_95": [
+      0.6404,
+      0.8847
+     ]
+    },
+    "2 dB off the usual": {
+     "called": 50,
+     "share": 1.0,
+     "interval_95": [
+      0.9289,
+      1.0
+     ]
+    }
+   }
+  }
+ ],
+ "run": {
+  "command": "python -m bench.heldout",
+  "at": "2026-12-25T16:08+00:00",
+  "seconds": 177.9,
+  "python": "3.13.18",
+  "packages": {
+   "numpy": "2.5.5",
+   "praat-parselmouth": "0.4.7",
+   "librosa": "1.1.0",
+   "silero-vad": "6.3",
+   "pyroomacoustics": "0.11.1",
+   "sarvamai": "0.1.52"
+  }
+ }
+}

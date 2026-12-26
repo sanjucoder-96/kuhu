@@ -1,0 +1,112 @@
+{
+ "name": "agreement-fleurs",
+ "evidence": "volunteers",
+ "about": "FLEURS, development part: Healthy volunteers reading sentences in Hindi, Telugu and English.",
+ "limits": [
+  "Agreement with other software, not with a therapist's ear.",
+  "Pieces of about 14 seconds: cut from long recordings, or short sentences put in a row.",
+  "Frames more than 20 dB below the voice are left out for pYIN, which otherwise takes faint hum for a voice."
+ ],
+ "sets": [
+  {
+   "name": "FLEURS, development part",
+   "licence": "CC BY 4.0",
+   "source": "https://storage.googleapis.com/xtreme_translations/FLEURS102/{lang}.tar.gz"
+  }
+ ],
+ "cost_ms_per_second": 5.3,
+ "rows": [
+  {
+   "group": "volunteer",
+   "pieces": 120,
+   "speakers": 120,
+   "answered": {
+    "loudness_db": 0.983,
+    "pitch_sd_st": 0.992,
+    "pause_share": 0.783
+   },
+   "why_not": {
+    "noisy": 25,
+    "sudden_noise": 2,
+    "other_voice": 1
+   },
+   "pitch_percent": {
+    "Kuhu and Praat": {
+     "n": 119,
+     "bias": 0.311,
+     "median": 0.272,
+     "p95": 2.384
+    },
+    "Kuhu and pYIN": {
+     "n": 119,
+     "bias": -0.783,
+     "median": 0.791,
+     "p95": 3.68
+    },
+    "Praat and pYIN": {
+     "n": 120,
+     "bias": -1.126,
+     "median": 0.878,
+     "p95": 4.839
+    }
+   },
+   "pitch_spread_st": {
+    "Kuhu and Praat": {
+     "n": 119,
+     "bias": -0.093,
+     "median": 0.03,
+     "p95": 0.458
+    },
+    "Kuhu and pYIN": {
+     "n": 119,
+     "bias": 0.307,
+     "median": 0.103,
+     "p95": 1.832
+    },
+    "Praat and pYIN": {
+     "n": 120,
+     "bias": 0.398,
+     "median": 0.119,
+     "p95": 3.328
+    }
+   },
+   "pause_share": {
+    "Kuhu and Praat": {
+     "n": 94,
+     "bias": -0.026,
+     "median": 0.0083,
+     "p95": 0.151,
+     "correlation": 0.75
+    },
+    "Kuhu and Silero": {
+     "n": 94,
+     "bias": 0.0009,
+     "median": 0.0067,
+     "p95": 0.0979,
+     "correlation": 0.767
+    },
+    "Praat and Silero": {
+     "n": 94,
+     "bias": 0.0269,
+     "median": 0.0157,
+     "p95": 0.1347,
+     "correlation": 0.74
+    }
+   }
+  }
+ ],
+ "run": {
+  "command": "python -m bench.agreement",
+  "at": "2026-12-25T15:47+00:00",
+  "seconds": 38.7,
+  "python": "3.13.18",
+  "packages": {
+   "numpy": "2.5.5",
+   "praat-parselmouth": "0.4.7",
+   "librosa": "1.1.0",
+   "silero-vad": "6.3",
+   "pyroomacoustics": "0.11.1",
+   "sarvamai": "0.1.52"
+  }
+ }
+}

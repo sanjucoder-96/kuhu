@@ -1,0 +1,889 @@
+{
+ "name": "browser",
+ "evidence": "volunteers",
+ "about": "Volunteers' speech through real Chrome, the app's recorder and the app's measurement.",
+ "limits": [
+  "Chrome on Linux with a virtual microphone, not a phone. Safari and Android phones must be tried with /check/ on the device."
+ ],
+ "sets": [
+  {
+   "name": "FLEURS, development part",
+   "licence": "CC BY 4.0",
+   "source": "https://storage.googleapis.com/xtreme_translations/FLEURS102/{lang}.tar.gz"
+  }
+ ],
+ "table": [
+  {
+   "way": "Kuhu (all processing off)",
+   "n": 18,
+   "played_step_db": 18,
+   "measured_step_db": 18.01,
+   "worst_loudness_error_db": 0.03,
+   "loudness_refused": 0,
+   "browser_says": [
+    "off"
+   ]
+  },
+  {
+   "way": "Kuhu, older sound path",
+   "n": 18,
+   "played_step_db": 18,
+   "measured_step_db": 18.01,
+   "worst_loudness_error_db": 0.05,
+   "loudness_refused": 0,
+   "browser_says": [
+    "off"
+   ]
+  },
+  {
+   "way": "Gain control on",
+   "n": 18,
+   "played_step_db": 18,
+   "measured_step_db": 5.05,
+   "worst_loudness_error_db": 18.33,
+   "loudness_refused": 18,
+   "browser_says": [
+    "on"
+   ]
+  },
+  {
+   "way": "Browser defaults (all on)",
+   "n": 18,
+   "played_step_db": 18,
+   "measured_step_db": 7.37,
+   "worst_loudness_error_db": 20.68,
+   "loudness_refused": 18,
+   "browser_says": [
+    "on"
+   ]
+  }
+ ],
+ "self_check": [
+  {
+   "phone": "As Kuhu records",
+   "played_db": 12,
+   "heard": "12 dB",
+   "verdict": "This phone keeps loudness as it is"
+  },
+  {
+   "phone": "Gain control on, browser says off",
+   "played_db": 12,
+   "heard": "6 dB",
+   "verdict": "This phone changes loudness"
+  },
+  {
+   "phone": "All on, browser says off",
+   "played_db": 12,
+   "heard": "not clear",
+   "verdict": "Not clear"
+  }
+ ],
+ "rows": [
+  {
+   "way": "Kuhu (all processing off)",
+   "lang": "hi",
+   "level_db": -40,
+   "browser_says": "off",
+   "older_path": false,
+   "loudness_error_db": -0.0113,
+   "pitch_spread_error_st": -0.0025,
+   "pause_share_error": 0.0,
+   "loudness_refused": false
+  },
+  {
+   "way": "Kuhu (all processing off)",
+   "lang": "hi",
+   "level_db": -40,
+   "browser_says": "off",
+   "older_path": false,
+   "loudness_error_db": -0.0162,
+   "pitch_spread_error_st": -0.0074,
+   "pause_share_error": 0.0,
+   "loudness_refused": false
+  },
+  {
+   "way": "Kuhu (all processing off)",
+   "lang": "te",
+   "level_db": -40,
+   "browser_says": "off",
+   "older_path": false,
+   "loudness_error_db": -0.0174,
+   "pitch_spread_error_st": 0.0015,
+   "pause_share_error": null,
+   "loudness_refused": false
+  },
+  {
+   "way": "Kuhu (all processing off)",
+   "lang": "te",
+   "level_db": -40,
+   "browser_says": "off",
+   "older_path": false,
+   "loudness_error_db": -0.0077,
+   "pitch_spread_error_st": 0.0033,
+   "pause_share_error": 0.0,
+   "loudness_refused": false
+  },
+  {
+   "way": "Kuhu (all processing off)",
+   "lang": "en",
+   "level_db": -40,
+   "browser_says": "off",
+   "older_path": false,
+   "loudness_error_db": 0.0116,
+   "pitch_spread_error_st": -0.0047,
+   "pause_share_error": -0.0016,
+   "loudness_refused": false
+  },
+  {
+   "way": "Kuhu (all processing off)",
+   "lang": "en",
+   "level_db": -40,
+   "browser_says": "off",
+   "older_path": false,
+   "loudness_error_db": -0.0292,
+   "pitch_spread_error_st": -0.0012,
+   "pause_share_error": 0.0,
+   "loudness_refused": false
+  },
+  {
+   "way": "Kuhu (all processing off)",
+   "lang": "hi",
+   "level_db": -31,
+   "browser_says": "off",
+   "older_path": false,
+   "loudness_error_db": -0.0048,
+   "pitch_spread_error_st": 0.0026,
+   "pause_share_error": 0.0,
+   "loudness_refused": false
+  },
+  {
+   "way": "Kuhu (all processing off)",
+   "lang": "hi",
+   "level_db": -31,
+   "browser_says": "off",
+   "older_path": false,
+   "loudness_error_db": -0.011,
+   "pitch_spread_error_st": -0.0266,
+   "pause_share_error": 0.0,
+   "loudness_refused": false
+  },
+  {
+   "way": "Kuhu (all processing off)",
+   "lang": "te",
+   "level_db": -31,
+   "browser_says": "off",
+   "older_path": false,
+   "loudness_error_db": -0.0122,
+   "pitch_spread_error_st": -0.001,
+   "pause_share_error": null,
+   "loudness_refused": false
+  },
+  {
+   "way": "Kuhu (all processing off)",
+   "lang": "te",
+   "level_db": -31,
+   "browser_says": "off",
+   "older_path": false,
+   "loudness_error_db": -0.0043,
+   "pitch_spread_error_st": 0.0,
+   "pause_share_error": 0.0,
+   "loudness_refused": false
+  },
+  {
+   "way": "Kuhu (all processing off)",
+   "lang": "en",
+   "level_db": -31,
+   "browser_says": "off",
+   "older_path": false,
+   "loudness_error_db": 0.0184,
+   "pitch_spread_error_st": -0.0046,
+   "pause_share_error": -0.0016,
+   "loudness_refused": false
+  },
+  {
+   "way": "Kuhu (all processing off)",
+   "lang": "en",
+   "level_db": -31,
+   "browser_says": "off",
+   "older_path": false,
+   "loudness_error_db": -0.0002,
+   "pitch_spread_error_st": -0.0026,
+   "pause_share_error": 0.0,
+   "loudness_refused": false
+  },
+  {
+   "way": "Kuhu (all processing off)",
+   "lang": "hi",
+   "level_db": -22,
+   "browser_says": "off",
+   "older_path": false,
+   "loudness_error_db": -0.0023,
+   "pitch_spread_error_st": 0.0026,
+   "pause_share_error": 0.0,
+   "loudness_refused": false
+  },
+  {
+   "way": "Kuhu (all processing off)",
+   "lang": "hi",
+   "level_db": -22,
+   "browser_says": "off",
+   "older_path": false,
+   "loudness_error_db": -0.0085,
+   "pitch_spread_error_st": -0.0266,
+   "pause_share_error": 0.0,
+   "loudness_refused": false
+  },
+  {
+   "way": "Kuhu (all processing off)",
+   "lang": "te",
+   "level_db": -22,
+   "browser_says": "off",
+   "older_path": false,
+   "loudness_error_db": -0.002,
+   "pitch_spread_error_st": -0.0001,
+   "pause_share_error": 0.0,
+   "loudness_refused": false
+  },
+  {
+   "way": "Kuhu (all processing off)",
+   "lang": "te",
+   "level_db": -22,
+   "browser_says": "off",
+   "older_path": false,
+   "loudness_error_db": -0.0018,
+   "pitch_spread_error_st": 0.0,
+   "pause_share_error": 0.0,
+   "loudness_refused": false
+  },
+  {
+   "way": "Kuhu (all processing off)",
+   "lang": "en",
+   "level_db": -22,
+   "browser_says": "off",
+   "older_path": false,
+   "loudness_error_db": 0.0244,
+   "pitch_spread_error_st": -0.0202,
+   "pause_share_error": -0.0016,
+   "loudness_refused": false
+  },
+  {
+   "way": "Kuhu (all processing off)",
+   "lang": "en",
+   "level_db": -22,
+   "browser_says": "off",
+   "older_path": false,
+   "loudness_error_db": -0.0199,
+   "pitch_spread_error_st": -0.0015,
+   "pause_share_error": 0.0,
+   "loudness_refused": false
+  },
+  {
+   "way": "Kuhu, older sound path",
+   "lang": "hi",
+   "level_db": -40,
+   "browser_says": "off",
+   "older_path": true,
+   "loudness_error_db": -0.0196,
+   "pitch_spread_error_st": -0.0029,
+   "pause_share_error": 0.0,
+   "loudness_refused": false
+  },
+  {
+   "way": "Kuhu, older sound path",
+   "lang": "hi",
+   "level_db": -40,
+   "browser_says": "off",
+   "older_path": true,
+   "loudness_error_db": -0.0453,
+   "pitch_spread_error_st": 0.0326,
+   "pause_share_error": 0.0,
+   "loudness_refused": false
+  },
+  {
+   "way": "Kuhu, older sound path",
+   "lang": "te",
+   "level_db": -40,
+   "browser_says": "off",
+   "older_path": true,
+   "loudness_error_db": -0.0174,
+   "pitch_spread_error_st": 0.0015,
+   "pause_share_error": null,
+   "loudness_refused": false
+  },
+  {
+   "way": "Kuhu, older sound path",
+   "lang": "te",
+   "level_db": -40,
+   "browser_says": "off",
+   "older_path": true,
+   "loudness_error_db": -0.0115,
+   "pitch_spread_error_st": 0.0001,
+   "pause_share_error": 0.0,
+   "loudness_refused": false
+  },
+  {
+   "way": "Kuhu, older sound path",
+   "lang": "en",
+   "level_db": -40,
+   "browser_says": "off",
+   "older_path": true,
+   "loudness_error_db": 0.0116,
+   "pitch_spread_error_st": -0.0063,
+   "pause_share_error": -0.0019,
+   "loudness_refused": false
+  },
+  {
+   "way": "Kuhu, older sound path",
+   "lang": "en",
+   "level_db": -40,
+   "browser_says": "off",
+   "older_path": true,
+   "loudness_error_db": -0.007,
+   "pitch_spread_error_st": -0.0026,
+   "pause_share_error": 0.0,
+   "loudness_refused": false
+  },
+  {
+   "way": "Kuhu, older sound path",
+   "lang": "hi",
+   "level_db": -31,
+   "browser_says": "off",
+   "older_path": true,
+   "loudness_error_db": -0.0129,
+   "pitch_spread_error_st": 0.0019,
+   "pause_share_error": 0.0,
+   "loudness_refused": false
+  },
+  {
+   "way": "Kuhu, older sound path",
+   "lang": "hi",
+   "level_db": -31,
+   "browser_says": "off",
+   "older_path": true,
+   "loudness_error_db": -0.0377,
+   "pitch_spread_error_st": 0.0633,
+   "pause_share_error": 0.0,
+   "loudness_refused": false
+  },
+  {
+   "way": "Kuhu, older sound path",
+   "lang": "te",
+   "level_db": -31,
+   "browser_says": "off",
+   "older_path": true,
+   "loudness_error_db": -0.0109,
+   "pitch_spread_error_st": 0.0021,
+   "pause_share_error": null,
+   "loudness_refused": false
+  },
+  {
+   "way": "Kuhu, older sound path",
+   "lang": "te",
+   "level_db": -31,
+   "browser_says": "off",
+   "older_path": true,
+   "loudness_error_db": -0.0187,
+   "pitch_spread_error_st": -0.0096,
+   "pause_share_error": 0.0,
+   "loudness_refused": false
+  },
+  {
+   "way": "Kuhu, older sound path",
+   "lang": "en",
+   "level_db": -31,
+   "browser_says": "off",
+   "older_path": true,
+   "loudness_error_db": 0.0452,
+   "pitch_spread_error_st": -0.0141,
+   "pause_share_error": -0.0016,
+   "loudness_refused": false
+  },
+  {
+   "way": "Kuhu, older sound path",
+   "lang": "en",
+   "level_db": -31,
+   "browser_says": "off",
+   "older_path": true,
+   "loudness_error_db": -0.0002,
+   "pitch_spread_error_st": -0.0026,
+   "pause_share_error": 0.0,
+   "loudness_refused": false
+  },
+  {
+   "way": "Kuhu, older sound path",
+   "lang": "hi",
+   "level_db": -22,
+   "browser_says": "off",
+   "older_path": true,
+   "loudness_error_db": -0.0077,
+   "pitch_spread_error_st": 0.0004,
+   "pause_share_error": 0.0,
+   "loudness_refused": false
+  },
+  {
+   "way": "Kuhu, older sound path",
+   "lang": "hi",
+   "level_db": -22,
+   "browser_says": "off",
+   "older_path": true,
+   "loudness_error_db": -0.0214,
+   "pitch_spread_error_st": 0.044,
+   "pause_share_error": 0.0,
+   "loudness_refused": false
+  },
+  {
+   "way": "Kuhu, older sound path",
+   "lang": "te",
+   "level_db": -22,
+   "browser_says": "off",
+   "older_path": true,
+   "loudness_error_db": -0.0319,
+   "pitch_spread_error_st": 0.0216,
+   "pause_share_error": 0.0,
+   "loudness_refused": false
+  },
+  {
+   "way": "Kuhu, older sound path",
+   "lang": "te",
+   "level_db": -22,
+   "browser_says": "off",
+   "older_path": true,
+   "loudness_error_db": -0.0018,
+   "pitch_spread_error_st": 0.0,
+   "pause_share_error": 0.0,
+   "loudness_refused": false
+  },
+  {
+   "way": "Kuhu, older sound path",
+   "lang": "en",
+   "level_db": -22,
+   "browser_says": "off",
+   "older_path": true,
+   "loudness_error_db": 0.0244,
+   "pitch_spread_error_st": -0.0202,
+   "pause_share_error": -0.0016,
+   "loudness_refused": false
+  },
+  {
+   "way": "Kuhu, older sound path",
+   "lang": "en",
+   "level_db": -22,
+   "browser_says": "off",
+   "older_path": true,
+   "loudness_error_db": -0.0199,
+   "pitch_spread_error_st": -0.0015,
+   "pause_share_error": 0.0,
+   "loudness_refused": false
+  },
+  {
+   "way": "Gain control on",
+   "lang": "hi",
+   "level_db": -40,
+   "browser_says": "on",
+   "older_path": false,
+   "loudness_error_db": 18.3254,
+   "pitch_spread_error_st": -0.0073,
+   "pause_share_error": 0.0,
+   "loudness_refused": true
+  },
+  {
+   "way": "Gain control on",
+   "lang": "hi",
+   "level_db": -40,
+   "browser_says": "on",
+   "older_path": false,
+   "loudness_error_db": null,
+   "pitch_spread_error_st": 0.0533,
+   "pause_share_error": null,
+   "loudness_refused": true
+  },
+  {
+   "way": "Gain control on",
+   "lang": "te",
+   "level_db": -40,
+   "browser_says": "on",
+   "older_path": false,
+   "loudness_error_db": null,
+   "pitch_spread_error_st": 0.0036,
+   "pause_share_error": null,
+   "loudness_refused": true
+  },
+  {
+   "way": "Gain control on",
+   "lang": "te",
+   "level_db": -40,
+   "browser_says": "on",
+   "older_path": false,
+   "loudness_error_db": null,
+   "pitch_spread_error_st": 0.0041,
+   "pause_share_error": null,
+   "loudness_refused": true
+  },
+  {
+   "way": "Gain control on",
+   "lang": "en",
+   "level_db": -40,
+   "browser_says": "on",
+   "older_path": false,
+   "loudness_error_db": null,
+   "pitch_spread_error_st": 0.0141,
+   "pause_share_error": null,
+   "loudness_refused": true
+  },
+  {
+   "way": "Gain control on",
+   "lang": "en",
+   "level_db": -40,
+   "browser_says": "on",
+   "older_path": false,
+   "loudness_error_db": null,
+   "pitch_spread_error_st": -0.0048,
+   "pause_share_error": null,
+   "loudness_refused": true
+  },
+  {
+   "way": "Gain control on",
+   "lang": "hi",
+   "level_db": -31,
+   "browser_says": "on",
+   "older_path": false,
+   "loudness_error_db": 11.7978,
+   "pitch_spread_error_st": -0.0061,
+   "pause_share_error": 0.0,
+   "loudness_refused": true
+  },
+  {
+   "way": "Gain control on",
+   "lang": "hi",
+   "level_db": -31,
+   "browser_says": "on",
+   "older_path": false,
+   "loudness_error_db": 10.0534,
+   "pitch_spread_error_st": -0.0502,
+   "pause_share_error": 0.0,
+   "loudness_refused": true
+  },
+  {
+   "way": "Gain control on",
+   "lang": "te",
+   "level_db": -31,
+   "browser_says": "on",
+   "older_path": false,
+   "loudness_error_db": 9.1074,
+   "pitch_spread_error_st": 0.007,
+   "pause_share_error": null,
+   "loudness_refused": true
+  },
+  {
+   "way": "Gain control on",
+   "lang": "te",
+   "level_db": -31,
+   "browser_says": "on",
+   "older_path": false,
+   "loudness_error_db": 11.0037,
+   "pitch_spread_error_st": 0.005,
+   "pause_share_error": 0.0,
+   "loudness_refused": true
+  },
+  {
+   "way": "Gain control on",
+   "lang": "en",
+   "level_db": -31,
+   "browser_says": "on",
+   "older_path": false,
+   "loudness_error_db": 12.1015,
+   "pitch_spread_error_st": 0.0138,
+   "pause_share_error": 0.0002,
+   "loudness_refused": true
+  },
+  {
+   "way": "Gain control on",
+   "lang": "en",
+   "level_db": -31,
+   "browser_says": "on",
+   "older_path": false,
+   "loudness_error_db": 13.2107,
+   "pitch_spread_error_st": -0.0021,
+   "pause_share_error": 0.0,
+   "loudness_refused": true
+  },
+  {
+   "way": "Gain control on",
+   "lang": "hi",
+   "level_db": -22,
+   "browser_says": "on",
+   "older_path": false,
+   "loudness_error_db": 9.5888,
+   "pitch_spread_error_st": -0.0587,
+   "pause_share_error": 0.0,
+   "loudness_refused": true
+  },
+  {
+   "way": "Gain control on",
+   "lang": "hi",
+   "level_db": -22,
+   "browser_says": "on",
+   "older_path": false,
+   "loudness_error_db": 2.1129,
+   "pitch_spread_error_st": 0.0278,
+   "pause_share_error": 0.0,
+   "loudness_refused": true
+  },
+  {
+   "way": "Gain control on",
+   "lang": "te",
+   "level_db": -22,
+   "browser_says": "on",
+   "older_path": false,
+   "loudness_error_db": null,
+   "pitch_spread_error_st": 0.0386,
+   "pause_share_error": null,
+   "loudness_refused": true
+  },
+  {
+   "way": "Gain control on",
+   "lang": "te",
+   "level_db": -22,
+   "browser_says": "on",
+   "older_path": false,
+   "loudness_error_db": 4.4281,
+   "pitch_spread_error_st": 0.0161,
+   "pause_share_error": 0.0,
+   "loudness_refused": true
+  },
+  {
+   "way": "Gain control on",
+   "lang": "en",
+   "level_db": -22,
+   "browser_says": "on",
+   "older_path": false,
+   "loudness_error_db": null,
+   "pitch_spread_error_st": -0.1055,
+   "pause_share_error": null,
+   "loudness_refused": true
+  },
+  {
+   "way": "Gain control on",
+   "lang": "en",
+   "level_db": -22,
+   "browser_says": "on",
+   "older_path": false,
+   "loudness_error_db": null,
+   "pitch_spread_error_st": -0.0164,
+   "pause_share_error": null,
+   "loudness_refused": true
+  },
+  {
+   "way": "Browser defaults (all on)",
+   "lang": "hi",
+   "level_db": -40,
+   "browser_says": "on",
+   "older_path": false,
+   "loudness_error_db": 18.7956,
+   "pitch_spread_error_st": -0.0136,
+   "pause_share_error": 0.0,
+   "loudness_refused": true
+  },
+  {
+   "way": "Browser defaults (all on)",
+   "lang": "hi",
+   "level_db": -40,
+   "browser_says": "on",
+   "older_path": false,
+   "loudness_error_db": 17.6142,
+   "pitch_spread_error_st": 0.0139,
+   "pause_share_error": 0.0,
+   "loudness_refused": true
+  },
+  {
+   "way": "Browser defaults (all on)",
+   "lang": "te",
+   "level_db": -40,
+   "browser_says": "on",
+   "older_path": false,
+   "loudness_error_db": 18.1015,
+   "pitch_spread_error_st": 0.0584,
+   "pause_share_error": null,
+   "loudness_refused": true
+  },
+  {
+   "way": "Browser defaults (all on)",
+   "lang": "te",
+   "level_db": -40,
+   "browser_says": "on",
+   "older_path": false,
+   "loudness_error_db": 20.0149,
+   "pitch_spread_error_st": 0.0954,
+   "pause_share_error": 0.0,
+   "loudness_refused": true
+  },
+  {
+   "way": "Browser defaults (all on)",
+   "lang": "en",
+   "level_db": -40,
+   "browser_says": "on",
+   "older_path": false,
+   "loudness_error_db": 17.6799,
+   "pitch_spread_error_st": 0.1407,
+   "pause_share_error": -0.0005,
+   "loudness_refused": true
+  },
+  {
+   "way": "Browser defaults (all on)",
+   "lang": "en",
+   "level_db": -40,
+   "browser_says": "on",
+   "older_path": false,
+   "loudness_error_db": 20.6841,
+   "pitch_spread_error_st": -0.0158,
+   "pause_share_error": 0.0645,
+   "loudness_refused": true
+  },
+  {
+   "way": "Browser defaults (all on)",
+   "lang": "hi",
+   "level_db": -31,
+   "browser_says": "on",
+   "older_path": false,
+   "loudness_error_db": 12.1224,
+   "pitch_spread_error_st": -0.0329,
+   "pause_share_error": 0.0477,
+   "loudness_refused": true
+  },
+  {
+   "way": "Browser defaults (all on)",
+   "lang": "hi",
+   "level_db": -31,
+   "browser_says": "on",
+   "older_path": false,
+   "loudness_error_db": 10.0983,
+   "pitch_spread_error_st": 0.005,
+   "pause_share_error": 0.0,
+   "loudness_refused": true
+  },
+  {
+   "way": "Browser defaults (all on)",
+   "lang": "te",
+   "level_db": -31,
+   "browser_says": "on",
+   "older_path": false,
+   "loudness_error_db": 10.827,
+   "pitch_spread_error_st": 0.0589,
+   "pause_share_error": null,
+   "loudness_refused": true
+  },
+  {
+   "way": "Browser defaults (all on)",
+   "lang": "te",
+   "level_db": -31,
+   "browser_says": "on",
+   "older_path": false,
+   "loudness_error_db": 11.7873,
+   "pitch_spread_error_st": 0.0437,
+   "pause_share_error": 0.0,
+   "loudness_refused": true
+  },
+  {
+   "way": "Browser defaults (all on)",
+   "lang": "en",
+   "level_db": -31,
+   "browser_says": "on",
+   "older_path": false,
+   "loudness_error_db": 11.1294,
+   "pitch_spread_error_st": 0.0313,
+   "pause_share_error": -0.0037,
+   "loudness_refused": true
+  },
+  {
+   "way": "Browser defaults (all on)",
+   "lang": "en",
+   "level_db": -31,
+   "browser_says": "on",
+   "older_path": false,
+   "loudness_error_db": 13.1039,
+   "pitch_spread_error_st": -0.0115,
+   "pause_share_error": 0.0,
+   "loudness_refused": true
+  },
+  {
+   "way": "Browser defaults (all on)",
+   "lang": "hi",
+   "level_db": -22,
+   "browser_says": "on",
+   "older_path": false,
+   "loudness_error_db": 9.492,
+   "pitch_spread_error_st": -0.0477,
+   "pause_share_error": 0.0851,
+   "loudness_refused": true
+  },
+  {
+   "way": "Browser defaults (all on)",
+   "lang": "hi",
+   "level_db": -22,
+   "browser_says": "on",
+   "older_path": false,
+   "loudness_error_db": 8.0755,
+   "pitch_spread_error_st": -0.0054,
+   "pause_share_error": 0.0,
+   "loudness_refused": true
+  },
+  {
+   "way": "Browser defaults (all on)",
+   "lang": "te",
+   "level_db": -22,
+   "browser_says": "on",
+   "older_path": false,
+   "loudness_error_db": 7.247,
+   "pitch_spread_error_st": 0.0162,
+   "pause_share_error": 0.0,
+   "loudness_refused": true
+  },
+  {
+   "way": "Browser defaults (all on)",
+   "lang": "te",
+   "level_db": -22,
+   "browser_says": "on",
+   "older_path": false,
+   "loudness_error_db": 7.7096,
+   "pitch_spread_error_st": -0.0635,
+   "pause_share_error": 0.0,
+   "loudness_refused": true
+  },
+  {
+   "way": "Browser defaults (all on)",
+   "lang": "en",
+   "level_db": -22,
+   "browser_says": "on",
+   "older_path": false,
+   "loudness_error_db": 9.4425,
+   "pitch_spread_error_st": -0.1154,
+   "pause_share_error": -0.0021,
+   "loudness_refused": true
+  },
+  {
+   "way": "Browser defaults (all on)",
+   "lang": "en",
+   "level_db": -22,
+   "browser_says": "on",
+   "older_path": false,
+   "loudness_error_db": 7.1146,
+   "pitch_spread_error_st": 0.0916,
+   "pause_share_error": 0.0,
+   "loudness_refused": true
+  }
+ ],
+ "run": {
+  "command": "python -m bench.browser",
+  "at": "2026-12-25T15:55+00:00",
+  "seconds": 193.7,
+  "python": "3.13.18",
+  "packages": {
+   "numpy": "2.5.5",
+   "praat-parselmouth": "0.4.7",
+   "librosa": "1.1.0",
+   "silero-vad": "6.3",
+   "pyroomacoustics": "0.11.1",
+   "sarvamai": "0.1.52"
+  }
+ }
+}

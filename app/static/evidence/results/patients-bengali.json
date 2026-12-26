@@ -1,0 +1,65 @@
+{
+ "name": "patients-bengali",
+ "evidence": "patients",
+ "about": "AphasiaBD: People with Broca's or global aphasia after a stroke, Bengali, recorded on smartphones in Bangladesh. Aphasia is a language disorder: this is not dysarthria.",
+ "limits": [
+  "Recordings made once, by other people, for another purpose. They cannot show change over time or any effect of practice.",
+  "Noise and the 6 dB change were added by computer.",
+  "Group differences are described, not used: they are not a test for an illness."
+ ],
+ "sets": [
+  {
+   "name": "AphasiaBD",
+   "licence": "CC BY 4.0",
+   "source": "https://zenodo.org/records/21863777"
+  }
+ ],
+ "differences": [],
+ "pieces_as_days": [],
+ "rows": [
+  {
+   "group": "aphasia",
+   "speakers": 40,
+   "pieces": 202,
+   "voice_above_room_db": 29.1,
+   "answered": {
+    "loudness_db": 0.98,
+    "pitch_sd_st": 0.96,
+    "pause_share": 0.629
+   },
+   "why_not": {
+    "noisy": 69,
+    "sudden_noise": 9,
+    "other_voice": 7
+   },
+   "known_change": {
+    "n": 606,
+    "right": 0.404,
+    "refused": 0.589,
+    "wrong_unwarned": 0.007,
+    "median_error_db": 0.14
+   },
+   "within_a_recording": {
+    "talk": {
+     "loudness_db": null,
+     "pitch_sd_st": null,
+     "pause_share": null
+    }
+   }
+  }
+ ],
+ "run": {
+  "command": "python -m bench.patients",
+  "at": "2026-12-25T15:46+00:00",
+  "seconds": 22.2,
+  "python": "3.13.18",
+  "packages": {
+   "numpy": "2.5.5",
+   "praat-parselmouth": "0.4.7",
+   "librosa": "1.1.0",
+   "silero-vad": "6.3",
+   "pyroomacoustics": "0.11.1",
+   "sarvamai": "0.1.52"
+  }
+ }
+}
