@@ -89,7 +89,7 @@ def test_unchanged_people_are_rarely_told_they_changed():
 def history(values, *, medicine=None, days=None, balance=None, per_day=1, device="mic", reading=""):
     store = Store(":memory:")
     person, _ = store.create_account("person", "A", "en")
-    start = datetime.now(UTC) - timedelta(days=(days[-1] if days else len(values)) + 1)
+    start = (datetime.now(UTC) - timedelta(days=(days[-1] if days else len(values)) + 1)).replace(hour=6, minute=30)  # noon in India, so that two visits are never on two sides of midnight
     for i, value in enumerate(values):
         when = (start + timedelta(days=days[i] if days else i // per_day, hours=i % per_day)).isoformat(timespec="seconds")
         visit = store.start_visit(person["id"], 1, "fine", medicine[i] if medicine else None,

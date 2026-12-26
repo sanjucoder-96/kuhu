@@ -5,10 +5,18 @@ import { tell } from "./dom.js";
 const read = (name) => { try { return localStorage.getItem(`kuhu.${name}`); } catch { return null; } };
 const write = (name, value) => { try { localStorage.setItem(`kuhu.${name}`, value); } catch { /* private mode */ } };
 
-export const state = { lang: read("lang") || guess(), words: {}, sarvam: false, me: null };
+/** What has to be said when not even the words can be fetched.  A test keeps it the same as in app/content. */
+const FIRST = {
+  en: { offline: "The connection dropped. Please try again.", again: "Try again", wait: "Wait" },
+  hi: { offline: "संपर्क टूट गया। फिर कोशिश कीजिए।", again: "फिर से", wait: "रुकिए" },
+  te: { offline: "కనెక్షన్ తెగింది. మళ్ళీ ప్రయత్నించండి.", again: "మళ్ళీ", wait: "ఆగండి" },
+};
+const first = read("lang") || guess();
+export const state = { lang: first, words: FIRST[first] || {}, sarvam: false, me: null };
 
-/** How this device shows things.  Kept here, not on the server. */
+/** How this device shows things.  Kept here, not on the server.  A phone that is set to more contrast gets it here too, until somebody chooses. */
 export const ease = Object.fromEntries(["big_text", "contrast", "calm", "hands_free"].map((n) => [n, read(n) === "1"]));
+if (read("contrast") === null) ease.contrast = matchMedia("(prefers-contrast: more)").matches;
 export function setEase(name, on) {
   ease[name] = on;
   write(name, on ? "1" : "0");
@@ -20,7 +28,7 @@ export function applyEase() {
 
 function guess() {
   const code = (navigator.language || "en").slice(0, 2);
-  return ["hi", "te"].includes(code) ? code : "en";
+  return code in FIRST ? code : "en";
 }
 
 export async function setLang(lang) {
@@ -45,11 +53,39 @@ export class ApiError extends Error {
 
 const wait = (ms) => new Promise((done) => setTimeout(done, ms));
 
+const SLOW = 500; // ms, after which a tap that nothing answers begins to look like one that was missed
+const LONG_AGO = 5000; // ms, after which a request has some other reason than the last tap
+let touched = { control: null, at: 0 };
+const waits = new WeakMap(); // for how many answers a control is waiting
+window.addEventListener("click", (event) => { touched = { control: event.target.closest?.("button, a"), at: performance.now() }; }, true);
+
+/** When the server takes its time, the control that was touched shows that it was heard.  Returns what ends the sign. */
+function heard() {
+  const { control, at } = touched;
+  const passed = performance.now() - at;
+  if (!control || passed > LONG_AGO) return () => {};
+  waits.set(control, (waits.get(control) || 0) + 1);
+  const sign = setTimeout(() => control.setAttribute("aria-busy", "true"), Math.max(0, SLOW - passed)); // several requests in a row make one long wait
+  return () => {
+    clearTimeout(sign);
+    waits.set(control, waits.get(control) - 1);
+    if (!waits.get(control)) control.removeAttribute("aria-busy");
+  };
+}
+
 /**
  * ``tries``: how often to send again when the connection drops.  Only for requests that are
  * safe to repeat (reading, or uploads that carry their own number).
  */
-export async function call(method, path, body, { tries = method === "GET" ? 2 : 1, seconds = 45 } = {}) {
+export async function call(...request) {
+  const answered = heard();
+  try {
+    return await send(...request);
+  } finally {
+    answered();
+  }
+}
+async function send(method, path, body, { tries = method === "GET" ? 2 : 1, seconds = 45 } = {}) {
   const headers = method === "GET" ? {} : { "X-Kuhu": "1" };
   const raw = body instanceof Blob;
   if (raw) headers["Content-Type"] = "audio/wav";

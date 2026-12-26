@@ -11,6 +11,9 @@ const silence = () => URL.createObjectURL(new Blob([Uint8Array.from(atob("UklGRi
 let player;
 let context;
 let turn = 0; // every new sound, and every hush, makes the older ones void
+let ended = -Infinity; // when the app last fell silent, on the clock of performance.now()
+
+const RINGS_MS = 350; // a living room needs this long to swallow the last word
 
 export function unlock() {
   if (!player) {
@@ -35,8 +38,18 @@ export function freshContext() {
 
 export function hush() {
   turn += 1;
+  if ((player && !player.paused) || window.speechSynthesis?.speaking) ended = performance.now();
   if (player && !player.paused) player.pause();
   window.speechSynthesis?.cancel();
+}
+
+/**
+ * When the app's own voice ended, and from when on a microphone no longer hears it: the loudspeaker is late
+ * (wireless ones by a quarter of a second and more), and then the room still rings.
+ */
+export function ownVoice() {
+  const late = 1000 * Math.min(0.6, (context?.outputLatency || 0) + (context?.baseLatency || 0));
+  return { ended, gone: ended + late + RINGS_MS };
 }
 
 /** Read text aloud: Sarvam when it is there, otherwise a voice on this device. */
@@ -49,9 +62,10 @@ export async function speak(text, { quiet = false } = {}) {
       if (mine !== turn) return void URL.revokeObjectURL(url); // something else began meanwhile
       player ??= new Audio();
       player.src = url;
-      const ended = new Promise((done) => { player.onended = player.onerror = player.onpause = done; });
+      const over = new Promise((done) => { player.onended = player.onerror = player.onpause = done; });
       await player.play();
-      await ended;
+      await over;
+      ended = performance.now();
       URL.revokeObjectURL(url);
       return mine === turn;
     } catch { /* fall through to the device's voice */ }
@@ -68,7 +82,10 @@ export async function speak(text, { quiet = false } = {}) {
     line.voice = voice;
     line.lang = voice.lang;
     line.rate = 0.88;
-    const end = () => done(mine === turn);
+    const end = () => {
+      if (mine === turn) ended = performance.now();
+      done(mine === turn);
+    };
     line.onend = line.onerror = end;
     setTimeout(end, 4000 + text.length * 160); // some browsers never say that they have finished
     synth.speak(line);

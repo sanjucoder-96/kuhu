@@ -79,6 +79,23 @@ def test_strong_voice_is_judged_against_the_persons_own_usual(phone):
     assert judged[3]
 
 
+def test_a_strong_voice_that_cannot_be_measured_is_not_shown_as_a_success(phone):
+    """The quick estimate opened the mist while the person spoke.  Without a measurement it has to close half-way again."""
+    p = phone()
+    p.join()
+    p.start()
+    for _ in range(3):
+        p.speak(3)
+        p.button("next").wait_for()
+        p.tap("next")
+    p.tab.evaluate("mic.gain = 1.7; mic.settings = { autoGainControl: true }")
+    p.speak(3)
+    p.tab.locator(".result").wait_for()
+    assert p.tab.locator(".result strong").inner_text() == p.words["f_not_measured"]
+    assert p.tab.locator(".scene.unsure").count() == 1 and p.tab.locator(".scene.reached, .result.good").count() == 0
+    assert p.recordings()[3]["met"] is None
+
+
 def test_the_daily_measure_shows_nothing_that_asks_for_a_stronger_voice(phone):
     p = phone()
     p.join()
@@ -162,6 +179,76 @@ def test_the_whole_visit_survives_losing_the_network_between_steps(phone):
     assert len(p.recordings()) == 2
 
 
+def test_no_screen_is_left_dead_when_the_connection_drops(phone):
+    """The answer that was given is kept, and one button sends it again."""
+    p = phone()
+    line = p.tab.context.set_offline
+    dropped = p.tab.get_by_role("heading", name=p.words["offline"], exact=True)
+    p.join(limits={"pathways": ["loudness"]})
+    p.tap("start_today")
+    p.tap("fine")
+    line(True)
+    p.tap("skip")  # the last question before the visit begins
+    dropped.wait_for(timeout=15000)
+    p.tap("again")
+    p.tab.wait_for_timeout(1500)
+    dropped.wait_for(timeout=15000)  # still nothing
+    line(False)
+    p.tap("again")
+    p.button("speak").wait_for()
+    assert len(p.server.store.visits(p.person)) == 1
+    p.speak()
+
+    line(True)
+    p.pause()
+    p.tab.go_back()  # out of an exercise
+    dropped.wait_for(timeout=15000)
+    line(False)
+    p.tap("again")
+    p.tap("resume")
+    p.tap("end_visit")
+    p.button("tired").wait_for()
+    line(True)
+    p.tap("tired")  # the last question of all
+    dropped.wait_for(timeout=15000)
+    line(False)
+    p.tap("again")
+    p.button("home").wait_for()
+    [visit] = p.server.store.visits(p.person)
+    assert visit["finished"] and visit["after"] == "tired"
+    assert not p.problems
+
+
+def test_a_slow_answer_shows_that_the_tap_was_heard(phone):
+    p = phone()
+    p.join()
+    p.tab.evaluate("(() => { const real = window.fetch; window.fetch = (...a) => new Promise((go) => setTimeout(go, window.late)).then(() => real(...a)); window.late = 1800; })()")
+    waiting = p.tab.locator("[aria-busy=true]")
+    p.tap("progress")
+    assert waiting.count() == 0  # most answers come sooner than a sign could be read
+    waiting.wait_for(timeout=1500)
+    assert waiting.inner_text() == p.words["progress"]
+    p.tab.get_by_role("heading", name=p.words["progress"], exact=True).wait_for()
+    assert waiting.count() == 0
+    p.tap("home")  # two answers are needed here
+    waiting.wait_for(timeout=1500)
+    p.button("start_today").wait_for()
+    assert waiting.count() == 0
+
+
+@pytest.mark.parametrize("lang", ["en", "hi", "te"])
+def test_opening_kuhu_without_a_line_says_so_in_the_right_language(phone, lang):
+    """Not even the words can be fetched then."""
+    p = phone(lang)
+    p.tab.context.route("**/api/**", lambda route: route.abort())
+    p.tab.reload()
+    p.tab.get_by_role("heading", name=p.words["offline"], exact=True).wait_for()
+    assert p.tab.evaluate("document.documentElement.lang") == lang
+    p.tab.context.unroute("**/api/**")
+    p.tap("again")
+    p.button("practise").wait_for()
+
+
 def test_the_tab_reloads_in_the_middle_and_the_visit_goes_on(phone):
     p = phone()
     p.join()
@@ -190,6 +277,33 @@ def test_no_microphone_is_explained_and_can_be_tried_again(phone, error, message
     p.tab.evaluate("mic.error = null")
     p.speak()
     p.tab.locator(".result").wait_for()
+
+
+def test_while_the_browser_asks_the_person_is_told_what_to_choose(phone):
+    p = phone()
+    p.join()
+    p.start()
+    p.tab.evaluate("""() => {
+      const open = navigator.mediaDevices.getUserMedia;
+      navigator.permissions.query = async () => ({ state: "prompt" });
+      navigator.mediaDevices.getUserMedia = async (want) => { await new Promise((answer) => { window.choose = answer; }); return open(want); };
+    }""")
+    p.tap("speak")
+    line = p.tab.locator(".live-line")
+    line.filter(has_text=p.words["mic_ask"]).wait_for()
+    assert "on" not in line.get_attribute("class").split()  # nothing listens yet
+    p.tab.evaluate("choose()")
+    line.filter(has_text=p.words["listening"]).wait_for()
+    assert "ask" not in line.get_attribute("class").split()
+    p.tab.locator(".result").wait_for()
+
+    p.tap("next")  # "Done" while the browser asks: whatever is chosen then, nothing is recorded
+    p.tap("speak")
+    line.filter(has_text=p.words["mic_ask"]).wait_for()
+    p.tap("stop")
+    p.tab.evaluate("choose()")
+    p.button("speak").wait_for()
+    assert p.tab.locator(".result").count() == 0
 
 
 def test_a_page_inside_another_app_says_where_to_go(phone):
@@ -273,7 +387,7 @@ def test_names_and_notes_are_never_run_as_code(phone, server):
     server.store.add_note(p.person, nasty, nasty)
     p.tab.reload()
     p.tab.locator("h1").wait_for()
-    assert nasty in p.tab.locator("h1").inner_text() and p.tab.locator("main img").count() == 0
+    assert nasty in p.tab.locator("h1").inner_text() and p.tab.locator("img[src=x], [onerror]").count() == 0
     assert nasty in p.tab.locator(".result").inner_text() and p.tab.title() != "1"
 
 

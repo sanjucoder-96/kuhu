@@ -1,0 +1,143 @@
+{
+ "name": "talk",
+ "evidence": "patients",
+ "about": "People with Parkinson's and controls in London, talking freely on a phone; each piece of about 14 seconds is taken for one turn of a conversation.",
+ "limits": [
+  "Nobody here was talking to Kuhu. How people answer a phone that speaks to them may differ.",
+  "Whether a listener would have wished to hear a turn again was not judged by anyone.",
+  "The app asks at most once for each turn and twice in a conversation, so people met this less often than the shares say."
+ ],
+ "sets": [
+  {
+   "name": "MDVR-KCL",
+   "licence": "CC BY 4.0",
+   "source": "https://zenodo.org/records/2867216"
+  }
+ ],
+ "asks_when": {
+  "before": "less than 1 dB above the usual",
+  "after": "more than 3 dB below the usual, or nothing heard"
+ },
+ "talk_against_reading_db": {
+  "p5": -4.07,
+  "p25": -0.67,
+  "median": 1.34,
+  "p75": 3.19,
+  "p95": 7.11
+ },
+ "rows": [
+  {
+   "voices": "never used to choose a rule",
+   "held_out": true,
+   "group": "parkinson",
+   "people": 9,
+   "turns": 72,
+   "before": {
+    "asked_again": 35,
+    "share": 0.486,
+    "people_asked": 9,
+    "people_interval_95": [
+     0.6637,
+     1.0
+    ]
+   },
+   "after": {
+    "asked_again": 4,
+    "share": 0.056,
+    "people_asked": 2,
+    "people_interval_95": [
+     0.0281,
+     0.6001
+    ]
+   }
+  },
+  {
+   "voices": "never used to choose a rule",
+   "held_out": true,
+   "group": "control",
+   "people": 9,
+   "turns": 70,
+   "before": {
+    "asked_again": 41,
+    "share": 0.586,
+    "people_asked": 8,
+    "people_interval_95": [
+     0.5175,
+     0.9972
+    ]
+   },
+   "after": {
+    "asked_again": 6,
+    "share": 0.086,
+    "people_asked": 2,
+    "people_interval_95": [
+     0.0281,
+     0.6001
+    ]
+   }
+  },
+  {
+   "voices": "used to choose the new rule",
+   "held_out": false,
+   "group": "parkinson",
+   "people": 6,
+   "turns": 58,
+   "before": {
+    "asked_again": 8,
+    "share": 0.138,
+    "people_asked": 4,
+    "people_interval_95": [
+     0.2228,
+     0.9567
+    ]
+   },
+   "after": {
+    "asked_again": 2,
+    "share": 0.034,
+    "people_asked": 1,
+    "people_interval_95": [
+     0.0042,
+     0.6412
+    ]
+   }
+  },
+  {
+   "voices": "used to choose the new rule",
+   "held_out": false,
+   "group": "control",
+   "people": 12,
+   "turns": 93,
+   "before": {
+    "asked_again": 34,
+    "share": 0.366,
+    "people_asked": 9,
+    "people_interval_95": [
+     0.4281,
+     0.9451
+    ]
+   },
+   "after": {
+    "asked_again": 11,
+    "share": 0.118,
+    "people_asked": 6,
+    "people_interval_95": [
+     0.2109,
+     0.7891
+    ]
+   }
+  }
+ ],
+ "run": {
+  "command": "python -m bench.talk",
+  "at": "2026-12-26T16:07+00:00",
+  "seconds": 101.1,
+  "python": "3.13.18",
+  "packages": {
+   "numpy": "2.5.5",
+   "praat-parselmouth": "0.4.7",
+   "librosa": "1.1.0",
+   "pyroomacoustics": "0.11.1",
+   "sarvamai": "0.1.52"
+  }
+ }
+}

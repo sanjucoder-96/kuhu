@@ -1,0 +1,2268 @@
+{
+ "name": "alone",
+ "evidence": "patients",
+ "about": "6579 recordings of 626 people, with and without a disorder of speech or voice, exactly as they were recorded.",
+ "limits": [
+  "Recorded by other people for another purpose, mostly with better microphones than a phone's, and in quieter rooms than a kitchen.",
+  "Most of these recordings are shorter than an exercise in Kuhu, and the rows were put together from single sentences.",
+  "The rows marked as seen were used to choose the rule; only the others test it.",
+  "In the London and Bengali recordings somebody else can be heard at times, so a warning there may be right."
+ ],
+ "sets": [
+  {
+   "name": "Saarbruecken Voice Database, other people",
+   "licence": "CC BY 4.0",
+   "source": "https://zenodo.org/records/16874898"
+  },
+  {
+   "name": "Emozionalmente, other actors",
+   "licence": "CC BY 4.0",
+   "source": "https://zenodo.org/records/12616095"
+  },
+  {
+   "name": "SUBESCO",
+   "licence": "CC BY 4.0",
+   "source": "https://zenodo.org/records/4526477"
+  },
+  {
+   "name": "HESD",
+   "licence": "CC BY 4.0",
+   "source": "https://zenodo.org/records/22674064"
+  },
+  {
+   "name": "Saarbruecken Voice Database",
+   "licence": "CC BY 4.0",
+   "source": "https://zenodo.org/records/16874898"
+  },
+  {
+   "name": "Emozionalmente",
+   "licence": "CC BY 4.0",
+   "source": "https://zenodo.org/records/12616095"
+  },
+  {
+   "name": "AVID",
+   "licence": "CC BY 4.0",
+   "source": "https://zenodo.org/records/10524873"
+  },
+  {
+   "name": "MDVR-KCL",
+   "licence": "CC BY 4.0",
+   "source": "https://zenodo.org/records/2867216"
+  },
+  {
+   "name": "AphasiaBD",
+   "licence": "CC BY 4.0",
+   "source": "https://zenodo.org/records/21863777"
+  }
+ ],
+ "overall": {
+  "new voices, changing on the way": {
+   "recordings": 477,
+   "people": 240,
+   "before": {
+    "another_voice_claimed": 28,
+    "called_unclear": 0,
+    "people_told_of_another_voice": 27,
+    "told_interval_95": [
+     0.0755,
+     0.1594
+    ],
+    "people_who_lost_a_number": 27,
+    "lost_interval_95": [
+     0.0755,
+     0.1594
+    ],
+    "not_measured": {
+     "loudness_db": 0.006,
+     "pitch_sd_st": 0.061,
+     "pause_share": 0.115
+    },
+    "why_not": {
+     "sudden_noise": 32,
+     "other_voice": 28,
+     "very_noisy": 1,
+     "noisy": 1
+    }
+   },
+   "after": {
+    "another_voice_claimed": 3,
+    "called_unclear": 3,
+    "people_told_of_another_voice": 3,
+    "told_interval_95": [
+     0.0026,
+     0.0361
+    ],
+    "people_who_lost_a_number": 5,
+    "lost_interval_95": [
+     0.0068,
+     0.0479
+    ],
+    "not_measured": {
+     "loudness_db": 0.01,
+     "pitch_sd_st": 0.008,
+     "pause_share": 0.082
+    },
+    "why_not": {
+     "sudden_noise": 32,
+     "other_voice": 3,
+     "unclear_voice": 3,
+     "very_noisy": 1,
+     "noisy": 1
+    }
+   },
+   "same_recording_two_versions": {
+    "loudness_db": {
+     "n": 472,
+     "moved": 0,
+     "p95": 0.0
+    },
+    "pitch_sd_st": {
+     "n": 445,
+     "moved": 0,
+     "p95": 0.0
+    },
+    "pause_share": {
+     "n": 416,
+     "moved": 51,
+     "p95": 0.084
+    }
+   }
+  },
+  "new voices, single sentences": {
+   "recordings": 3733,
+   "people": 268,
+   "before": {
+    "another_voice_claimed": 1,
+    "called_unclear": 0,
+    "people_told_of_another_voice": 1,
+    "told_interval_95": [
+     0.0001,
+     0.0206
+    ],
+    "people_who_lost_a_number": 1,
+    "lost_interval_95": [
+     0.0001,
+     0.0206
+    ],
+    "not_measured": {
+     "loudness_db": 0.001,
+     "pitch_sd_st": 0.143,
+     "pause_share": 0.002
+    },
+    "why_not": {
+     "noisy": 5,
+     "clipped": 2,
+     "sudden_noise": 2,
+     "other_voice": 1
+    }
+   },
+   "after": {
+    "another_voice_claimed": 0,
+    "called_unclear": 0,
+    "people_told_of_another_voice": 0,
+    "told_interval_95": [
+     0.0,
+     0.0137
+    ],
+    "people_who_lost_a_number": 0,
+    "lost_interval_95": [
+     0.0,
+     0.0137
+    ],
+    "not_measured": {
+     "loudness_db": 0.001,
+     "pitch_sd_st": 0.143,
+     "pause_share": 0.002
+    },
+    "why_not": {
+     "noisy": 5,
+     "clipped": 2,
+     "sudden_noise": 2
+    }
+   },
+   "same_recording_two_versions": {
+    "loudness_db": {
+     "n": 3731,
+     "moved": 0,
+     "p95": 0.0
+    },
+    "pitch_sd_st": {
+     "n": 3198,
+     "moved": 0,
+     "p95": 0.0
+    },
+    "pause_share": {
+     "n": 3725,
+     "moved": 29,
+     "p95": 0.0
+    }
+   }
+  },
+  "voices the rule was made on, changing on the way": {
+   "recordings": 455,
+   "people": 258,
+   "before": {
+    "another_voice_claimed": 50,
+    "called_unclear": 0,
+    "people_told_of_another_voice": 46,
+    "told_interval_95": [
+     0.1336,
+     0.2306
+    ],
+    "people_who_lost_a_number": 46,
+    "lost_interval_95": [
+     0.1336,
+     0.2306
+    ],
+    "not_measured": {
+     "loudness_db": 0.013,
+     "pitch_sd_st": 0.11,
+     "pause_share": 0.204
+    },
+    "why_not": {
+     "other_voice": 50,
+     "sudden_noise": 49,
+     "noisy": 1
+    }
+   },
+   "after": {
+    "another_voice_claimed": 2,
+    "called_unclear": 1,
+    "people_told_of_another_voice": 2,
+    "told_interval_95": [
+     0.0009,
+     0.0277
+    ],
+    "people_who_lost_a_number": 3,
+    "lost_interval_95": [
+     0.0024,
+     0.0336
+    ],
+    "not_measured": {
+     "loudness_db": 0.015,
+     "pitch_sd_st": 0.002,
+     "pause_share": 0.114
+    },
+    "why_not": {
+     "sudden_noise": 49,
+     "other_voice": 2,
+     "unclear_voice": 1,
+     "noisy": 1
+    }
+   },
+   "same_recording_two_versions": {
+    "loudness_db": {
+     "n": 448,
+     "moved": 0,
+     "p95": 0.0
+    },
+    "pitch_sd_st": {
+     "n": 404,
+     "moved": 0,
+     "p95": 0.0
+    },
+    "pause_share": {
+     "n": 360,
+     "moved": 47,
+     "p95": 0.107
+    }
+   }
+  },
+  "voices the rule was made on, single sentences": {
+   "recordings": 1495,
+   "people": 249,
+   "before": {
+    "another_voice_claimed": 1,
+    "called_unclear": 0,
+    "people_told_of_another_voice": 1,
+    "told_interval_95": [
+     0.0001,
+     0.0222
+    ],
+    "people_who_lost_a_number": 1,
+    "lost_interval_95": [
+     0.0001,
+     0.0222
+    ],
+    "not_measured": {
+     "loudness_db": 0.003,
+     "pitch_sd_st": 0.129,
+     "pause_share": 0.005
+    },
+    "why_not": {
+     "sudden_noise": 7,
+     "other_voice": 1
+    }
+   },
+   "after": {
+    "another_voice_claimed": 3,
+    "called_unclear": 2,
+    "people_told_of_another_voice": 3,
+    "told_interval_95": [
+     0.0025,
+     0.0348
+    ],
+    "people_who_lost_a_number": 5,
+    "lost_interval_95": [
+     0.0066,
+     0.0462
+    ],
+    "not_measured": {
+     "loudness_db": 0.003,
+     "pitch_sd_st": 0.129,
+     "pause_share": 0.008
+    },
+    "why_not": {
+     "sudden_noise": 7,
+     "other_voice": 3,
+     "unclear_voice": 2
+    }
+   },
+   "same_recording_two_versions": {
+    "loudness_db": {
+     "n": 1490,
+     "moved": 0,
+     "p95": 0.0
+    },
+    "pitch_sd_st": {
+     "n": 1301,
+     "moved": 0,
+     "p95": 0.0
+    },
+    "pause_share": {
+     "n": 1482,
+     "moved": 26,
+     "p95": 0.001
+    }
+   }
+  }
+ },
+ "moved_when": {
+  "loudness_db": 1.5,
+  "pitch_sd_st": 0.6,
+  "pause_share": 0.05
+ },
+ "rows": [
+  {
+   "set": "svd2",
+   "group": "control",
+   "what": "one sentence",
+   "alone": true,
+   "seen_before": false,
+   "recordings": 80,
+   "people": 80,
+   "before": {
+    "another_voice_claimed": 0,
+    "called_unclear": 0,
+    "people_told_of_another_voice": 0,
+    "told_interval_95": [
+     0.0,
+     0.0451
+    ],
+    "people_who_lost_a_number": 0,
+    "lost_interval_95": [
+     0.0,
+     0.0451
+    ],
+    "not_measured": {
+     "loudness_db": 0.013,
+     "pitch_sd_st": 0.125,
+     "pause_share": 0.0
+    },
+    "why_not": {
+     "clipped": 1
+    }
+   },
+   "after": {
+    "another_voice_claimed": 0,
+    "called_unclear": 0,
+    "people_told_of_another_voice": 0,
+    "told_interval_95": [
+     0.0,
+     0.0451
+    ],
+    "people_who_lost_a_number": 0,
+    "lost_interval_95": [
+     0.0,
+     0.0451
+    ],
+    "not_measured": {
+     "loudness_db": 0.013,
+     "pitch_sd_st": 0.125,
+     "pause_share": 0.0
+    },
+    "why_not": {
+     "clipped": 1
+    }
+   },
+   "same_recording_two_versions": {
+    "loudness_db": {
+     "n": 79,
+     "moved": 0,
+     "p95": 0.0
+    },
+    "pitch_sd_st": {
+     "n": 70,
+     "moved": 0,
+     "p95": 0.0
+    },
+    "pause_share": {
+     "n": 80,
+     "moved": 0,
+     "p95": 0.0
+    }
+   }
+  },
+  {
+   "set": "svd2",
+   "group": "control",
+   "what": "a row of vowels",
+   "alone": true,
+   "seen_before": false,
+   "recordings": 80,
+   "people": 80,
+   "before": {
+    "another_voice_claimed": 7,
+    "called_unclear": 0,
+    "people_told_of_another_voice": 7,
+    "told_interval_95": [
+     0.0359,
+     0.172
+    ],
+    "people_who_lost_a_number": 7,
+    "lost_interval_95": [
+     0.0359,
+     0.172
+    ],
+    "not_measured": {
+     "loudness_db": 0.013,
+     "pitch_sd_st": 0.087,
+     "pause_share": 0.275
+    },
+    "why_not": {
+     "sudden_noise": 19,
+     "other_voice": 7
+    }
+   },
+   "after": {
+    "another_voice_claimed": 1,
+    "called_unclear": 1,
+    "people_told_of_another_voice": 1,
+    "told_interval_95": [
+     0.0003,
+     0.0677
+    ],
+    "people_who_lost_a_number": 2,
+    "lost_interval_95": [
+     0.003,
+     0.0874
+    ],
+    "not_measured": {
+     "loudness_db": 0.013,
+     "pitch_sd_st": 0.0,
+     "pause_share": 0.263
+    },
+    "why_not": {
+     "sudden_noise": 19,
+     "other_voice": 1,
+     "unclear_voice": 1
+    }
+   },
+   "same_recording_two_versions": {
+    "loudness_db": {
+     "n": 79,
+     "moved": 0,
+     "p95": 0.0
+    },
+    "pitch_sd_st": {
+     "n": 73,
+     "moved": 0,
+     "p95": 0.0
+    },
+    "pause_share": {
+     "n": 56,
+     "moved": 20,
+     "p95": 0.157
+    }
+   }
+  },
+  {
+   "set": "svd2",
+   "group": "weak voice",
+   "what": "one sentence",
+   "alone": true,
+   "seen_before": false,
+   "recordings": 91,
+   "people": 91,
+   "before": {
+    "another_voice_claimed": 0,
+    "called_unclear": 0,
+    "people_told_of_another_voice": 0,
+    "told_interval_95": [
+     0.0,
+     0.0397
+    ],
+    "people_who_lost_a_number": 0,
+    "lost_interval_95": [
+     0.0,
+     0.0397
+    ],
+    "not_measured": {
+     "loudness_db": 0.0,
+     "pitch_sd_st": 0.022,
+     "pause_share": 0.011
+    },
+    "why_not": {
+     "sudden_noise": 1
+    }
+   },
+   "after": {
+    "another_voice_claimed": 0,
+    "called_unclear": 0,
+    "people_told_of_another_voice": 0,
+    "told_interval_95": [
+     0.0,
+     0.0397
+    ],
+    "people_who_lost_a_number": 0,
+    "lost_interval_95": [
+     0.0,
+     0.0397
+    ],
+    "not_measured": {
+     "loudness_db": 0.0,
+     "pitch_sd_st": 0.022,
+     "pause_share": 0.011
+    },
+    "why_not": {
+     "sudden_noise": 1
+    }
+   },
+   "same_recording_two_versions": {
+    "loudness_db": {
+     "n": 91,
+     "moved": 0,
+     "p95": 0.0
+    },
+    "pitch_sd_st": {
+     "n": 89,
+     "moved": 0,
+     "p95": 0.0
+    },
+    "pause_share": {
+     "n": 90,
+     "moved": 0,
+     "p95": 0.0
+    }
+   }
+  },
+  {
+   "set": "svd2",
+   "group": "weak voice",
+   "what": "a row of vowels",
+   "alone": true,
+   "seen_before": false,
+   "recordings": 91,
+   "people": 91,
+   "before": {
+    "another_voice_claimed": 17,
+    "called_unclear": 0,
+    "people_told_of_another_voice": 17,
+    "told_interval_95": [
+     0.1128,
+     0.2822
+    ],
+    "people_who_lost_a_number": 17,
+    "lost_interval_95": [
+     0.1128,
+     0.2822
+    ],
+    "not_measured": {
+     "loudness_db": 0.022,
+     "pitch_sd_st": 0.198,
+     "pause_share": 0.275
+    },
+    "why_not": {
+     "other_voice": 17,
+     "sudden_noise": 9,
+     "very_noisy": 1,
+     "noisy": 1
+    }
+   },
+   "after": {
+    "another_voice_claimed": 0,
+    "called_unclear": 1,
+    "people_told_of_another_voice": 0,
+    "told_interval_95": [
+     0.0,
+     0.0397
+    ],
+    "people_who_lost_a_number": 1,
+    "lost_interval_95": [
+     0.0003,
+     0.0597
+    ],
+    "not_measured": {
+     "loudness_db": 0.022,
+     "pitch_sd_st": 0.022,
+     "pause_share": 0.121
+    },
+    "why_not": {
+     "sudden_noise": 9,
+     "unclear_voice": 1,
+     "very_noisy": 1,
+     "noisy": 1
+    }
+   },
+   "same_recording_two_versions": {
+    "loudness_db": {
+     "n": 89,
+     "moved": 0,
+     "p95": 0.0
+    },
+    "pitch_sd_st": {
+     "n": 72,
+     "moved": 0,
+     "p95": 0.0
+    },
+    "pause_share": {
+     "n": 65,
+     "moved": 13,
+     "p95": 0.088
+    }
+   }
+  },
+  {
+   "set": "emozionalmente2",
+   "group": "volunteer",
+   "what": "one sentence",
+   "alone": true,
+   "seen_before": false,
+   "recordings": 1202,
+   "people": 69,
+   "before": {
+    "another_voice_claimed": 0,
+    "called_unclear": 0,
+    "people_told_of_another_voice": 0,
+    "told_interval_95": [
+     0.0,
+     0.0521
+    ],
+    "people_who_lost_a_number": 0,
+    "lost_interval_95": [
+     0.0,
+     0.0521
+    ],
+    "not_measured": {
+     "loudness_db": 0.001,
+     "pitch_sd_st": 0.172,
+     "pause_share": 0.002
+    },
+    "why_not": {
+     "noisy": 2,
+     "clipped": 1
+    }
+   },
+   "after": {
+    "another_voice_claimed": 0,
+    "called_unclear": 0,
+    "people_told_of_another_voice": 0,
+    "told_interval_95": [
+     0.0,
+     0.0521
+    ],
+    "people_who_lost_a_number": 0,
+    "lost_interval_95": [
+     0.0,
+     0.0521
+    ],
+    "not_measured": {
+     "loudness_db": 0.001,
+     "pitch_sd_st": 0.172,
+     "pause_share": 0.002
+    },
+    "why_not": {
+     "noisy": 2,
+     "clipped": 1
+    }
+   },
+   "same_recording_two_versions": {
+    "loudness_db": {
+     "n": 1201,
+     "moved": 0,
+     "p95": 0.0
+    },
+    "pitch_sd_st": {
+     "n": 995,
+     "moved": 0,
+     "p95": 0.0
+    },
+    "pause_share": {
+     "n": 1200,
+     "moved": 12,
+     "p95": 0.0
+    }
+   }
+  },
+  {
+   "set": "emozionalmente2",
+   "group": "volunteer",
+   "what": "five moods in a row",
+   "alone": true,
+   "seen_before": false,
+   "recordings": 82,
+   "people": 41,
+   "before": {
+    "another_voice_claimed": 2,
+    "called_unclear": 0,
+    "people_told_of_another_voice": 1,
+    "told_interval_95": [
+     0.0006,
+     0.1286
+    ],
+    "people_who_lost_a_number": 1,
+    "lost_interval_95": [
+     0.0006,
+     0.1286
+    ],
+    "not_measured": {
+     "loudness_db": 0.0,
+     "pitch_sd_st": 0.024,
+     "pause_share": 0.073
+    },
+    "why_not": {
+     "sudden_noise": 4,
+     "other_voice": 2
+    }
+   },
+   "after": {
+    "another_voice_claimed": 0,
+    "called_unclear": 0,
+    "people_told_of_another_voice": 0,
+    "told_interval_95": [
+     0.0,
+     0.086
+    ],
+    "people_who_lost_a_number": 0,
+    "lost_interval_95": [
+     0.0,
+     0.086
+    ],
+    "not_measured": {
+     "loudness_db": 0.0,
+     "pitch_sd_st": 0.0,
+     "pause_share": 0.049
+    },
+    "why_not": {
+     "sudden_noise": 4
+    }
+   },
+   "same_recording_two_versions": {
+    "loudness_db": {
+     "n": 82,
+     "moved": 0,
+     "p95": 0.0
+    },
+    "pitch_sd_st": {
+     "n": 80,
+     "moved": 0,
+     "p95": 0.0
+    },
+    "pause_share": {
+     "n": 76,
+     "moved": 8,
+     "p95": 0.074
+    }
+   }
+  },
+  {
+   "set": "subesco",
+   "group": "volunteer",
+   "what": "one sentence",
+   "alone": true,
+   "seen_before": false,
+   "recordings": 1400,
+   "people": 20,
+   "before": {
+    "another_voice_claimed": 0,
+    "called_unclear": 0,
+    "people_told_of_another_voice": 0,
+    "told_interval_95": [
+     0.0,
+     0.1684
+    ],
+    "people_who_lost_a_number": 0,
+    "lost_interval_95": [
+     0.0,
+     0.1684
+    ],
+    "not_measured": {
+     "loudness_db": 0.0,
+     "pitch_sd_st": 0.04,
+     "pause_share": 0.001
+    },
+    "why_not": {
+     "sudden_noise": 1
+    }
+   },
+   "after": {
+    "another_voice_claimed": 0,
+    "called_unclear": 0,
+    "people_told_of_another_voice": 0,
+    "told_interval_95": [
+     0.0,
+     0.1684
+    ],
+    "people_who_lost_a_number": 0,
+    "lost_interval_95": [
+     0.0,
+     0.1684
+    ],
+    "not_measured": {
+     "loudness_db": 0.0,
+     "pitch_sd_st": 0.04,
+     "pause_share": 0.001
+    },
+    "why_not": {
+     "sudden_noise": 1
+    }
+   },
+   "same_recording_two_versions": {
+    "loudness_db": {
+     "n": 1400,
+     "moved": 0,
+     "p95": 0.0
+    },
+    "pitch_sd_st": {
+     "n": 1344,
+     "moved": 0,
+     "p95": 0.0
+    },
+    "pause_share": {
+     "n": 1399,
+     "moved": 15,
+     "p95": 0.0
+    }
+   }
+  },
+  {
+   "set": "subesco",
+   "group": "volunteer",
+   "what": "five moods in a row",
+   "alone": true,
+   "seen_before": false,
+   "recordings": 160,
+   "people": 20,
+   "before": {
+    "another_voice_claimed": 2,
+    "called_unclear": 0,
+    "people_told_of_another_voice": 2,
+    "told_interval_95": [
+     0.0123,
+     0.317
+    ],
+    "people_who_lost_a_number": 2,
+    "lost_interval_95": [
+     0.0123,
+     0.317
+    ],
+    "not_measured": {
+     "loudness_db": 0.0,
+     "pitch_sd_st": 0.013,
+     "pause_share": 0.013
+    },
+    "why_not": {
+     "other_voice": 2
+    }
+   },
+   "after": {
+    "another_voice_claimed": 2,
+    "called_unclear": 1,
+    "people_told_of_another_voice": 2,
+    "told_interval_95": [
+     0.0123,
+     0.317
+    ],
+    "people_who_lost_a_number": 2,
+    "lost_interval_95": [
+     0.0123,
+     0.317
+    ],
+    "not_measured": {
+     "loudness_db": 0.013,
+     "pitch_sd_st": 0.013,
+     "pause_share": 0.019
+    },
+    "why_not": {
+     "other_voice": 2,
+     "unclear_voice": 1
+    }
+   },
+   "same_recording_two_versions": {
+    "loudness_db": {
+     "n": 158,
+     "moved": 0,
+     "p95": 0.0
+    },
+    "pitch_sd_st": {
+     "n": 156,
+     "moved": 0,
+     "p95": 0.0
+    },
+    "pause_share": {
+     "n": 155,
+     "moved": 9,
+     "p95": 0.053
+    }
+   }
+  },
+  {
+   "set": "hesd",
+   "group": "volunteer",
+   "what": "one sentence",
+   "alone": true,
+   "seen_before": false,
+   "recordings": 960,
+   "people": 8,
+   "before": {
+    "another_voice_claimed": 1,
+    "called_unclear": 0,
+    "people_told_of_another_voice": 1,
+    "told_interval_95": [
+     0.0032,
+     0.5265
+    ],
+    "people_who_lost_a_number": 1,
+    "lost_interval_95": [
+     0.0032,
+     0.5265
+    ],
+    "not_measured": {
+     "loudness_db": 0.0,
+     "pitch_sd_st": 0.271,
+     "pause_share": 0.004
+    },
+    "why_not": {
+     "noisy": 3,
+     "other_voice": 1
+    }
+   },
+   "after": {
+    "another_voice_claimed": 0,
+    "called_unclear": 0,
+    "people_told_of_another_voice": 0,
+    "told_interval_95": [
+     0.0,
+     0.3694
+    ],
+    "people_who_lost_a_number": 0,
+    "lost_interval_95": [
+     0.0,
+     0.3694
+    ],
+    "not_measured": {
+     "loudness_db": 0.0,
+     "pitch_sd_st": 0.27,
+     "pause_share": 0.003
+    },
+    "why_not": {
+     "noisy": 3
+    }
+   },
+   "same_recording_two_versions": {
+    "loudness_db": {
+     "n": 960,
+     "moved": 0,
+     "p95": 0.0
+    },
+    "pitch_sd_st": {
+     "n": 700,
+     "moved": 0,
+     "p95": 0.0
+    },
+    "pause_share": {
+     "n": 956,
+     "moved": 2,
+     "p95": 0.0
+    }
+   }
+  },
+  {
+   "set": "hesd",
+   "group": "volunteer",
+   "what": "five moods in a row",
+   "alone": true,
+   "seen_before": false,
+   "recordings": 64,
+   "people": 8,
+   "before": {
+    "another_voice_claimed": 0,
+    "called_unclear": 0,
+    "people_told_of_another_voice": 0,
+    "told_interval_95": [
+     0.0,
+     0.3694
+    ],
+    "people_who_lost_a_number": 0,
+    "lost_interval_95": [
+     0.0,
+     0.3694
+    ],
+    "not_measured": {
+     "loudness_db": 0.0,
+     "pitch_sd_st": 0.0,
+     "pause_share": 0.0
+    },
+    "why_not": {}
+   },
+   "after": {
+    "another_voice_claimed": 0,
+    "called_unclear": 0,
+    "people_told_of_another_voice": 0,
+    "told_interval_95": [
+     0.0,
+     0.3694
+    ],
+    "people_who_lost_a_number": 0,
+    "lost_interval_95": [
+     0.0,
+     0.3694
+    ],
+    "not_measured": {
+     "loudness_db": 0.0,
+     "pitch_sd_st": 0.0,
+     "pause_share": 0.0
+    },
+    "why_not": {}
+   },
+   "same_recording_two_versions": {
+    "loudness_db": {
+     "n": 64,
+     "moved": 0,
+     "p95": 0.0
+    },
+    "pitch_sd_st": {
+     "n": 64,
+     "moved": 0,
+     "p95": 0.0
+    },
+    "pause_share": {
+     "n": 64,
+     "moved": 1,
+     "p95": 0.034
+    }
+   }
+  },
+  {
+   "set": "svd",
+   "group": "control",
+   "what": "one sentence",
+   "alone": true,
+   "seen_before": true,
+   "recordings": 80,
+   "people": 80,
+   "before": {
+    "another_voice_claimed": 0,
+    "called_unclear": 0,
+    "people_told_of_another_voice": 0,
+    "told_interval_95": [
+     0.0,
+     0.0451
+    ],
+    "people_who_lost_a_number": 0,
+    "lost_interval_95": [
+     0.0,
+     0.0451
+    ],
+    "not_measured": {
+     "loudness_db": 0.0,
+     "pitch_sd_st": 0.138,
+     "pause_share": 0.0
+    },
+    "why_not": {}
+   },
+   "after": {
+    "another_voice_claimed": 0,
+    "called_unclear": 0,
+    "people_told_of_another_voice": 0,
+    "told_interval_95": [
+     0.0,
+     0.0451
+    ],
+    "people_who_lost_a_number": 0,
+    "lost_interval_95": [
+     0.0,
+     0.0451
+    ],
+    "not_measured": {
+     "loudness_db": 0.0,
+     "pitch_sd_st": 0.138,
+     "pause_share": 0.0
+    },
+    "why_not": {}
+   },
+   "same_recording_two_versions": {
+    "loudness_db": {
+     "n": 80,
+     "moved": 0,
+     "p95": 0.0
+    },
+    "pitch_sd_st": {
+     "n": 69,
+     "moved": 0,
+     "p95": 0.0
+    },
+    "pause_share": {
+     "n": 80,
+     "moved": 0,
+     "p95": 0.0
+    }
+   }
+  },
+  {
+   "set": "svd",
+   "group": "control",
+   "what": "a row of vowels",
+   "alone": true,
+   "seen_before": true,
+   "recordings": 80,
+   "people": 80,
+   "before": {
+    "another_voice_claimed": 9,
+    "called_unclear": 0,
+    "people_told_of_another_voice": 9,
+    "told_interval_95": [
+     0.0528,
+     0.2028
+    ],
+    "people_who_lost_a_number": 9,
+    "lost_interval_95": [
+     0.0528,
+     0.2028
+    ],
+    "not_measured": {
+     "loudness_db": 0.013,
+     "pitch_sd_st": 0.113,
+     "pause_share": 0.35
+    },
+    "why_not": {
+     "sudden_noise": 21,
+     "other_voice": 9
+    }
+   },
+   "after": {
+    "another_voice_claimed": 0,
+    "called_unclear": 1,
+    "people_told_of_another_voice": 0,
+    "told_interval_95": [
+     0.0,
+     0.0451
+    ],
+    "people_who_lost_a_number": 1,
+    "lost_interval_95": [
+     0.0003,
+     0.0677
+    ],
+    "not_measured": {
+     "loudness_db": 0.013,
+     "pitch_sd_st": 0.0,
+     "pause_share": 0.263
+    },
+    "why_not": {
+     "sudden_noise": 21,
+     "unclear_voice": 1
+    }
+   },
+   "same_recording_two_versions": {
+    "loudness_db": {
+     "n": 79,
+     "moved": 0,
+     "p95": 0.0
+    },
+    "pitch_sd_st": {
+     "n": 71,
+     "moved": 0,
+     "p95": 0.0
+    },
+    "pause_share": {
+     "n": 52,
+     "moved": 19,
+     "p95": 0.121
+    }
+   }
+  },
+  {
+   "set": "svd",
+   "group": "dysarthria",
+   "what": "one sentence",
+   "alone": true,
+   "seen_before": true,
+   "recordings": 21,
+   "people": 21,
+   "before": {
+    "another_voice_claimed": 0,
+    "called_unclear": 0,
+    "people_told_of_another_voice": 0,
+    "told_interval_95": [
+     0.0,
+     0.1611
+    ],
+    "people_who_lost_a_number": 0,
+    "lost_interval_95": [
+     0.0,
+     0.1611
+    ],
+    "not_measured": {
+     "loudness_db": 0.0,
+     "pitch_sd_st": 0.0,
+     "pause_share": 0.0
+    },
+    "why_not": {}
+   },
+   "after": {
+    "another_voice_claimed": 0,
+    "called_unclear": 0,
+    "people_told_of_another_voice": 0,
+    "told_interval_95": [
+     0.0,
+     0.1611
+    ],
+    "people_who_lost_a_number": 0,
+    "lost_interval_95": [
+     0.0,
+     0.1611
+    ],
+    "not_measured": {
+     "loudness_db": 0.0,
+     "pitch_sd_st": 0.0,
+     "pause_share": 0.0
+    },
+    "why_not": {}
+   },
+   "same_recording_two_versions": {
+    "loudness_db": {
+     "n": 21,
+     "moved": 0,
+     "p95": 0.0
+    },
+    "pitch_sd_st": {
+     "n": 21,
+     "moved": 0,
+     "p95": 0.0
+    },
+    "pause_share": {
+     "n": 21,
+     "moved": 0,
+     "p95": 0.003
+    }
+   }
+  },
+  {
+   "set": "svd",
+   "group": "dysarthria",
+   "what": "a row of vowels",
+   "alone": true,
+   "seen_before": true,
+   "recordings": 21,
+   "people": 21,
+   "before": {
+    "another_voice_claimed": 1,
+    "called_unclear": 0,
+    "people_told_of_another_voice": 1,
+    "told_interval_95": [
+     0.0012,
+     0.2382
+    ],
+    "people_who_lost_a_number": 1,
+    "lost_interval_95": [
+     0.0012,
+     0.2382
+    ],
+    "not_measured": {
+     "loudness_db": 0.095,
+     "pitch_sd_st": 0.048,
+     "pause_share": 0.286
+    },
+    "why_not": {
+     "sudden_noise": 6,
+     "other_voice": 1
+    }
+   },
+   "after": {
+    "another_voice_claimed": 0,
+    "called_unclear": 0,
+    "people_told_of_another_voice": 0,
+    "told_interval_95": [
+     0.0,
+     0.1611
+    ],
+    "people_who_lost_a_number": 0,
+    "lost_interval_95": [
+     0.0,
+     0.1611
+    ],
+    "not_measured": {
+     "loudness_db": 0.095,
+     "pitch_sd_st": 0.0,
+     "pause_share": 0.286
+    },
+    "why_not": {
+     "sudden_noise": 6
+    }
+   },
+   "same_recording_two_versions": {
+    "loudness_db": {
+     "n": 19,
+     "moved": 0,
+     "p95": 0.0
+    },
+    "pitch_sd_st": {
+     "n": 20,
+     "moved": 0,
+     "p95": 0.0
+    },
+    "pause_share": {
+     "n": 15,
+     "moved": 2,
+     "p95": 0.121
+    }
+   }
+  },
+  {
+   "set": "svd",
+   "group": "parkinson",
+   "what": "one sentence",
+   "alone": true,
+   "seen_before": true,
+   "recordings": 1,
+   "people": 1,
+   "before": {
+    "another_voice_claimed": 0,
+    "called_unclear": 0,
+    "people_told_of_another_voice": 0,
+    "told_interval_95": [
+     0.0,
+     0.975
+    ],
+    "people_who_lost_a_number": 0,
+    "lost_interval_95": [
+     0.0,
+     0.975
+    ],
+    "not_measured": {
+     "loudness_db": 0.0,
+     "pitch_sd_st": 0.0,
+     "pause_share": 0.0
+    },
+    "why_not": {}
+   },
+   "after": {
+    "another_voice_claimed": 0,
+    "called_unclear": 0,
+    "people_told_of_another_voice": 0,
+    "told_interval_95": [
+     0.0,
+     0.975
+    ],
+    "people_who_lost_a_number": 0,
+    "lost_interval_95": [
+     0.0,
+     0.975
+    ],
+    "not_measured": {
+     "loudness_db": 0.0,
+     "pitch_sd_st": 0.0,
+     "pause_share": 0.0
+    },
+    "why_not": {}
+   },
+   "same_recording_two_versions": {
+    "loudness_db": {
+     "n": 1,
+     "moved": 0,
+     "p95": 0.0
+    },
+    "pitch_sd_st": {
+     "n": 1,
+     "moved": 0,
+     "p95": 0.0
+    },
+    "pause_share": {
+     "n": 1,
+     "moved": 0,
+     "p95": 0.0
+    }
+   }
+  },
+  {
+   "set": "svd",
+   "group": "parkinson",
+   "what": "a row of vowels",
+   "alone": true,
+   "seen_before": true,
+   "recordings": 1,
+   "people": 1,
+   "before": {
+    "another_voice_claimed": 0,
+    "called_unclear": 0,
+    "people_told_of_another_voice": 0,
+    "told_interval_95": [
+     0.0,
+     0.975
+    ],
+    "people_who_lost_a_number": 0,
+    "lost_interval_95": [
+     0.0,
+     0.975
+    ],
+    "not_measured": {
+     "loudness_db": 0.0,
+     "pitch_sd_st": 0.0,
+     "pause_share": 0.0
+    },
+    "why_not": {}
+   },
+   "after": {
+    "another_voice_claimed": 0,
+    "called_unclear": 0,
+    "people_told_of_another_voice": 0,
+    "told_interval_95": [
+     0.0,
+     0.975
+    ],
+    "people_who_lost_a_number": 0,
+    "lost_interval_95": [
+     0.0,
+     0.975
+    ],
+    "not_measured": {
+     "loudness_db": 0.0,
+     "pitch_sd_st": 0.0,
+     "pause_share": 0.0
+    },
+    "why_not": {}
+   },
+   "same_recording_two_versions": {
+    "loudness_db": {
+     "n": 1,
+     "moved": 0,
+     "p95": 0.0
+    },
+    "pitch_sd_st": {
+     "n": 1,
+     "moved": 0,
+     "p95": 0.0
+    },
+    "pause_share": {
+     "n": 1,
+     "moved": 0,
+     "p95": 0.008
+    }
+   }
+  },
+  {
+   "set": "svd",
+   "group": "voice disorder",
+   "what": "one sentence",
+   "alone": true,
+   "seen_before": true,
+   "recordings": 59,
+   "people": 59,
+   "before": {
+    "another_voice_claimed": 0,
+    "called_unclear": 0,
+    "people_told_of_another_voice": 0,
+    "told_interval_95": [
+     0.0,
+     0.0606
+    ],
+    "people_who_lost_a_number": 0,
+    "lost_interval_95": [
+     0.0,
+     0.0606
+    ],
+    "not_measured": {
+     "loudness_db": 0.0,
+     "pitch_sd_st": 0.017,
+     "pause_share": 0.0
+    },
+    "why_not": {}
+   },
+   "after": {
+    "another_voice_claimed": 0,
+    "called_unclear": 0,
+    "people_told_of_another_voice": 0,
+    "told_interval_95": [
+     0.0,
+     0.0606
+    ],
+    "people_who_lost_a_number": 0,
+    "lost_interval_95": [
+     0.0,
+     0.0606
+    ],
+    "not_measured": {
+     "loudness_db": 0.0,
+     "pitch_sd_st": 0.017,
+     "pause_share": 0.0
+    },
+    "why_not": {}
+   },
+   "same_recording_two_versions": {
+    "loudness_db": {
+     "n": 59,
+     "moved": 0,
+     "p95": 0.0
+    },
+    "pitch_sd_st": {
+     "n": 58,
+     "moved": 0,
+     "p95": 0.0
+    },
+    "pause_share": {
+     "n": 59,
+     "moved": 0,
+     "p95": 0.0
+    }
+   }
+  },
+  {
+   "set": "svd",
+   "group": "voice disorder",
+   "what": "a row of vowels",
+   "alone": true,
+   "seen_before": true,
+   "recordings": 59,
+   "people": 59,
+   "before": {
+    "another_voice_claimed": 9,
+    "called_unclear": 0,
+    "people_told_of_another_voice": 9,
+    "told_interval_95": [
+     0.0722,
+     0.2699
+    ],
+    "people_who_lost_a_number": 9,
+    "lost_interval_95": [
+     0.0722,
+     0.2699
+    ],
+    "not_measured": {
+     "loudness_db": 0.051,
+     "pitch_sd_st": 0.153,
+     "pause_share": 0.288
+    },
+    "why_not": {
+     "sudden_noise": 11,
+     "other_voice": 9,
+     "noisy": 1
+    }
+   },
+   "after": {
+    "another_voice_claimed": 0,
+    "called_unclear": 0,
+    "people_told_of_another_voice": 0,
+    "told_interval_95": [
+     0.0,
+     0.0606
+    ],
+    "people_who_lost_a_number": 0,
+    "lost_interval_95": [
+     0.0,
+     0.0606
+    ],
+    "not_measured": {
+     "loudness_db": 0.051,
+     "pitch_sd_st": 0.0,
+     "pause_share": 0.203
+    },
+    "why_not": {
+     "sudden_noise": 11,
+     "noisy": 1
+    }
+   },
+   "same_recording_two_versions": {
+    "loudness_db": {
+     "n": 56,
+     "moved": 0,
+     "p95": 0.0
+    },
+    "pitch_sd_st": {
+     "n": 50,
+     "moved": 0,
+     "p95": 0.0
+    },
+    "pause_share": {
+     "n": 42,
+     "moved": 10,
+     "p95": 0.152
+    }
+   }
+  },
+  {
+   "set": "emozionalmente",
+   "group": "volunteer",
+   "what": "one sentence",
+   "alone": true,
+   "seen_before": true,
+   "recordings": 1334,
+   "people": 88,
+   "before": {
+    "another_voice_claimed": 1,
+    "called_unclear": 0,
+    "people_told_of_another_voice": 1,
+    "told_interval_95": [
+     0.0003,
+     0.0617
+    ],
+    "people_who_lost_a_number": 1,
+    "lost_interval_95": [
+     0.0003,
+     0.0617
+    ],
+    "not_measured": {
+     "loudness_db": 0.004,
+     "pitch_sd_st": 0.136,
+     "pause_share": 0.006
+    },
+    "why_not": {
+     "sudden_noise": 7,
+     "other_voice": 1
+    }
+   },
+   "after": {
+    "another_voice_claimed": 3,
+    "called_unclear": 2,
+    "people_told_of_another_voice": 3,
+    "told_interval_95": [
+     0.0071,
+     0.0964
+    ],
+    "people_who_lost_a_number": 5,
+    "lost_interval_95": [
+     0.0187,
+     0.1276
+    ],
+    "not_measured": {
+     "loudness_db": 0.004,
+     "pitch_sd_st": 0.136,
+     "pause_share": 0.009
+    },
+    "why_not": {
+     "sudden_noise": 7,
+     "other_voice": 3,
+     "unclear_voice": 2
+    }
+   },
+   "same_recording_two_versions": {
+    "loudness_db": {
+     "n": 1329,
+     "moved": 0,
+     "p95": 0.0
+    },
+    "pitch_sd_st": {
+     "n": 1152,
+     "moved": 0,
+     "p95": 0.0
+    },
+    "pause_share": {
+     "n": 1321,
+     "moved": 26,
+     "p95": 0.001
+    }
+   }
+  },
+  {
+   "set": "emozionalmente",
+   "group": "volunteer",
+   "what": "five moods in a row",
+   "alone": true,
+   "seen_before": true,
+   "recordings": 94,
+   "people": 47,
+   "before": {
+    "another_voice_claimed": 1,
+    "called_unclear": 0,
+    "people_told_of_another_voice": 1,
+    "told_interval_95": [
+     0.0005,
+     0.1129
+    ],
+    "people_who_lost_a_number": 1,
+    "lost_interval_95": [
+     0.0005,
+     0.1129
+    ],
+    "not_measured": {
+     "loudness_db": 0.0,
+     "pitch_sd_st": 0.011,
+     "pause_share": 0.128
+    },
+    "why_not": {
+     "sudden_noise": 11,
+     "other_voice": 1
+    }
+   },
+   "after": {
+    "another_voice_claimed": 1,
+    "called_unclear": 0,
+    "people_told_of_another_voice": 1,
+    "told_interval_95": [
+     0.0005,
+     0.1129
+    ],
+    "people_who_lost_a_number": 1,
+    "lost_interval_95": [
+     0.0005,
+     0.1129
+    ],
+    "not_measured": {
+     "loudness_db": 0.011,
+     "pitch_sd_st": 0.011,
+     "pause_share": 0.128
+    },
+    "why_not": {
+     "sudden_noise": 11,
+     "other_voice": 1
+    }
+   },
+   "same_recording_two_versions": {
+    "loudness_db": {
+     "n": 93,
+     "moved": 0,
+     "p95": 0.0
+    },
+    "pitch_sd_st": {
+     "n": 92,
+     "moved": 0,
+     "p95": 0.0
+    },
+    "pause_share": {
+     "n": 81,
+     "moved": 4,
+     "p95": 0.05
+    }
+   }
+  },
+  {
+   "set": "avid",
+   "group": "volunteer",
+   "what": "one soft sentence among normal ones",
+   "alone": true,
+   "seen_before": true,
+   "recordings": 100,
+   "people": 50,
+   "before": {
+    "another_voice_claimed": 3,
+    "called_unclear": 0,
+    "people_told_of_another_voice": 3,
+    "told_interval_95": [
+     0.0125,
+     0.1655
+    ],
+    "people_who_lost_a_number": 3,
+    "lost_interval_95": [
+     0.0125,
+     0.1655
+    ],
+    "not_measured": {
+     "loudness_db": 0.0,
+     "pitch_sd_st": 0.03,
+     "pause_share": 0.03
+    },
+    "why_not": {
+     "other_voice": 3
+    }
+   },
+   "after": {
+    "another_voice_claimed": 1,
+    "called_unclear": 0,
+    "people_told_of_another_voice": 1,
+    "told_interval_95": [
+     0.0005,
+     0.1065
+    ],
+    "people_who_lost_a_number": 1,
+    "lost_interval_95": [
+     0.0005,
+     0.1065
+    ],
+    "not_measured": {
+     "loudness_db": 0.0,
+     "pitch_sd_st": 0.0,
+     "pause_share": 0.01
+    },
+    "why_not": {
+     "other_voice": 1
+    }
+   },
+   "same_recording_two_versions": {
+    "loudness_db": {
+     "n": 100,
+     "moved": 0,
+     "p95": 0.0
+    },
+    "pitch_sd_st": {
+     "n": 97,
+     "moved": 0,
+     "p95": 0.0
+    },
+    "pause_share": {
+     "n": 96,
+     "moved": 1,
+     "p95": 0.0
+    }
+   }
+  },
+  {
+   "set": "avid",
+   "group": "volunteer",
+   "what": "soft, normal, loud and very loud",
+   "alone": true,
+   "seen_before": true,
+   "recordings": 100,
+   "people": 50,
+   "before": {
+    "another_voice_claimed": 27,
+    "called_unclear": 0,
+    "people_told_of_another_voice": 24,
+    "told_interval_95": [
+     0.3366,
+     0.6258
+    ],
+    "people_who_lost_a_number": 24,
+    "lost_interval_95": [
+     0.3366,
+     0.6258
+    ],
+    "not_measured": {
+     "loudness_db": 0.0,
+     "pitch_sd_st": 0.27,
+     "pause_share": 0.27
+    },
+    "why_not": {
+     "other_voice": 27
+    }
+   },
+   "after": {
+    "another_voice_claimed": 0,
+    "called_unclear": 0,
+    "people_told_of_another_voice": 0,
+    "told_interval_95": [
+     0.0,
+     0.0711
+    ],
+    "people_who_lost_a_number": 0,
+    "lost_interval_95": [
+     0.0,
+     0.0711
+    ],
+    "not_measured": {
+     "loudness_db": 0.0,
+     "pitch_sd_st": 0.0,
+     "pause_share": 0.0
+    },
+    "why_not": {}
+   },
+   "same_recording_two_versions": {
+    "loudness_db": {
+     "n": 100,
+     "moved": 0,
+     "p95": 0.0
+    },
+    "pitch_sd_st": {
+     "n": 73,
+     "moved": 0,
+     "p95": 0.0
+    },
+    "pause_share": {
+     "n": 73,
+     "moved": 11,
+     "p95": 0.138
+    }
+   }
+  },
+  {
+   "set": "mdvr",
+   "group": "control",
+   "what": "reading",
+   "alone": false,
+   "seen_before": false,
+   "recordings": 54,
+   "people": 9,
+   "before": {
+    "another_voice_claimed": 0,
+    "called_unclear": 0,
+    "people_told_of_another_voice": 0,
+    "told_interval_95": [
+     0.0,
+     0.3363
+    ],
+    "people_who_lost_a_number": 0,
+    "lost_interval_95": [
+     0.0,
+     0.3363
+    ],
+    "not_measured": {
+     "loudness_db": 0.0,
+     "pitch_sd_st": 0.0,
+     "pause_share": 0.019
+    },
+    "why_not": {
+     "sudden_noise": 1,
+     "noisy": 1
+    }
+   },
+   "after": {
+    "another_voice_claimed": 0,
+    "called_unclear": 0,
+    "people_told_of_another_voice": 0,
+    "told_interval_95": [
+     0.0,
+     0.3363
+    ],
+    "people_who_lost_a_number": 0,
+    "lost_interval_95": [
+     0.0,
+     0.3363
+    ],
+    "not_measured": {
+     "loudness_db": 0.0,
+     "pitch_sd_st": 0.0,
+     "pause_share": 0.019
+    },
+    "why_not": {
+     "sudden_noise": 1,
+     "noisy": 1
+    }
+   },
+   "same_recording_two_versions": {
+    "loudness_db": {
+     "n": 54,
+     "moved": 0,
+     "p95": 0.0
+    },
+    "pitch_sd_st": {
+     "n": 54,
+     "moved": 0,
+     "p95": 0.0
+    },
+    "pause_share": {
+     "n": 53,
+     "moved": 0,
+     "p95": 0.011
+    }
+   }
+  },
+  {
+   "set": "mdvr",
+   "group": "parkinson",
+   "what": "reading",
+   "alone": false,
+   "seen_before": false,
+   "recordings": 55,
+   "people": 10,
+   "before": {
+    "another_voice_claimed": 1,
+    "called_unclear": 0,
+    "people_told_of_another_voice": 1,
+    "told_interval_95": [
+     0.0025,
+     0.445
+    ],
+    "people_who_lost_a_number": 1,
+    "lost_interval_95": [
+     0.0025,
+     0.445
+    ],
+    "not_measured": {
+     "loudness_db": 0.0,
+     "pitch_sd_st": 0.018,
+     "pause_share": 0.036
+    },
+    "why_not": {
+     "other_voice": 1,
+     "sudden_noise": 1
+    }
+   },
+   "after": {
+    "another_voice_claimed": 0,
+    "called_unclear": 0,
+    "people_told_of_another_voice": 0,
+    "told_interval_95": [
+     0.0,
+     0.3085
+    ],
+    "people_who_lost_a_number": 0,
+    "lost_interval_95": [
+     0.0,
+     0.3085
+    ],
+    "not_measured": {
+     "loudness_db": 0.0,
+     "pitch_sd_st": 0.0,
+     "pause_share": 0.018
+    },
+    "why_not": {
+     "sudden_noise": 1
+    }
+   },
+   "same_recording_two_versions": {
+    "loudness_db": {
+     "n": 55,
+     "moved": 0,
+     "p95": 0.0
+    },
+    "pitch_sd_st": {
+     "n": 54,
+     "moved": 0,
+     "p95": 0.0
+    },
+    "pause_share": {
+     "n": 53,
+     "moved": 1,
+     "p95": 0.006
+    }
+   }
+  },
+  {
+   "set": "mdvr",
+   "group": "control",
+   "what": "talk",
+   "alone": false,
+   "seen_before": false,
+   "recordings": 54,
+   "people": 9,
+   "before": {
+    "another_voice_claimed": 4,
+    "called_unclear": 0,
+    "people_told_of_another_voice": 2,
+    "told_interval_95": [
+     0.0281,
+     0.6001
+    ],
+    "people_who_lost_a_number": 2,
+    "lost_interval_95": [
+     0.0281,
+     0.6001
+    ],
+    "not_measured": {
+     "loudness_db": 0.037,
+     "pitch_sd_st": 0.111,
+     "pause_share": 0.167
+    },
+    "why_not": {
+     "other_voice": 4,
+     "sudden_noise": 3,
+     "noisy": 2,
+     "very_noisy": 2
+    }
+   },
+   "after": {
+    "another_voice_claimed": 0,
+    "called_unclear": 1,
+    "people_told_of_another_voice": 0,
+    "told_interval_95": [
+     0.0,
+     0.3363
+    ],
+    "people_who_lost_a_number": 1,
+    "lost_interval_95": [
+     0.0028,
+     0.4825
+    ],
+    "not_measured": {
+     "loudness_db": 0.056,
+     "pitch_sd_st": 0.056,
+     "pause_share": 0.13
+    },
+    "why_not": {
+     "sudden_noise": 3,
+     "noisy": 2,
+     "very_noisy": 2,
+     "unclear_voice": 1
+    }
+   },
+   "same_recording_two_versions": {
+    "loudness_db": {
+     "n": 51,
+     "moved": 0,
+     "p95": 0.0
+    },
+    "pitch_sd_st": {
+     "n": 47,
+     "moved": 0,
+     "p95": 0.0
+    },
+    "pause_share": {
+     "n": 44,
+     "moved": 5,
+     "p95": 0.077
+    }
+   }
+  },
+  {
+   "set": "mdvr",
+   "group": "parkinson",
+   "what": "talk",
+   "alone": false,
+   "seen_before": false,
+   "recordings": 54,
+   "people": 9,
+   "before": {
+    "another_voice_claimed": 2,
+    "called_unclear": 0,
+    "people_told_of_another_voice": 2,
+    "told_interval_95": [
+     0.0281,
+     0.6001
+    ],
+    "people_who_lost_a_number": 2,
+    "lost_interval_95": [
+     0.0281,
+     0.6001
+    ],
+    "not_measured": {
+     "loudness_db": 0.0,
+     "pitch_sd_st": 0.111,
+     "pause_share": 0.093
+    },
+    "why_not": {
+     "other_voice": 2,
+     "sudden_noise": 2,
+     "noisy": 1
+    }
+   },
+   "after": {
+    "another_voice_claimed": 1,
+    "called_unclear": 2,
+    "people_told_of_another_voice": 1,
+    "told_interval_95": [
+     0.0028,
+     0.4825
+    ],
+    "people_who_lost_a_number": 2,
+    "lost_interval_95": [
+     0.0281,
+     0.6001
+    ],
+    "not_measured": {
+     "loudness_db": 0.0,
+     "pitch_sd_st": 0.093,
+     "pause_share": 0.111
+    },
+    "why_not": {
+     "unclear_voice": 2,
+     "sudden_noise": 2,
+     "other_voice": 1,
+     "noisy": 1
+    }
+   },
+   "same_recording_two_versions": {
+    "loudness_db": {
+     "n": 54,
+     "moved": 0,
+     "p95": 0.0
+    },
+    "pitch_sd_st": {
+     "n": 47,
+     "moved": 0,
+     "p95": 0.0
+    },
+    "pause_share": {
+     "n": 46,
+     "moved": 6,
+     "p95": 0.084
+    }
+   }
+  },
+  {
+   "set": "bengali",
+   "group": "aphasia",
+   "what": "talk",
+   "alone": false,
+   "seen_before": false,
+   "recordings": 202,
+   "people": 40,
+   "before": {
+    "another_voice_claimed": 5,
+    "called_unclear": 0,
+    "people_told_of_another_voice": 5,
+    "told_interval_95": [
+     0.0419,
+     0.268
+    ],
+    "people_who_lost_a_number": 5,
+    "lost_interval_95": [
+     0.0419,
+     0.268
+    ],
+    "not_measured": {
+     "loudness_db": 0.02,
+     "pitch_sd_st": 0.03,
+     "pause_share": 0.347
+    },
+    "why_not": {
+     "noisy": 64,
+     "sudden_noise": 9,
+     "other_voice": 5
+    }
+   },
+   "after": {
+    "another_voice_claimed": 2,
+    "called_unclear": 2,
+    "people_told_of_another_voice": 2,
+    "told_interval_95": [
+     0.0061,
+     0.1692
+    ],
+    "people_who_lost_a_number": 3,
+    "lost_interval_95": [
+     0.0157,
+     0.2039
+    ],
+    "not_measured": {
+     "loudness_db": 0.035,
+     "pitch_sd_st": 0.025,
+     "pause_share": 0.332
+    },
+    "why_not": {
+     "noisy": 64,
+     "sudden_noise": 9,
+     "other_voice": 2,
+     "unclear_voice": 2
+    }
+   },
+   "same_recording_two_versions": {
+    "loudness_db": {
+     "n": 195,
+     "moved": 0,
+     "p95": 0.0
+    },
+    "pitch_sd_st": {
+     "n": 192,
+     "moved": 0,
+     "p95": 0.0
+    },
+    "pause_share": {
+     "n": 132,
+     "moved": 19,
+     "p95": 0.084
+    }
+   }
+  }
+ ],
+ "run": {
+  "command": "python -m bench.alone",
+  "at": "2026-12-26T15:56+00:00",
+  "seconds": 373.6,
+  "python": "3.13.18",
+  "packages": {
+   "numpy": "2.5.5",
+   "praat-parselmouth": "0.4.7",
+   "librosa": "1.1.0",
+   "pyroomacoustics": "0.11.1",
+   "sarvamai": "0.1.52"
+  }
+ }
+}

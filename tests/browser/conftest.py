@@ -54,6 +54,16 @@ MICROPHONE = """(() => {
     track.stop = () => { stop(); if (own.state !== "closed") own.close(); };
     mic.track = track;
     mic.level = gain.gain;
+    mic.hear = (hz, seconds, level) => { // another sound in the same room
+      const buzz = own.createOscillator(), amount = own.createGain();
+      buzz.type = "sawtooth";
+      buzz.frequency.value = hz;
+      amount.gain.value = level;
+      buzz.connect(amount).connect(out);
+      buzz.start();
+      buzz.stop(own.currentTime + seconds);
+    };
+    mic.onopen?.();
     return out.stream;
   };
 })()"""
@@ -138,12 +148,13 @@ class Screen:
           return { status: r.status, body: text ? JSON.parse(text) : null };
         }""", [method, path, body])
 
-    def join(self, name="Asha", **more):
-        """An account without the forms, and a short rest between tries so that tests stay short."""
+    def join(self, name="Asha", limits=None, **more):
+        """An account without the forms, and a therapist who asks for little: a short rest, few tries."""
         me = self.api("POST", "/api/accounts", {"role": "person", "name": name, "lang": self.lang, "agree": True} | more)["body"]
         self.person = me["id"]
-        limits = self.server.app.state.context.limits_of(self.server.store.account(me["id"])) | {"rest_s": 1, "tries": 4, "visits_per_day": 4}
+        limits = self.server.app.state.context.limits_of(self.server.store.account(me["id"])) | {"rest_s": 3, "tries": 4, "visits_per_day": 4} | (limits or {})
         helper, _ = self.server.store.create_account("therapist", "Dr Rao", "en", enrolled=True)
+        self.server.store.share(me["id"], helper["id"], 30)  # limits hold only while they may see the person
         self.server.store.set_limits(me["id"], helper["id"], limits)
         self.tab.reload()
         self.button("start_today").wait_for()
@@ -188,14 +199,14 @@ def sarvam(server):
 
 @pytest.fixture
 def phone(browser, server):
-    """``phone(lang=..., width=..., script=...)`` opens Kuhu on a new phone."""
+    """``phone(lang=..., width=..., script=..., speech=...)`` opens Kuhu on a new phone."""
     contexts, screens = [], []
     server.app.state.context.limiter.__init__()  # all these phones share one address
 
-    def open_(lang="en", width=390, height=844, script="", path="/", touch=True, **more):
+    def open_(lang="en", width=390, height=844, script="", path="/", touch=True, speech=None, **more):
         context = browser.new_context(viewport={"width": width, "height": height}, has_touch=touch, is_mobile=touch, locale=f"{lang}-IN", **more)
         context.set_default_timeout(12000)
-        sound = base64.b64encode(wav(room(SPEECH))).decode()
+        sound = base64.b64encode(wav(room(SPEECH) if speech is None else speech)).decode()
         context.add_init_script(MICROPHONE % sound)
         if script:
             context.add_init_script(script)

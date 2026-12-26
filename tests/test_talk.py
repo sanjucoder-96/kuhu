@@ -4,11 +4,12 @@ import re
 import threading
 import time
 
+import numpy as np
 import pytest
 
-from app import partner, words
+from app import acoustics, partner, words
 from app.sarvam import SarvamError
-from tests.conftest import RATE, spoken
+from tests.conftest import RATE, quiet, room, spoken, tone, wav, whisper
 
 GOOD = spoken(level=0.08)
 SOFT = spoken(level=0.03)
@@ -35,8 +36,113 @@ def test_partner_asks_again_only_once_and_only_for_a_soft_voice(site):
     person, visit = ready(site)
     person.begin(visit)
     got = [person.turn(visit, SOFT, n).json() for n in (0, 0, 1, 1, 2, 3)]
+    assert [t["again"] for t in got] == ["soft", None, "soft", None, None, None]
     assert [t["not_heard"] for t in got] == [True, False, True, False, False, False]
+    assert got[0]["say"] == words.content("en")["say_stronger"]  # it was heard, so nobody says that it was not
     assert got[-1]["finished"]
+
+
+@pytest.mark.parametrize("level", [0.055, 0.05, 0.04])
+def test_talking_as_usual_is_no_reason_to_ask_again(site, level):
+    """People talk a little more softly or strongly from one moment to the next; the check-in was at 0.05."""
+    person, visit = ready(site)
+    person.begin(visit)
+    turn = person.turn(visit, spoken(level=level)).json()
+    assert turn["again"] is None and turn["turn"] == 1 and turn["measured"] == "all"
+
+
+SAID = np.r_[quiet(0.7), tone(1.4, 0.08), quiet(1.2), tone(1.2, 0.08), quiet(2)]
+
+
+def _with(extra, at):
+    x = SAID.copy()
+    x[int(at * RATE) :][: len(extra)] += extra[: len(x) - int(at * RATE)]
+    return room(x)
+
+
+#: answers that people do give, and of which not everything can be measured
+UNCLEAR = {
+    "yes": (room(np.r_[quiet(0.7), tone(0.25, 0.08), quiet(2)]), {"too_short"}, "none"),
+    "television": (_with(np.r_[tone(0.6, 0.02, 230), quiet(4.0), tone(1.7, 0.02, 230)], 0.05), {"other_voice", "noisy"}, "none"),
+    "door": (_with(np.random.default_rng(1).normal(0, 0.3, 1600) * np.hanning(1600), 2.6), {"sudden_noise"}, "some"),
+    "fan": (room(SAID, 0.02), {"very_noisy"}, "none"),
+    "kitchen": (room(SAID, 0.006), {"noisy"}, "some"),
+    "cut short": (room(SAID), {"interrupted"}, "some"),
+    "phone alters the sound": (room(SAID), {"processed"}, "some"),
+}
+
+
+@pytest.mark.parametrize("name", UNCLEAR)
+def test_the_conversation_goes_on_when_only_the_measuring_is_unsure(site, name):
+    sound, problems, measured = UNCLEAR[name]
+    person, visit = ready(site)
+    person.begin(visit)
+    more = {"interrupted": True} if name == "cut short" else {"processing": "on"} if name.startswith("phone") else {}
+    turn = person.turn(visit, sound, **more).json()
+    assert turn["say"] == words.content("en")["scenes"][0]["lines"][1] and turn["turn"] == 1
+    assert turn["again"] is None and turn["not_heard"] is False
+    assert set(turn["problems"]) == problems and turn["measured"] == measured and set(turn["withheld"].values()) & problems
+
+
+@pytest.mark.parametrize("name", UNCLEAR)
+def test_what_cannot_be_measured_can_still_be_answered(live, name):
+    person, visit = ready(live, send_audio=True)
+    person.begin(visit)
+    turn = person.turn(visit, UNCLEAR[name][0]).json()
+    assert turn["live"] and turn["say"] == "And then?" and turn["turn"] == 1
+
+
+def test_silence_is_the_only_thing_that_was_not_heard(site):
+    person, visit = ready(site)
+    person.begin(visit)
+    got = [person.turn(visit, room(quiet(4)), n).json() for n in (0, 0, 1, 1, 2)]
+    assert [t["again"] for t in got] == ["silent", None, "silent", None, None]
+    assert got[0]["say"] == words.content("en")["not_heard"] and got[0]["problems"] == ["no_speech"]
+
+
+def test_a_whisper_is_an_answer(site):
+    """People whose voice fails them whisper.  No number can be made of it, but it was not silence."""
+    person, visit = ready(site)
+    person.begin(visit)
+    turn = person.turn(visit, room(np.r_[quiet(0.7), whisper(1.5), quiet(2)])).json()
+    assert turn["problems"] == ["no_speech"] and turn["measured"] == "none" and turn["again"] is None and turn["turn"] == 1
+
+
+def test_sound_without_a_voice_is_silence_only_when_nobody_finds_words_in_it(live):
+    person, visit = ready(live, send_audio=True)
+    person.begin(visit)
+    breath = room(np.r_[quiet(0.7), whisper(1.5), quiet(2)])
+    assert person.turn(visit, breath).json()["live"] is True
+    live.sarvam.heard = ""
+    again = person.turn(visit, breath, 1).json()
+    assert again["again"] == "silent" and again["turn"] == 1
+    assert person.turn(visit, breath, 1).json()["turn"] == 2  # and only once
+
+
+def test_an_emergency_is_heard_in_a_soft_voice_too(live):
+    person, visit = ready(live, send_audio=True)
+    person.begin(visit)
+    assert person.turn(visit, SOFT).json()["again"] == "soft"
+    assert live.sarvam.count("think") == 0  # only listened to
+    live.sarvam.heard = "I have chest pain"
+    person.begin(visit)
+    turn = person.turn(visit, SOFT).json()
+    assert turn["alarm"] == "urgent" and turn["again"] is None
+
+
+def test_the_measured_sound_is_the_original_and_the_listener_gets_a_copy(live, monkeypatch):
+    """Two uses of one recording.  What is done for the listener never reaches a number."""
+    measured, real = [], acoustics.measure
+    monkeypatch.setattr(acoustics, "measure", lambda x, **more: measured.append((x.copy(), real(x, **more))) or measured[-1][1])
+    person, visit = ready(live, send_audio=True)
+    person.begin(visit)
+    assert person.turn(visit, GOOD).json()["live"]
+    samples, result = measured[-1]
+    assert np.array_equal(samples, acoustics.read_wav(wav(GOOD), max_seconds=60))
+    assert live.sarvam.sounds[-1] != wav(GOOD) and live.sarvam.sounds[0] == wav(spoken(level=0.05))  # reading aloud is sent as it was
+    assert result.values == real(samples, task="speech", processing="off").values
+    stored = live.store.recordings(1)[-1]["measured"]
+    assert stored == {k: v for k, v in result.values.items() if v is not None} or stored == result.values
 
 
 def test_partner_never_blames_a_recording_it_cannot_judge(site):

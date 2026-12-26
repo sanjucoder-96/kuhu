@@ -5,16 +5,40 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Kuhu: voice practice</title>
   <meta name="description" content="Short daily voice practice for people with Parkinson's or unclear speech, in English, Hindi and Telugu.">
-  <meta name="theme-color" content="#171a45">
+  <meta name="theme-color" content="#f7f2e7">
   <meta name="referrer" content="no-referrer">
   <link rel="icon" href="/icon.svg" type="image/svg+xml">
   <link rel="manifest" href="/app.webmanifest">
-  <link rel="preload" href="/fonts/tiro-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <link rel="preload" href="/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/atkinson-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/kuhu.css">
+  <link rel="modulepreload" href="/js/api.js">
+  <link rel="modulepreload" href="/js/dom.js">
+  <link rel="modulepreload" href="/js/dock.js">
+  <link rel="modulepreload" href="/js/landing.js">
+  <link rel="modulepreload" href="/js/message.js">
+  <link rel="modulepreload" href="/js/progress.js">
+  <link rel="modulepreload" href="/js/scene.js">
+  <link rel="modulepreload" href="/js/settings.js">
+  <link rel="modulepreload" href="/js/sound.js">
+  <link rel="modulepreload" href="/js/therapist.js">
+  <link rel="modulepreload" href="/js/touch.js">
+  <link rel="modulepreload" href="/js/visit.js">
+  <link rel="modulepreload" href="/js/icons.js">
+  <link rel="modulepreload" href="/js/chart.js">
+  <link rel="modulepreload" href="/js/garden.js">
+  <link rel="modulepreload" href="/js/diagnostics.js">
+  <link rel="modulepreload" href="/js/mic.js">
+  <link rel="modulepreload" href="/js/pitch.js">
+  <link rel="modulepreload" href="/js/take.js">
+  <link rel="modulepreload" href="/js/talk.js">
+  <link rel="modulepreload" href="/js/ear.js">
+  <link rel="modulepreload" href="/js/way.js">
 </head>
 <body>
   <a class="skip" id="skip" href="#app">Skip to the main part</a>
-  <main id="app" tabindex="-1"></main>
+  <main id="app" tabindex="-1"><p class="wordmark awaited"><img src="/img/mark.svg" alt="" width="40" height="40">Kuhu</p></main>
   <div id="notice" role="status" aria-live="polite"></div>
   <noscript>Kuhu needs JavaScript to use the microphone.</noscript>
   <script type="module" src="/js/main.js"></script>

@@ -12,6 +12,7 @@ from datetime import UTC, date, datetime, timedelta
 from statistics import mean, median
 from typing import Any
 
+from .acoustics import PROBLEMS
 from .change import BASELINE, LEAST, MAIN, REHEARSAL, assess
 
 PATHWAYS = ("loudness", "pitch", "articulation", "pacing", "conversation")
@@ -25,6 +26,8 @@ DEFAULT_LIMITS: dict[str, Any] = {
     "max_level": 4,
     "pathways": list(PATHWAYS),
 }
+#: in a conversation, this far below the person's usual voice the partner asks for a little more
+CLEARLY_SOFTER_DB = 3.0
 #: how often one step may be recorded; more would quietly undo the limit on practice
 TRIES_PER_STEP = 3
 #: an interrupted visit can be picked up again for this long
@@ -173,6 +176,15 @@ def judge(kind: str, values: dict[str, float | None], base: dict[str, float | No
     return None, "done"
 
 
+def clearly_softer(values: dict[str, float | None], base: dict[str, float | None]) -> bool:
+    """Would somebody across the table ask to hear that again?
+
+    People talk about 2 dB more softly or strongly from one moment to the next (bench/talk.py), so less than that is no reason.
+    """
+    now, usual_db = values.get("loudness_db"), base.get("loudness_db")
+    return now is not None and usual_db is not None and now < usual_db - CLEARLY_SOFTER_DB
+
+
 def felt_scale(difference_db: float) -> int:
     """The same four steps the person chooses from: softer, usual, a little stronger, much stronger."""
     return 1 if difference_db < -1.5 else 2 if difference_db < 1.5 else 3 if difference_db < 6 else 4
@@ -278,4 +290,4 @@ def progress(visits: list[dict[str, Any]], recordings: list[dict[str, Any]], utc
 
 
 #: problems that cost the recording at least one number
-REFUSED = {"no_speech", "very_noisy", "noisy", "other_voice", "sudden_noise", "room_changed", "clipped", "processed", "processing_unknown", "interrupted"}
+REFUSED = set(PROBLEMS)

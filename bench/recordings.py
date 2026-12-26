@@ -55,15 +55,29 @@ SETS = {s.name: s for s in (
         "People with Broca's or global aphasia after a stroke, Bengali, recorded on smartphones in Bangladesh. Aphasia is a language disorder: this is not dysarthria."),
     Set("avid", "AVID", "volunteers", "CC BY 4.0", "https://zenodo.org/records/10524873",
         "Healthy speakers reading at soft, normal, loud and very loud effort in two sessions, with calibrated levels, English."),
+    Set("svd", "Saarbruecken Voice Database", "patients", "CC BY 4.0", "https://zenodo.org/records/16874898",
+        "People with dysarthria, bulbar palsy, ALS, Parkinson's, spasmodic dysphonia or an ageing voice, and healthy speakers, saying one German greeting in a sound-treated room.",
+        ("Only the greeting (about two seconds) and the row of long vowels are used, one visit for each person.",)),
+    Set("emozionalmente", "Emozionalmente", "volunteers", "CC BY 4.0", "https://zenodo.org/records/12616095",
+        "Amateur actors saying sentences in seven moods, from sad to angry, recorded at home on their own devices, Italian."),
+    Set("svd2", "Saarbruecken Voice Database, other people", "patients", "CC BY 4.0", "https://zenodo.org/records/16874898",
+        "People with a weak voice (a paralysed vocal fold, or too little tension in the voice) and healthy speakers, saying one German greeting in a sound-treated room. None of them is in the first group of this database.",
+        ("Only the greeting (about two seconds) and the row of long vowels are used, one visit for each person.",)),
+    Set("emozionalmente2", "Emozionalmente, other actors", "volunteers", "CC BY 4.0", "https://zenodo.org/records/12616095",
+        "The actors its authors set aside for development: sentences in seven moods, recorded at home on their own devices, Italian."),
+    Set("subesco", "SUBESCO", "volunteers", "CC BY 4.0", "https://zenodo.org/records/4526477",
+        "Twenty professional actors saying ten sentences in seven moods, Bengali."),
+    Set("hesd", "HESD", "volunteers", "CC BY 4.0", "https://zenodo.org/records/22674064",
+        "Eight older speakers of Central Henan Mandarin saying the same sentences calmly, happily, anxiously, sadly, irritably and asking for help."),
 )}
 
 
 @dataclass(frozen=True)
 class Recording:
     set: str
-    group: str  #: "volunteer", "parkinson", "dysarthria", "aphasia" or "control"
+    group: str  #: "volunteer", "parkinson", "dysarthria", "voice disorder", "weak voice", "aphasia" or "control"
     speaker: str
-    task: str  #: "reading" or "talk"
+    task: str  #: "reading" or "talk", for the Saarbruecken voices "phrase" or "vowels"
     lang: str
     path: Path
 
@@ -101,6 +115,14 @@ def recordings(name: str, data: Path = DATA) -> Iterator[Recording]:
         # SENT/sp12_s1_sen4_loud.wav and PARA/sp12_s1_para2_loud.wav
         for f in sorted(folder.glob("*/sp*.wav")):
             yield Recording(name, "volunteer", f.name.split("_")[0], "reading", "en", f)
+    elif name in ("svd", "svd2"):
+        # dysarthria/S0123_phrase.wav, as bench.fetch names them
+        for f in sorted(folder.glob("*/S*_*.wav")):
+            yield Recording(name, f.parent.name, f.stem.split("_")[0], f.stem.split("_")[1], "de", f)
+    elif name in ("emozionalmente", "emozionalmente2", "subesco", "hesd"):
+        # A012/anger_<number>.wav, a folder for each actor, as bench.fetch names them
+        for f in sorted(folder.glob("*/*_*.wav")):
+            yield Recording(name, "volunteer", f.parent.name, "reading", {"subesco": "bn", "hesd": "zh"}.get(name, "it"), f)
 
 
 def chosen(arguments: list[str], usual: tuple[str, ...]) -> list[str]:
@@ -155,16 +177,26 @@ def _quiet_near(x: np.ndarray, at: float, reach: float = 1.2) -> int:
 
 
 def _room_sound(wholes: list[np.ndarray]) -> np.ndarray:
-    """Half a second in which nobody speaks: the middle one of all that are clearly below the voice."""
+    """Half a second in which nobody speaks: the middle one of those close to the quietest, and without a voice.
+
+    Up to v0.3 any half second 20 dB below the voice would do.  In a row that holds a soft and a very loud sentence that
+    can be the soft one, and then the "quiet moment" before the recording held the person's own voice.
+    """
     size = RATE // 2
     windows = [w[i : i + size] for w in wholes for i in range(0, len(w) - size, size // 4)]
     loudest = np.array([10 * np.log10((w[: size // 480 * 480].reshape(-1, 480) ** 2).mean(1).max() + 1e-12) for w in windows])
-    voice = np.percentile(loudest, 90)
+    voice = np.percentile(loudest, 90) if len(loudest) else 0
     quiet = np.flatnonzero((loudest < voice - 20) & (loudest > -95))
-    if not len(quiet):  # nobody paused for half a second: noise as strong as the quietest moments
-        level = 10 ** (float(np.clip(min(np.percentile(acoustics._power_db(w), 3) for w in wholes), -85, -50)) / 20)
-        return np.random.default_rng(0).normal(0, level, size)
-    return windows[quiet[np.argsort(loudest[quiet])[len(quiet) // 2]]]
+    if len(quiet):
+        quiet = quiet[loudest[quiet] < loudest[quiet].min() + 6]
+        quiet = quiet[np.argsort(loudest[quiet])]
+        for i in sorted(range(len(quiet)), key=lambda i: abs(i - len(quiet) // 2)):
+            pitch, clear = acoustics.pitch_track(windows[quiet[i]])
+            if (np.isfinite(pitch) & (clear > 0.6)).sum() < 8:
+                return windows[quiet[i]]
+    # nobody paused for half a second: noise as strong as the quietest moments
+    level = 10 ** (float(np.clip(min(np.percentile(acoustics._power_db(w), 3) for w in wholes), -85, -50)) / 20)
+    return np.random.default_rng(0).normal(0, level, size)
 
 
 def _repeat(room: np.ndarray, seconds: float) -> np.ndarray:

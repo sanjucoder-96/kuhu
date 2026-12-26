@@ -7,7 +7,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "0.3.0"
+VERSION = "0.4.0"
 LANGS = {"en": "en-IN", "hi": "hi-IN", "te": "te-IN"}
 #: the service's own default is an advertising voice; these are made for conversation
 VOICES = {"en": "aparna_en_companion", "hi": "roopa_hi_companion", "te": "kavitha_te_conversation"}
@@ -48,6 +48,8 @@ class Settings:
     behind_proxy: bool = False
     #: the public page /demo/ may have sounds measured without an account; nothing is kept
     demo: bool = True
+    #: answers also say what the measuring heard and why a number is missing (app/diagnostics.py); for developers
+    diagnostics: bool = False
 
 
 def load() -> Settings:
@@ -68,4 +70,5 @@ def load() -> Settings:
         keep_days=int(env("KUHU_KEEP_DAYS") or Settings.keep_days),
         behind_proxy=yes("KUHU_BEHIND_PROXY", False),
         demo=yes("KUHU_DEMO", True),
+        diagnostics=yes("KUHU_DIAGNOSTICS", False),
     )

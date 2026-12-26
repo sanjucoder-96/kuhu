@@ -2,7 +2,9 @@
 
     python -m bench.fetch avid && python -m bench.heldout
 
-The plan is docs/plans/2026-12-25-v0.3-held-out.md.  Three sentences make one value, as one check-in
+The plan is docs/plans/2026-12-25-v0.3-held-out.md.  The change rule has stayed as it was, but in v0.4 the check for
+other voices (app/voices.py) was made partly on these speakers: from then on this repeats the test and is no longer
+the first look at new voices.  Three sentences make one value, as one check-in
 does; a speaker's two sessions make a series of 16 values: one rehearsal, seven usual, eight later.
 Later values stand in for later days.  They are not days: the second session begins at the first of them.
 """
@@ -203,12 +205,13 @@ def main():
                 if of:
                     patients.append({"group": group, "speakers": len({k[1] for k in sittings if k[0] == group}), **summary(f"{added} dB added by computer" if added else "nothing changed", of, int(added > 0))})
                     print(patients[-1]["group"], patients[-1]["series"], patients[-1]["called"], "of", patients[-1]["people"], {k: v["share"] for k, v in patients[-1]["rules"].items()})
-    save("heldout", "volunteers", f"{SETS['avid'].title}: {len(speakers)} healthy speakers who read softly, normally, loudly and very loudly in two sessions. Kuhu had never been given these voices, and the questions were written down first.",
+    save("heldout", "volunteers", f"{SETS['avid'].title}: {len(speakers)} healthy speakers who read softly, normally, loudly and very loudly in two sessions. When its change rule was made, Kuhu had never been given these voices, and the questions were written down first.",
          table, started=started, first_days=FIRST, left_out=missing, other_measures=others, step_sizes_db=sizes, loudness=loudness,
          why_refused={k: {"asked": len(v), "refused": sum(map(bool, v)), "reasons": {p: sum(p in x for x in v) for p in sorted({p for x in v for p in x})}} for k, v in refused.items()},
          rules={name: {"about": r.known_as, "first_days": r.base} for name, r in RULES.items()},
          sets=("avid",),
-         limits=["Healthy people, English. Speaking louder on request is not the same as progress in therapy.", "The later values come from a second session, not from later days."])
+         limits=["Healthy people, English. Speaking louder on request is not the same as progress in therapy.", "The later values come from a second session, not from later days.",
+                 "The voices were new to Kuhu in version 0.3. Version 0.4 repeats the test with the same rule, after its check for other voices had been made partly on them."])
     if patients:
         save("heldout-torgo", "patients", "TORGO, speakers with even numbers: sentences of one sitting, in a row, as if they were days.", patients, started=started, sets=("torgo",),
              limits=["Very few speakers, so the intervals are wide.", "Recorded in one sitting. The added decibels come from the computer.", *SETS["torgo"].left_out])

@@ -27,6 +27,14 @@ def quiet(seconds):
     return np.zeros(int(seconds * RATE))
 
 
+def whisper(seconds, level=0.01, seed=5):
+    """Breath shaped into syllables: sound that has no voice in it."""
+    n = int(seconds * RATE)
+    spectrum, hz = np.fft.rfft(np.random.default_rng(seed).normal(0, 1, n)), np.fft.rfftfreq(n, 1 / RATE)
+    x = np.fft.irfft(spectrum * (np.exp(-(((hz - 1500) / 500) ** 2)) + 0.6 * np.exp(-(((hz - 3000) / 600) ** 2))), n)
+    return level * x / x.std() * (0.55 + 0.45 * np.sin(2 * np.pi * 3.5 * np.arange(n) / RATE))
+
+
 def room(x, noise=0.0002, seed=0):
     return x + np.random.default_rng(seed).normal(0, noise, len(x))
 
@@ -52,6 +60,7 @@ class FakeSarvam(Sarvam):
     def __init__(self, settings):
         super().__init__(settings, client=object())
         self.heard, self.say, self.fail, self.wait, self.asked = "hello there", "And then?", None, 0.0, []
+        self.sounds = []  # what was sent to be recognised
 
     async def _step(self, *what):
         self.asked.append(what)
@@ -61,6 +70,7 @@ class FakeSarvam(Sarvam):
             raise self.fail
 
     async def transcribe(self, wav, lang, *, talk=False):
+        self.sounds.append(wav)
         await self._step("listen", lang, talk)
         return self.heard
 

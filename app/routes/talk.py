@@ -6,6 +6,10 @@ Where the waiting goes, and what is done about it:
   2. while it waits it may send what it has so far ("ahead"), so that listening, thinking
      and the voice are usually ready when the turn really ends;
   3. the voice is requested the moment the line is known, not when the phone asks for it.
+
+A recording is used twice, and the two uses do not touch: the original is measured, and a copy
+prepared by ``listening`` is sent to be understood.  An answer that cannot be measured is still an
+answer, so a conversation goes on whatever the measuring says.
 """
 
 from __future__ import annotations
@@ -22,9 +26,9 @@ from fastapi import APIRouter, HTTPException, Request, Response
 from fastapi.concurrency import run_in_threadpool
 from pydantic import BaseModel, Field
 
-from .. import acoustics, partner, practice, words
+from .. import acoustics, listening, partner, practice, words
 from ..sarvam import SarvamError
-from .context import Context, Ctx, Id, Overload, Person, Processing, microphone, open_visit, sound, usual
+from .context import Context, Ctx, Id, Overload, Person, Playback, Processing, for_developers, microphone, open_visit, outcome, sound, usual
 from .visits import DeviceName, Take
 
 api = APIRouter(prefix="/api")
@@ -33,6 +37,12 @@ MOST_SECONDS = 29.5  # the direct listening service takes 30 at most
 AHEAD_PER_TURN = 2
 #: conversation recordings in one visit, however often a scene is started again
 TURNS_PER_VISIT = 14
+#: the partner asks again when there was next to no sound, voiced or not (a whisper is an answer, and so is "yes")
+SILENCE_S = 0.3
+#: why the partner asks to hear something again, and the line that says so
+ASK_AGAIN = {"silent": "not_heard", "soft": "say_stronger"}
+#: reasons for a missing loudness that belong to this browser: they come back every time and are explained elsewhere
+STANDING = {"processed", "processing_unknown", "unverified", "short"}
 
 
 @dataclass
@@ -48,6 +58,7 @@ class Talk:
     turn: int = 0
     asked_again: bool = False
     repeats: int = 0
+    noted: bool = False
     ahead: Ahead | None = None
     ahead_count: int = 0
     last: tuple[str, dict[str, Any]] | None = None
@@ -144,10 +155,12 @@ async def _prepare(ctx: Context, lang: str, text: str) -> None:
         pass  # the phone's own voice, or the text on the screen
 
 
-async def _think(ctx: Context, person: dict[str, Any], scene: dict[str, Any], said: list[dict[str, str]], last: bool, wav: bytes) -> dict[str, Any]:
-    """Listen, look for a real emergency, and propose one line."""
+async def _think(ctx: Context, person: dict[str, Any], scene: dict[str, Any], said: list[dict[str, str]], last: bool, samples: np.ndarray,
+                 since_playback: float | None, answer: bool = True) -> dict[str, Any]:
+    """Listen, look for a real emergency, and propose one line unless no ``answer`` is wanted."""
     timing: dict[str, float] = {}
     began = monotonic()
+    wav = await run_in_threadpool(listening.prepared, samples, since_playback=since_playback)
     heard = (await ctx.sarvam.transcribe(wav, person["lang"], talk=True))[:600]
     timing["listen"] = monotonic() - began
     if not heard:
@@ -155,8 +168,8 @@ async def _think(ctx: Context, person: dict[str, Any], scene: dict[str, Any], sa
     alarm = partner.alarm(heard, person["lang"])
     if alarm:
         return {"heard": heard, "line": None, "alarm": alarm, "why": "alarm", "timing": timing}
-    if not may_send(ctx, person["id"]):  # withdrawn while listening: go no further
-        return {"heard": "", "line": None, "alarm": None, "why": "withdrawn", "timing": timing}
+    if not answer or not may_send(ctx, person["id"]):  # withdrawn while listening: go no further
+        return {"heard": "", "line": None, "alarm": None, "why": "withdrawn" if answer else "asked_again", "timing": timing}
     began = monotonic()
     system = partner.instructions(scene["partner"], person["lang"], last)
     proposed = await ctx.sarvam.reply(system, [{"role": "user", "content": "(The chat starts.)"}, *said, {"role": "user", "content": heard}])
@@ -190,14 +203,14 @@ async def begin_talk(visit_id: Id, scene_id: str, person: Person, request: Reque
     talks.begin(visit_id, scene_id, Talk(person["id"], [{"role": "assistant", "content": scene["lines"][0]}]))
     live = may_send(ctx, person["id"])
     if ctx.sarvam.online:
-        for line in (scene["lines"][0], words.content(person["lang"])["not_heard"]):
+        for line in (scene["lines"][0], *(words.content(person["lang"])[key] for key in ASK_AGAIN.values())):
             talks.background(_prepare(ctx, person["lang"], line))
     return {"say": scene["lines"][0], "hint": scene["hints"][0], "turn": 0, "live": live, "ahead": live and ctx.settings.ahead,
             "patience": patience(ctx, person["id"])}
 
 
 @api.post("/visits/{visit_id}/talk/{scene_id}/ahead", status_code=202)
-async def ahead(visit_id: Id, scene_id: str, turn: int, person: Person, request: Request, ctx: Ctx):
+async def ahead(visit_id: Id, scene_id: str, turn: int, person: Person, request: Request, ctx: Ctx, since_playback: Playback = None):
     """The person paused.  Start on an answer; it is thrown away if they go on speaking."""
     ctx.limit("recording", person["id"], 90, 600)
     open_visit(ctx, visit_id, person)
@@ -205,57 +218,57 @@ async def ahead(visit_id: Id, scene_id: str, turn: int, person: Person, request:
     talk = talks.get(visit_id, scene_id)
     if not talk or talk.turn != turn or turn >= len(scene["hints"]):
         raise HTTPException(409, "talk_over")
-    wav, samples = await sound(ctx, request)
+    _, samples = await sound(ctx, request)
     if not (ctx.settings.ahead and may_send(ctx, person["id"])) or talk.ahead_count >= AHEAD_PER_TURN or len(samples) > MOST_SECONDS * acoustics.RATE:
         return {"started": False}
     talk.drop_ahead()
     talk.ahead_count += 1
     last = turn + 1 == len(scene["hints"])
-    talk.ahead = Ahead(samples, talks.background(_think(ctx, person, scene, list(talk.said), last, wav)))
+    talk.ahead = Ahead(samples, talks.background(_think(ctx, person, scene, list(talk.said), last, samples, since_playback)))
     return {"started": True}
 
 
 @api.post("/visits/{visit_id}/talk/{scene_id}/turn")
 async def talk_turn(visit_id: Id, scene_id: str, turn: int, take: Take, person: Person, request: Request, ctx: Ctx, processing: Processing = "unknown",
-                    device: DeviceName = "", clipped: Overload = 0, interrupted: bool = False):
+                    device: DeviceName = "", clipped: Overload = 0, interrupted: bool = False, since_playback: Playback = None):
     ctx.limit("recording", person["id"], 90, 600)
     open_visit(ctx, visit_id, person)
     scene, talks = scene_for(ctx, person, scene_id), request.app.state.talks
     talk = talks.get(visit_id, scene_id)
     if not talk:
         raise HTTPException(409, "talk_over")
-    wav, samples = await sound(ctx, request)
+    _, samples = await sound(ctx, request)
     async with talk.lock:
         if talk.last and talk.last[0] == take:
             return talk.last[1]
         if talk.turn != turn or turn >= len(scene["hints"]):
             raise HTTPException(409, "talk_over")
-        answer = await _answer(ctx, talks, talk, visit_id, scene, person, wav, samples, take=take, processing=processing, device=device,
-                               clipped=clipped, interrupted=interrupted)
+        answer = await _answer(ctx, talks, talk, visit_id, scene, person, samples, take=take, processing=processing, device=device,
+                               clipped=clipped, interrupted=interrupted, since_playback=since_playback)
         talk.last = (take, answer)
         return answer
 
 
-async def _answer(ctx: Context, talks: Talks, talk: Talk, visit_id: int, scene: dict[str, Any], person: dict[str, Any], wav: bytes, samples: np.ndarray, *,
-                  take: str, processing: str, device: str, clipped: float, interrupted: bool) -> dict[str, Any]:
+async def _answer(ctx: Context, talks: Talks, talk: Talk, visit_id: int, scene: dict[str, Any], person: dict[str, Any], samples: np.ndarray, *,
+                  take: str, processing: str, device: str, clipped: float, interrupted: bool, since_playback: float | None) -> dict[str, Any]:
     began, lang = monotonic(), person["lang"]
-    result = await run_in_threadpool(acoustics.measure, samples, task="speech", processing=processing, clipped=clipped, interrupted=interrupted)
+    result = await run_in_threadpool(acoustics.measure, samples, task="speech", processing=processing, clipped=clipped, interrupted=interrupted,
+                                     since_playback=since_playback)
     mic = microphone(device, result.quality)
-    met, feedback = practice.judge("conversation", result.values, usual(ctx, person, mic), ctx.limits_of(person), {})
+    own = usual(ctx, person, mic)
+    met, feedback = practice.judge("conversation", result.values, own, ctx.limits_of(person), {})
     ctx.store.add_recording(visit_id, take=take, step=f"talk-{scene['id']}", kind="conversation", device=mic, measured=result.values, problems=result.problems, met=met)
-    timing = {"measure": monotonic() - began}
+    timing: dict[str, Any] = {"measure": monotonic() - began}
     number, last = talk.turn, talk.turn + 1 == len(scene["hints"])
-    shown = {"live": may_send(ctx, person["id"]), "feedback": feedback, "alarm": None}
+    shown = {"live": may_send(ctx, person["id"]), "feedback": feedback, "alarm": None} | outcome(result) | for_developers(ctx, result)
 
-    # The partner "cannot hear" only when the recording itself says so, and asks once per
-    # turn and twice per conversation at most: practice, not nagging.
-    silent = "no_speech" in result.problems
-    if (silent or feedback == "softer") and not talk.asked_again and talk.repeats < 2:
-        talk.asked_again, talk.repeats = True, talk.repeats + 1
-        talk.drop_ahead()
-        return shown | {"say": words.content(lang)["not_heard"], "hint": scene["hints"][number], "turn": number, "finished": False, "not_heard": True,
-                        "patience": patience(ctx, person["id"]), "timing": timing}
-
+    # The partner asks again only for what somebody across the table would ask: nothing was heard, or the voice was
+    # clearly softer than this person's usual.  Once per turn and twice per conversation at most: practice, not nagging.
+    # That a number could not be measured is no reason; what cannot be measured can still be understood.
+    may_ask = not talk.asked_again and talk.repeats < 2
+    voiceless = "no_speech" in result.problems
+    silent = voiceless and result.quality["sound_s"] < SILENCE_S
+    again = None if not may_ask else "silent" if silent else "soft" if practice.clearly_softer(result.values, own) else None
     thought: dict[str, Any] = {"heard": "", "line": None, "alarm": None, "why": "written", "timing": {}}
     if shown["live"] and not silent and result.seconds <= MOST_SECONDS:
         early, talk.ahead = talk.ahead, None
@@ -266,16 +279,30 @@ async def _answer(ctx: Context, talks: Talks, talk: Talk, visit_id: int, scene: 
             else:
                 if early:
                     early.task.cancel()
-                thought = await _think(ctx, person, scene, talk.said, last, wav)
+                # also a soft voice is listened to first: it may be telling of an emergency
+                thought = await _think(ctx, person, scene, talk.said, last, samples, since_playback, answer=not again)
         except SarvamError as exc:
             thought["why"] = exc.code  # carry on with the written scene
         except asyncio.CancelledError:
             if not (early and early.task.cancelled()):
                 raise
+        if thought["alarm"]:
+            again = None
+        elif may_ask and voiceless and thought["why"] == "nothing_heard":  # there was sound, but neither a voice nor words
+            again = "silent"
     else:
         talk.drop_ahead()
+
+    timing |= thought["timing"] | {"all": monotonic() - began}
+    if again:
+        talk.asked_again, talk.repeats = True, talk.repeats + 1
+        return shown | {"say": words.content(lang)[ASK_AGAIN[again]], "hint": scene["hints"][number], "turn": number, "finished": False, "again": again,
+                        "not_heard": True, "note": None, "patience": patience(ctx, person["id"]), "timing": _rounded(timing)}
     if thought["line"] and not may_send(ctx, person["id"]):  # withdrawn while thinking
         thought = {"heard": "", "line": None, "alarm": None, "why": "withdrawn", "timing": {}}
+    # said softly, beside the conversation, and once: that a number is missing never changes what the partner says
+    unmeasured = result.withheld.get("loudness_db", "short") not in STANDING
+    note, talk.noted = "talk_unmeasured" if unmeasured and not talk.noted else None, talk.noted or unmeasured
     if thought["heard"]:
         talk.said.append({"role": "user", "content": thought["heard"]})
     line = thought["line"] or scene["lines"][number + 1]
@@ -285,10 +312,13 @@ async def _answer(ctx: Context, talks: Talks, talk: Talk, visit_id: int, scene: 
     talks.allow_line(person["id"], line)
     if not thought["line"] and ctx.sarvam.online:
         talks.background(_prepare(ctx, lang, line))
-    timing |= thought["timing"] | {"all": monotonic() - began}
     return shown | {"say": line, "hint": None if finished or thought["line"] else scene["hints"][talk.turn], "turn": talk.turn, "finished": finished,
-                    "not_heard": False, "live": bool(thought["line"]), "alarm": thought["alarm"], "patience": patience(ctx, person["id"]),
-                    "why": thought["why"], "timing": {k: round(v, 3) if v is not True else True for k, v in timing.items()}}
+                    "again": None, "not_heard": False, "note": note, "live": bool(thought["line"]), "alarm": thought["alarm"], "patience": patience(ctx, person["id"]),
+                    "why": thought["why"], "timing": _rounded(timing)}
+
+
+def _rounded(timing: dict[str, Any]) -> dict[str, Any]:
+    return {k: round(v, 3) if v is not True else True for k, v in timing.items()}
 
 
 class Say(BaseModel):

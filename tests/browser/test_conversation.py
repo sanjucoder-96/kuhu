@@ -16,9 +16,9 @@ TALK = """async () => {
 }"""
 
 
-def talking(phone, script=""):
+def talking(phone, script="", **more):
     """Straight to the conversation, without the exercises before it."""
-    p = phone(script=script)
+    p = phone(script=script, **more)
     p.join(send_audio=True)
     p.tab.evaluate(TALK)
     p.tab.locator(".choice").first.click()
@@ -92,3 +92,28 @@ def test_permission_withdrawn_in_the_middle(phone, sarvam):
     p.speak(2)
     p.tab.locator(".said p", has_text=SCENE["lines"][1]).wait_for()
     assert sarvam.count("listen") == before
+
+
+def test_the_phones_own_back_ends_a_conversation_and_the_visit_can_be_continued(phone, sarvam):
+    p = phone()
+    p.join(send_audio=True, limits={"pathways": ["conversation"]})
+    p.start()
+    while not p.tab.locator(".choice").count():
+        p.speak()
+        p.tab.locator(".result").wait_for()
+        p.tap("next")
+        p.tab.locator(".choice, .say").first.wait_for()
+    p.tab.locator(".choice").first.click()
+    p.tab.locator(".said p").first.wait_for()
+    p.tap("speak")
+    p.tab.locator(".capsule.live").wait_for()
+    p.tab.evaluate("history.back()")
+    p.button("resume").wait_for()
+    assert p.tab.evaluate("mic.track.readyState") == "ended"
+    p.tab.wait_for_timeout(1500)
+    assert p.button("resume").count() == 1  # neither the partner nor the last question comes back by itself
+    p.tap("resume")
+    p.tab.locator("h1", has_text=p.words["choose_scene"]).wait_for()
+    p.tab.evaluate("history.back()")
+    p.button("resume").wait_for()
+

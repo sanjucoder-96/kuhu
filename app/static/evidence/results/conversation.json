@@ -152,150 +152,150 @@
    "pause_before_the_turn_ends_s": 1.8,
    "ahead": false,
    "turns": 12,
-   "silence_median_s": 3.11,
-   "silence_worst_s": 3.32
+   "silence_median_s": 3.23,
+   "silence_worst_s": 3.52
   },
   {
    "service": "fast",
    "pause_before_the_turn_ends_s": 1.8,
    "ahead": true,
    "turns": 12,
-   "silence_median_s": 2.0,
-   "silence_worst_s": 2.24
+   "silence_median_s": 2.08,
+   "silence_worst_s": 2.39
   },
   {
    "service": "fast",
    "pause_before_the_turn_ends_s": 2.5,
    "ahead": false,
    "turns": 12,
-   "silence_median_s": 3.82,
-   "silence_worst_s": 4.15
+   "silence_median_s": 3.95,
+   "silence_worst_s": 4.23
   },
   {
    "service": "fast",
    "pause_before_the_turn_ends_s": 2.5,
    "ahead": true,
    "turns": 12,
-   "silence_median_s": 2.54,
-   "silence_worst_s": 2.64
+   "silence_median_s": 2.6,
+   "silence_worst_s": 2.87
   },
   {
    "service": "fast",
    "pause_before_the_turn_ends_s": 4.0,
    "ahead": false,
    "turns": 12,
-   "silence_median_s": 5.32,
-   "silence_worst_s": 5.79
+   "silence_median_s": 5.46,
+   "silence_worst_s": 6.0
   },
   {
    "service": "fast",
    "pause_before_the_turn_ends_s": 4.0,
    "ahead": true,
    "turns": 12,
-   "silence_median_s": 4.04,
-   "silence_worst_s": 4.51
+   "silence_median_s": 4.11,
+   "silence_worst_s": 4.66
   },
   {
    "service": "usual",
    "pause_before_the_turn_ends_s": 1.8,
    "ahead": false,
    "turns": 12,
-   "silence_median_s": 4.18,
-   "silence_worst_s": 4.42
+   "silence_median_s": 4.37,
+   "silence_worst_s": 4.96
   },
   {
    "service": "usual",
    "pause_before_the_turn_ends_s": 1.8,
    "ahead": true,
    "turns": 12,
-   "silence_median_s": 3.08,
-   "silence_worst_s": 3.32
+   "silence_median_s": 3.2,
+   "silence_worst_s": 3.76
   },
   {
    "service": "usual",
    "pause_before_the_turn_ends_s": 2.5,
    "ahead": false,
    "turns": 12,
-   "silence_median_s": 4.9,
-   "silence_worst_s": 5.13
+   "silence_median_s": 5.08,
+   "silence_worst_s": 5.62
   },
   {
    "service": "usual",
    "pause_before_the_turn_ends_s": 2.5,
    "ahead": true,
    "turns": 12,
-   "silence_median_s": 3.36,
-   "silence_worst_s": 3.6
+   "silence_median_s": 3.48,
+   "silence_worst_s": 4.02
   },
   {
    "service": "usual",
    "pause_before_the_turn_ends_s": 4.0,
    "ahead": false,
    "turns": 12,
-   "silence_median_s": 6.4,
-   "silence_worst_s": 6.91
+   "silence_median_s": 6.63,
+   "silence_worst_s": 7.14
   },
   {
    "service": "usual",
    "pause_before_the_turn_ends_s": 4.0,
    "ahead": true,
    "turns": 12,
-   "silence_median_s": 4.05,
-   "silence_worst_s": 4.41
+   "silence_median_s": 4.13,
+   "silence_worst_s": 4.64
   },
   {
    "service": "slow",
    "pause_before_the_turn_ends_s": 1.8,
    "ahead": false,
    "turns": 12,
-   "silence_median_s": 6.73,
-   "silence_worst_s": 7.18
+   "silence_median_s": 7.04,
+   "silence_worst_s": 8.16
   },
   {
    "service": "slow",
    "pause_before_the_turn_ends_s": 1.8,
-   "ahead": true,
-   "turns": 12,
-   "silence_median_s": 5.61,
-   "silence_worst_s": 6.07
-  },
-  {
-   "service": "slow",
-   "pause_before_the_turn_ends_s": 2.5,
-   "ahead": false,
-   "turns": 12,
-   "silence_median_s": 7.43,
-   "silence_worst_s": 7.88
-  },
-  {
-   "service": "slow",
-   "pause_before_the_turn_ends_s": 2.5,
    "ahead": true,
    "turns": 12,
    "silence_median_s": 5.9,
-   "silence_worst_s": 6.35
+   "silence_worst_s": 7.01
+  },
+  {
+   "service": "slow",
+   "pause_before_the_turn_ends_s": 2.5,
+   "ahead": false,
+   "turns": 12,
+   "silence_median_s": 7.75,
+   "silence_worst_s": 8.89
+  },
+  {
+   "service": "slow",
+   "pause_before_the_turn_ends_s": 2.5,
+   "ahead": true,
+   "turns": 12,
+   "silence_median_s": 6.18,
+   "silence_worst_s": 7.29
   },
   {
    "service": "slow",
    "pause_before_the_turn_ends_s": 4.0,
    "ahead": false,
    "turns": 12,
-   "silence_median_s": 8.94,
-   "silence_worst_s": 9.42
+   "silence_median_s": 9.27,
+   "silence_worst_s": 10.39
   },
   {
    "service": "slow",
    "pause_before_the_turn_ends_s": 4.0,
    "ahead": true,
    "turns": 12,
-   "silence_median_s": 6.49,
-   "silence_worst_s": 6.95
+   "silence_median_s": 6.76,
+   "silence_worst_s": 7.9
   }
  ],
  "run": {
   "command": "python -m bench.conversation",
-  "at": "2026-12-25T15:52+00:00",
-  "seconds": 108.7,
+  "at": "2026-12-26T17:05+00:00",
+  "seconds": 113.8,
   "python": "3.13.18",
   "packages": {
    "numpy": "2.5.5",

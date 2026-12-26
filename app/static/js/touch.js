@@ -14,7 +14,7 @@ export function steadyTaps(root = document) {
   let last = { at: -Infinity, x: 0, y: 0 };
   let mine = false;
   let lifted = null;
-  const target = (node) => node?.closest?.("button, a[href], label.tick, summary");
+  const target = (node) => node?.closest?.("button, a[href], label.tick, summary, #notice");
 
   root.addEventListener("pointerdown", (e) => {
     press = e.isPrimary && e.pointerType !== "mouse" ? { on: target(e.target), at: e.timeStamp } : null;

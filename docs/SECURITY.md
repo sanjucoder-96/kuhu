@@ -7,7 +7,8 @@ India's data protection law and on whether medical device rules apply.
 
 | Data | Where | Until |
 |---|---|---|
-| Recordings | Memory of the server while they are measured (about 0.1 s) | Dropped after the answer. Never written to disk or logs |
+| Recordings | Memory of the server while they are measured (a fraction of a second) | Dropped after the answer. Never written to disk or logs |
+| The copy of a recording that is prepared for speech recognition, only with permission | Memory, until it has been sent | Dropped with the recording. No number is ever taken from it |
 | Recordings sent to Sarvam, only with permission | Sarvam | **Sarvam's setting. The default keeps them.** Set "No retention" in the dashboard |
 | What was said in a conversation | Memory, for the length of the visit | The visit ends, permission is withdrawn, or the server stops |
 | Speech numbers, comfort, medicine times, notes | SQLite | The person deletes them, or a year without opening the app |
@@ -17,6 +18,7 @@ India's data protection law and on whether medical device rules apply.
 | Who opened a person's records | SQLite, shown to the person | With the account |
 | Memory cards | The phone's own storage | Deleted on the phone |
 | Sounds sent by the public demonstration | Memory, while they are measured | Dropped after the answer |
+| How a recording was judged (`KUHU_DIAGNOSTICS=1`, for developers, off as delivered) | Only in the answer to whoever sent the recording | Never written to disk or logs. Times, levels and pitch, no sound and no words |
 | Backups | Wherever you put them | **You delete them.** Someone who erased their account is still in older copies |
 
 ## Consent

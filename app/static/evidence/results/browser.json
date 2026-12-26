@@ -17,8 +17,8 @@
    "way": "Kuhu (all processing off)",
    "n": 18,
    "played_step_db": 18,
-   "measured_step_db": 18.01,
-   "worst_loudness_error_db": 0.03,
+   "measured_step_db": 18.0,
+   "worst_loudness_error_db": 0.04,
    "loudness_refused": 0,
    "browser_says": [
     "off"
@@ -29,7 +29,7 @@
    "n": 18,
    "played_step_db": 18,
    "measured_step_db": 18.01,
-   "worst_loudness_error_db": 0.05,
+   "worst_loudness_error_db": 0.04,
    "loudness_refused": 0,
    "browser_says": [
     "off"
@@ -39,8 +39,8 @@
    "way": "Gain control on",
    "n": 18,
    "played_step_db": 18,
-   "measured_step_db": 5.05,
-   "worst_loudness_error_db": 18.33,
+   "measured_step_db": 5.07,
+   "worst_loudness_error_db": 18.32,
    "loudness_refused": 18,
    "browser_says": [
     "on"
@@ -50,34 +50,15 @@
    "way": "Browser defaults (all on)",
    "n": 18,
    "played_step_db": 18,
-   "measured_step_db": 7.37,
-   "worst_loudness_error_db": 20.68,
+   "measured_step_db": 7.13,
+   "worst_loudness_error_db": 20.67,
    "loudness_refused": 18,
    "browser_says": [
     "on"
    ]
   }
  ],
- "self_check": [
-  {
-   "phone": "As Kuhu records",
-   "played_db": 12,
-   "heard": "12 dB",
-   "verdict": "This phone keeps loudness as it is"
-  },
-  {
-   "phone": "Gain control on, browser says off",
-   "played_db": 12,
-   "heard": "6 dB",
-   "verdict": "This phone changes loudness"
-  },
-  {
-   "phone": "All on, browser says off",
-   "played_db": 12,
-   "heard": "not clear",
-   "verdict": "Not clear"
-  }
- ],
+ "self_check": [],
  "rows": [
   {
    "way": "Kuhu (all processing off)",
@@ -85,8 +66,8 @@
    "level_db": -40,
    "browser_says": "off",
    "older_path": false,
-   "loudness_error_db": -0.0113,
-   "pitch_spread_error_st": -0.0025,
+   "loudness_error_db": -0.0109,
+   "pitch_spread_error_st": 0.0014,
    "pause_share_error": 0.0,
    "loudness_refused": false
   },
@@ -96,8 +77,8 @@
    "level_db": -40,
    "browser_says": "off",
    "older_path": false,
-   "loudness_error_db": -0.0162,
-   "pitch_spread_error_st": -0.0074,
+   "loudness_error_db": -0.0211,
+   "pitch_spread_error_st": -0.0403,
    "pause_share_error": 0.0,
    "loudness_refused": false
   },
@@ -107,8 +88,8 @@
    "level_db": -40,
    "browser_says": "off",
    "older_path": false,
-   "loudness_error_db": -0.0174,
-   "pitch_spread_error_st": 0.0015,
+   "loudness_error_db": -0.0194,
+   "pitch_spread_error_st": 0.0042,
    "pause_share_error": null,
    "loudness_refused": false
   },
@@ -118,8 +99,8 @@
    "level_db": -40,
    "browser_says": "off",
    "older_path": false,
-   "loudness_error_db": -0.0077,
-   "pitch_spread_error_st": 0.0033,
+   "loudness_error_db": -0.0309,
+   "pitch_spread_error_st": 0.0042,
    "pause_share_error": 0.0,
    "loudness_refused": false
   },
@@ -129,8 +110,8 @@
    "level_db": -40,
    "browser_says": "off",
    "older_path": false,
-   "loudness_error_db": 0.0116,
-   "pitch_spread_error_st": -0.0047,
+   "loudness_error_db": 0.0385,
+   "pitch_spread_error_st": -0.0092,
    "pause_share_error": -0.0016,
    "loudness_refused": false
   },
@@ -140,41 +121,41 @@
    "level_db": -40,
    "browser_says": "off",
    "older_path": false,
-   "loudness_error_db": -0.0292,
-   "pitch_spread_error_st": -0.0012,
+   "loudness_error_db": -0.0039,
+   "pitch_spread_error_st": 0.0028,
    "pause_share_error": 0.0,
    "loudness_refused": false
   },
   {
    "way": "Kuhu (all processing off)",
    "lang": "hi",
-   "level_db": -31,
-   "browser_says": "off",
-   "older_path": false,
-   "loudness_error_db": -0.0048,
-   "pitch_spread_error_st": 0.0026,
-   "pause_share_error": 0.0,
-   "loudness_refused": false
-  },
-  {
-   "way": "Kuhu (all processing off)",
-   "lang": "hi",
-   "level_db": -31,
-   "browser_says": "off",
-   "older_path": false,
-   "loudness_error_db": -0.011,
-   "pitch_spread_error_st": -0.0266,
-   "pause_share_error": 0.0,
-   "loudness_refused": false
-  },
-  {
-   "way": "Kuhu (all processing off)",
-   "lang": "te",
    "level_db": -31,
    "browser_says": "off",
    "older_path": false,
    "loudness_error_db": -0.0122,
-   "pitch_spread_error_st": -0.001,
+   "pitch_spread_error_st": 0.0006,
+   "pause_share_error": 0.0,
+   "loudness_refused": false
+  },
+  {
+   "way": "Kuhu (all processing off)",
+   "lang": "hi",
+   "level_db": -31,
+   "browser_says": "off",
+   "older_path": false,
+   "loudness_error_db": -0.0142,
+   "pitch_spread_error_st": -0.0405,
+   "pause_share_error": 0.0,
+   "loudness_refused": false
+  },
+  {
+   "way": "Kuhu (all processing off)",
+   "lang": "te",
+   "level_db": -31,
+   "browser_says": "off",
+   "older_path": false,
+   "loudness_error_db": -0.0302,
+   "pitch_spread_error_st": 0.0035,
    "pause_share_error": null,
    "loudness_refused": false
   },
@@ -184,8 +165,8 @@
    "level_db": -31,
    "browser_says": "off",
    "older_path": false,
-   "loudness_error_db": -0.0043,
-   "pitch_spread_error_st": 0.0,
+   "loudness_error_db": -0.0238,
+   "pitch_spread_error_st": 0.0042,
    "pause_share_error": 0.0,
    "loudness_refused": false
   },
@@ -195,9 +176,9 @@
    "level_db": -31,
    "browser_says": "off",
    "older_path": false,
-   "loudness_error_db": 0.0184,
-   "pitch_spread_error_st": -0.0046,
-   "pause_share_error": -0.0016,
+   "loudness_error_db": 0.0223,
+   "pitch_spread_error_st": -0.017,
+   "pause_share_error": 0.0,
    "loudness_refused": false
   },
   {
@@ -206,8 +187,8 @@
    "level_db": -31,
    "browser_says": "off",
    "older_path": false,
-   "loudness_error_db": -0.0002,
-   "pitch_spread_error_st": -0.0026,
+   "loudness_error_db": 0.003,
+   "pitch_spread_error_st": 0.0029,
    "pause_share_error": 0.0,
    "loudness_refused": false
   },
@@ -217,8 +198,8 @@
    "level_db": -22,
    "browser_says": "off",
    "older_path": false,
-   "loudness_error_db": -0.0023,
-   "pitch_spread_error_st": 0.0026,
+   "loudness_error_db": -0.0014,
+   "pitch_spread_error_st": 0.0008,
    "pause_share_error": 0.0,
    "loudness_refused": false
   },
@@ -228,8 +209,8 @@
    "level_db": -22,
    "browser_says": "off",
    "older_path": false,
-   "loudness_error_db": -0.0085,
-   "pitch_spread_error_st": -0.0266,
+   "loudness_error_db": -0.0117,
+   "pitch_spread_error_st": -0.0405,
    "pause_share_error": 0.0,
    "loudness_refused": false
   },
@@ -239,8 +220,8 @@
    "level_db": -22,
    "browser_says": "off",
    "older_path": false,
-   "loudness_error_db": -0.002,
-   "pitch_spread_error_st": -0.0001,
+   "loudness_error_db": -0.021,
+   "pitch_spread_error_st": 0.0038,
    "pause_share_error": 0.0,
    "loudness_refused": false
   },
@@ -250,8 +231,8 @@
    "level_db": -22,
    "browser_says": "off",
    "older_path": false,
-   "loudness_error_db": -0.0018,
-   "pitch_spread_error_st": 0.0,
+   "loudness_error_db": -0.0213,
+   "pitch_spread_error_st": 0.0042,
    "pause_share_error": 0.0,
    "loudness_refused": false
   },
@@ -261,9 +242,9 @@
    "level_db": -22,
    "browser_says": "off",
    "older_path": false,
-   "loudness_error_db": 0.0244,
-   "pitch_spread_error_st": -0.0202,
-   "pause_share_error": -0.0016,
+   "loudness_error_db": 0.0247,
+   "pitch_spread_error_st": -0.017,
+   "pause_share_error": 0.0,
    "loudness_refused": false
   },
   {
@@ -272,8 +253,8 @@
    "level_db": -22,
    "browser_says": "off",
    "older_path": false,
-   "loudness_error_db": -0.0199,
-   "pitch_spread_error_st": -0.0015,
+   "loudness_error_db": -0.0137,
+   "pitch_spread_error_st": -0.0024,
    "pause_share_error": 0.0,
    "loudness_refused": false
   },
@@ -283,8 +264,8 @@
    "level_db": -40,
    "browser_says": "off",
    "older_path": true,
-   "loudness_error_db": -0.0196,
-   "pitch_spread_error_st": -0.0029,
+   "loudness_error_db": -0.0074,
+   "pitch_spread_error_st": -0.0017,
    "pause_share_error": 0.0,
    "loudness_refused": false
   },
@@ -294,8 +275,8 @@
    "level_db": -40,
    "browser_says": "off",
    "older_path": true,
-   "loudness_error_db": -0.0453,
-   "pitch_spread_error_st": 0.0326,
+   "loudness_error_db": -0.0235,
+   "pitch_spread_error_st": 0.0624,
    "pause_share_error": 0.0,
    "loudness_refused": false
   },
@@ -305,8 +286,8 @@
    "level_db": -40,
    "browser_says": "off",
    "older_path": true,
-   "loudness_error_db": -0.0174,
-   "pitch_spread_error_st": 0.0015,
+   "loudness_error_db": -0.0139,
+   "pitch_spread_error_st": 0.0069,
    "pause_share_error": null,
    "loudness_refused": false
   },
@@ -316,8 +297,8 @@
    "level_db": -40,
    "browser_says": "off",
    "older_path": true,
-   "loudness_error_db": -0.0115,
-   "pitch_spread_error_st": 0.0001,
+   "loudness_error_db": -0.0358,
+   "pitch_spread_error_st": 0.0051,
    "pause_share_error": 0.0,
    "loudness_refused": false
   },
@@ -327,9 +308,9 @@
    "level_db": -40,
    "browser_says": "off",
    "older_path": true,
-   "loudness_error_db": 0.0116,
-   "pitch_spread_error_st": -0.0063,
-   "pause_share_error": -0.0019,
+   "loudness_error_db": 0.0286,
+   "pitch_spread_error_st": -0.107,
+   "pause_share_error": -0.0016,
    "loudness_refused": false
   },
   {
@@ -338,8 +319,8 @@
    "level_db": -40,
    "browser_says": "off",
    "older_path": true,
-   "loudness_error_db": -0.007,
-   "pitch_spread_error_st": -0.0026,
+   "loudness_error_db": -0.0039,
+   "pitch_spread_error_st": 0.0028,
    "pause_share_error": 0.0,
    "loudness_refused": false
   },
@@ -349,8 +330,8 @@
    "level_db": -31,
    "browser_says": "off",
    "older_path": true,
-   "loudness_error_db": -0.0129,
-   "pitch_spread_error_st": 0.0019,
+   "loudness_error_db": -0.0006,
+   "pitch_spread_error_st": -0.002,
    "pause_share_error": 0.0,
    "loudness_refused": false
   },
@@ -360,8 +341,8 @@
    "level_db": -31,
    "browser_says": "off",
    "older_path": true,
-   "loudness_error_db": -0.0377,
-   "pitch_spread_error_st": 0.0633,
+   "loudness_error_db": -0.0166,
+   "pitch_spread_error_st": 0.063,
    "pause_share_error": 0.0,
    "loudness_refused": false
   },
@@ -371,8 +352,8 @@
    "level_db": -31,
    "browser_says": "off",
    "older_path": true,
-   "loudness_error_db": -0.0109,
-   "pitch_spread_error_st": 0.0021,
+   "loudness_error_db": -0.0308,
+   "pitch_spread_error_st": 0.0059,
    "pause_share_error": null,
    "loudness_refused": false
   },
@@ -382,8 +363,8 @@
    "level_db": -31,
    "browser_says": "off",
    "older_path": true,
-   "loudness_error_db": -0.0187,
-   "pitch_spread_error_st": -0.0096,
+   "loudness_error_db": -0.0238,
+   "pitch_spread_error_st": 0.0042,
    "pause_share_error": 0.0,
    "loudness_refused": false
   },
@@ -393,9 +374,9 @@
    "level_db": -31,
    "browser_says": "off",
    "older_path": true,
-   "loudness_error_db": 0.0452,
-   "pitch_spread_error_st": -0.0141,
-   "pause_share_error": -0.0016,
+   "loudness_error_db": 0.0223,
+   "pitch_spread_error_st": -0.017,
+   "pause_share_error": 0.0,
    "loudness_refused": false
   },
   {
@@ -404,8 +385,8 @@
    "level_db": -31,
    "browser_says": "off",
    "older_path": true,
-   "loudness_error_db": -0.0002,
-   "pitch_spread_error_st": -0.0026,
+   "loudness_error_db": 0.003,
+   "pitch_spread_error_st": 0.0029,
    "pause_share_error": 0.0,
    "loudness_refused": false
   },
@@ -415,8 +396,8 @@
    "level_db": -22,
    "browser_says": "off",
    "older_path": true,
-   "loudness_error_db": -0.0077,
-   "pitch_spread_error_st": 0.0004,
+   "loudness_error_db": 0.0019,
+   "pitch_spread_error_st": -0.0016,
    "pause_share_error": 0.0,
    "loudness_refused": false
   },
@@ -426,8 +407,8 @@
    "level_db": -22,
    "browser_says": "off",
    "older_path": true,
-   "loudness_error_db": -0.0214,
-   "pitch_spread_error_st": 0.044,
+   "loudness_error_db": 0.0226,
+   "pitch_spread_error_st": -0.0268,
    "pause_share_error": 0.0,
    "loudness_refused": false
   },
@@ -437,8 +418,8 @@
    "level_db": -22,
    "browser_says": "off",
    "older_path": true,
-   "loudness_error_db": -0.0319,
-   "pitch_spread_error_st": 0.0216,
+   "loudness_error_db": 0.0019,
+   "pitch_spread_error_st": 0.0067,
    "pause_share_error": 0.0,
    "loudness_refused": false
   },
@@ -448,8 +429,8 @@
    "level_db": -22,
    "browser_says": "off",
    "older_path": true,
-   "loudness_error_db": -0.0018,
-   "pitch_spread_error_st": 0.0,
+   "loudness_error_db": -0.0262,
+   "pitch_spread_error_st": 0.005,
    "pause_share_error": 0.0,
    "loudness_refused": false
   },
@@ -459,9 +440,9 @@
    "level_db": -22,
    "browser_says": "off",
    "older_path": true,
-   "loudness_error_db": 0.0244,
-   "pitch_spread_error_st": -0.0202,
-   "pause_share_error": -0.0016,
+   "loudness_error_db": 0.0247,
+   "pitch_spread_error_st": -0.017,
+   "pause_share_error": 0.0,
    "loudness_refused": false
   },
   {
@@ -470,8 +451,8 @@
    "level_db": -22,
    "browser_says": "off",
    "older_path": true,
-   "loudness_error_db": -0.0199,
-   "pitch_spread_error_st": -0.0015,
+   "loudness_error_db": -0.0299,
+   "pitch_spread_error_st": -0.0165,
    "pause_share_error": 0.0,
    "loudness_refused": false
   },
@@ -481,8 +462,8 @@
    "level_db": -40,
    "browser_says": "on",
    "older_path": false,
-   "loudness_error_db": 18.3254,
-   "pitch_spread_error_st": -0.0073,
+   "loudness_error_db": 18.3235,
+   "pitch_spread_error_st": -0.0141,
    "pause_share_error": 0.0,
    "loudness_refused": true
   },
@@ -493,7 +474,7 @@
    "browser_says": "on",
    "older_path": false,
    "loudness_error_db": null,
-   "pitch_spread_error_st": 0.0533,
+   "pitch_spread_error_st": 0.0318,
    "pause_share_error": null,
    "loudness_refused": true
   },
@@ -515,7 +496,7 @@
    "browser_says": "on",
    "older_path": false,
    "loudness_error_db": null,
-   "pitch_spread_error_st": 0.0041,
+   "pitch_spread_error_st": 0.0051,
    "pause_share_error": null,
    "loudness_refused": true
   },
@@ -526,7 +507,7 @@
    "browser_says": "on",
    "older_path": false,
    "loudness_error_db": null,
-   "pitch_spread_error_st": 0.0141,
+   "pitch_spread_error_st": 0.0153,
    "pause_share_error": null,
    "loudness_refused": true
   },
@@ -537,7 +518,7 @@
    "browser_says": "on",
    "older_path": false,
    "loudness_error_db": null,
-   "pitch_spread_error_st": -0.0048,
+   "pitch_spread_error_st": -0.0126,
    "pause_share_error": null,
    "loudness_refused": true
   },
@@ -547,8 +528,8 @@
    "level_db": -31,
    "browser_says": "on",
    "older_path": false,
-   "loudness_error_db": 11.7978,
-   "pitch_spread_error_st": -0.0061,
+   "loudness_error_db": 11.8041,
+   "pitch_spread_error_st": -0.0142,
    "pause_share_error": 0.0,
    "loudness_refused": true
   },
@@ -558,8 +539,8 @@
    "level_db": -31,
    "browser_says": "on",
    "older_path": false,
-   "loudness_error_db": 10.0534,
-   "pitch_spread_error_st": -0.0502,
+   "loudness_error_db": 10.0425,
+   "pitch_spread_error_st": -0.0427,
    "pause_share_error": 0.0,
    "loudness_refused": true
   },
@@ -569,8 +550,8 @@
    "level_db": -31,
    "browser_says": "on",
    "older_path": false,
-   "loudness_error_db": 9.1074,
-   "pitch_spread_error_st": 0.007,
+   "loudness_error_db": 9.1091,
+   "pitch_spread_error_st": 0.0113,
    "pause_share_error": null,
    "loudness_refused": true
   },
@@ -580,8 +561,8 @@
    "level_db": -31,
    "browser_says": "on",
    "older_path": false,
-   "loudness_error_db": 11.0037,
-   "pitch_spread_error_st": 0.005,
+   "loudness_error_db": 11.0288,
+   "pitch_spread_error_st": 0.0045,
    "pause_share_error": 0.0,
    "loudness_refused": true
   },
@@ -591,8 +572,8 @@
    "level_db": -31,
    "browser_says": "on",
    "older_path": false,
-   "loudness_error_db": 12.1015,
-   "pitch_spread_error_st": 0.0138,
+   "loudness_error_db": 12.133,
+   "pitch_spread_error_st": 0.0119,
    "pause_share_error": 0.0002,
    "loudness_refused": true
   },
@@ -602,8 +583,8 @@
    "level_db": -31,
    "browser_says": "on",
    "older_path": false,
-   "loudness_error_db": 13.2107,
-   "pitch_spread_error_st": -0.0021,
+   "loudness_error_db": 13.2209,
+   "pitch_spread_error_st": -0.0055,
    "pause_share_error": 0.0,
    "loudness_refused": true
   },
@@ -613,8 +594,8 @@
    "level_db": -22,
    "browser_says": "on",
    "older_path": false,
-   "loudness_error_db": 9.5888,
-   "pitch_spread_error_st": -0.0587,
+   "loudness_error_db": 9.5938,
+   "pitch_spread_error_st": -0.0568,
    "pause_share_error": 0.0,
    "loudness_refused": true
   },
@@ -624,8 +605,8 @@
    "level_db": -22,
    "browser_says": "on",
    "older_path": false,
-   "loudness_error_db": 2.1129,
-   "pitch_spread_error_st": 0.0278,
+   "loudness_error_db": 2.0823,
+   "pitch_spread_error_st": 0.028,
    "pause_share_error": 0.0,
    "loudness_refused": true
   },
@@ -636,7 +617,7 @@
    "browser_says": "on",
    "older_path": false,
    "loudness_error_db": null,
-   "pitch_spread_error_st": 0.0386,
+   "pitch_spread_error_st": 0.0379,
    "pause_share_error": null,
    "loudness_refused": true
   },
@@ -646,20 +627,9 @@
    "level_db": -22,
    "browser_says": "on",
    "older_path": false,
-   "loudness_error_db": 4.4281,
-   "pitch_spread_error_st": 0.0161,
+   "loudness_error_db": 4.5055,
+   "pitch_spread_error_st": 0.0154,
    "pause_share_error": 0.0,
-   "loudness_refused": true
-  },
-  {
-   "way": "Gain control on",
-   "lang": "en",
-   "level_db": -22,
-   "browser_says": "on",
-   "older_path": false,
-   "loudness_error_db": null,
-   "pitch_spread_error_st": -0.1055,
-   "pause_share_error": null,
    "loudness_refused": true
   },
   {
@@ -669,7 +639,18 @@
    "browser_says": "on",
    "older_path": false,
    "loudness_error_db": null,
-   "pitch_spread_error_st": -0.0164,
+   "pitch_spread_error_st": -0.1098,
+   "pause_share_error": null,
+   "loudness_refused": true
+  },
+  {
+   "way": "Gain control on",
+   "lang": "en",
+   "level_db": -22,
+   "browser_says": "on",
+   "older_path": false,
+   "loudness_error_db": null,
+   "pitch_spread_error_st": -0.0043,
    "pause_share_error": null,
    "loudness_refused": true
   },
@@ -679,8 +660,8 @@
    "level_db": -40,
    "browser_says": "on",
    "older_path": false,
-   "loudness_error_db": 18.7956,
-   "pitch_spread_error_st": -0.0136,
+   "loudness_error_db": 18.7906,
+   "pitch_spread_error_st": -0.0127,
    "pause_share_error": 0.0,
    "loudness_refused": true
   },
@@ -690,8 +671,8 @@
    "level_db": -40,
    "browser_says": "on",
    "older_path": false,
-   "loudness_error_db": 17.6142,
-   "pitch_spread_error_st": 0.0139,
+   "loudness_error_db": 17.626,
+   "pitch_spread_error_st": 0.0162,
    "pause_share_error": 0.0,
    "loudness_refused": true
   },
@@ -701,8 +682,8 @@
    "level_db": -40,
    "browser_says": "on",
    "older_path": false,
-   "loudness_error_db": 18.1015,
-   "pitch_spread_error_st": 0.0584,
+   "loudness_error_db": 18.0926,
+   "pitch_spread_error_st": 0.0674,
    "pause_share_error": null,
    "loudness_refused": true
   },
@@ -712,8 +693,8 @@
    "level_db": -40,
    "browser_says": "on",
    "older_path": false,
-   "loudness_error_db": 20.0149,
-   "pitch_spread_error_st": 0.0954,
+   "loudness_error_db": 20.0274,
+   "pitch_spread_error_st": 0.0989,
    "pause_share_error": 0.0,
    "loudness_refused": true
   },
@@ -723,9 +704,9 @@
    "level_db": -40,
    "browser_says": "on",
    "older_path": false,
-   "loudness_error_db": 17.6799,
-   "pitch_spread_error_st": 0.1407,
-   "pause_share_error": -0.0005,
+   "loudness_error_db": null,
+   "pitch_spread_error_st": 0.1348,
+   "pause_share_error": null,
    "loudness_refused": true
   },
   {
@@ -734,9 +715,9 @@
    "level_db": -40,
    "browser_says": "on",
    "older_path": false,
-   "loudness_error_db": 20.6841,
-   "pitch_spread_error_st": -0.0158,
-   "pause_share_error": 0.0645,
+   "loudness_error_db": 20.6707,
+   "pitch_spread_error_st": -0.034,
+   "pause_share_error": 0.0627,
    "loudness_refused": true
   },
   {
@@ -745,8 +726,8 @@
    "level_db": -31,
    "browser_says": "on",
    "older_path": false,
-   "loudness_error_db": 12.1224,
-   "pitch_spread_error_st": -0.0329,
+   "loudness_error_db": 12.1194,
+   "pitch_spread_error_st": -0.0326,
    "pause_share_error": 0.0477,
    "loudness_refused": true
   },
@@ -756,8 +737,8 @@
    "level_db": -31,
    "browser_says": "on",
    "older_path": false,
-   "loudness_error_db": 10.0983,
-   "pitch_spread_error_st": 0.005,
+   "loudness_error_db": 10.1164,
+   "pitch_spread_error_st": 0.0012,
    "pause_share_error": 0.0,
    "loudness_refused": true
   },
@@ -767,8 +748,8 @@
    "level_db": -31,
    "browser_says": "on",
    "older_path": false,
-   "loudness_error_db": 10.827,
-   "pitch_spread_error_st": 0.0589,
+   "loudness_error_db": null,
+   "pitch_spread_error_st": 0.0523,
    "pause_share_error": null,
    "loudness_refused": true
   },
@@ -778,8 +759,8 @@
    "level_db": -31,
    "browser_says": "on",
    "older_path": false,
-   "loudness_error_db": 11.7873,
-   "pitch_spread_error_st": 0.0437,
+   "loudness_error_db": 11.7775,
+   "pitch_spread_error_st": 0.053,
    "pause_share_error": 0.0,
    "loudness_refused": true
   },
@@ -789,9 +770,9 @@
    "level_db": -31,
    "browser_says": "on",
    "older_path": false,
-   "loudness_error_db": 11.1294,
-   "pitch_spread_error_st": 0.0313,
-   "pause_share_error": -0.0037,
+   "loudness_error_db": null,
+   "pitch_spread_error_st": 0.043,
+   "pause_share_error": null,
    "loudness_refused": true
   },
   {
@@ -800,8 +781,8 @@
    "level_db": -31,
    "browser_says": "on",
    "older_path": false,
-   "loudness_error_db": 13.1039,
-   "pitch_spread_error_st": -0.0115,
+   "loudness_error_db": 13.1443,
+   "pitch_spread_error_st": -0.023,
    "pause_share_error": 0.0,
    "loudness_refused": true
   },
@@ -811,9 +792,9 @@
    "level_db": -22,
    "browser_says": "on",
    "older_path": false,
-   "loudness_error_db": 9.492,
-   "pitch_spread_error_st": -0.0477,
-   "pause_share_error": 0.0851,
+   "loudness_error_db": 9.3775,
+   "pitch_spread_error_st": -0.0688,
+   "pause_share_error": 0.0836,
    "loudness_refused": true
   },
   {
@@ -822,8 +803,8 @@
    "level_db": -22,
    "browser_says": "on",
    "older_path": false,
-   "loudness_error_db": 8.0755,
-   "pitch_spread_error_st": -0.0054,
+   "loudness_error_db": 8.1416,
+   "pitch_spread_error_st": -0.0157,
    "pause_share_error": 0.0,
    "loudness_refused": true
   },
@@ -833,8 +814,8 @@
    "level_db": -22,
    "browser_says": "on",
    "older_path": false,
-   "loudness_error_db": 7.247,
-   "pitch_spread_error_st": 0.0162,
+   "loudness_error_db": 7.2558,
+   "pitch_spread_error_st": 0.0178,
    "pause_share_error": 0.0,
    "loudness_refused": true
   },
@@ -844,8 +825,8 @@
    "level_db": -22,
    "browser_says": "on",
    "older_path": false,
-   "loudness_error_db": 7.7096,
-   "pitch_spread_error_st": -0.0635,
+   "loudness_error_db": 7.6833,
+   "pitch_spread_error_st": -0.0898,
    "pause_share_error": 0.0,
    "loudness_refused": true
   },
@@ -855,9 +836,9 @@
    "level_db": -22,
    "browser_says": "on",
    "older_path": false,
-   "loudness_error_db": 9.4425,
-   "pitch_spread_error_st": -0.1154,
-   "pause_share_error": -0.0021,
+   "loudness_error_db": 9.4254,
+   "pitch_spread_error_st": -0.1338,
+   "pause_share_error": -0.0019,
    "loudness_refused": true
   },
   {
@@ -866,16 +847,16 @@
    "level_db": -22,
    "browser_says": "on",
    "older_path": false,
-   "loudness_error_db": 7.1146,
-   "pitch_spread_error_st": 0.0916,
+   "loudness_error_db": 7.1232,
+   "pitch_spread_error_st": 0.1148,
    "pause_share_error": 0.0,
    "loudness_refused": true
   }
  ],
  "run": {
   "command": "python -m bench.browser",
-  "at": "2026-12-25T15:55+00:00",
-  "seconds": 193.7,
+  "at": "2026-12-26T16:52+00:00",
+  "seconds": 170.3,
   "python": "3.13.18",
   "packages": {
    "numpy": "2.5.5",

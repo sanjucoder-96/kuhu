@@ -1,4 +1,4 @@
-"""Run every benchmark and rewrite the results that /evidence/ shows (about ten minutes).
+"""Run every benchmark and rewrite the results that /evidence/ shows (about an hour on four cores).
 
     python -m bench.run_all [--academic]
 
@@ -8,9 +8,9 @@ import subprocess
 import sys
 import time
 
-BENCHES = ("change", "timing", "conversation", "distance", "devices", "overload", "agreement", "patients", "heldout", "conventional", "days", "noise", "browser")
+BENCHES = ("change", "timing", "conversation", "distance", "devices", "overload", "agreement", "patients", "heldout", "conventional", "days", "noise", "alone", "voices", "talk", "browser")
 #: these can also use sets that are for academic, non-profit work only
-ACADEMIC = ("overload", "agreement", "patients", "heldout")
+ACADEMIC = ("overload", "agreement", "patients", "heldout", "alone")
 
 
 def main() -> int:

@@ -24,9 +24,9 @@
    "controls": 21,
    "patient_median": 2.224,
    "control_median": 2.453,
-   "patient_above_control": 0.339,
+   "patient_above_control": 0.342,
    "interval_95": [
-    0.164,
+    0.167,
     0.527
    ]
   },
@@ -35,12 +35,12 @@
    "task": "reading",
    "patients": 15,
    "controls": 21,
-   "patient_median": 0.215,
-   "control_median": 0.154,
-   "patient_above_control": 0.771,
+   "patient_median": 0.205,
+   "control_median": 0.147,
+   "patient_above_control": 0.768,
    "interval_95": [
-    0.6,
-    0.914
+    0.597,
+    0.911
    ]
   },
   {
@@ -48,12 +48,12 @@
    "task": "reading",
    "patients": 15,
    "controls": 21,
-   "patient_median": 1.055,
-   "control_median": 0.84,
-   "patient_above_control": 0.776,
+   "patient_median": 1.035,
+   "control_median": 0.815,
+   "patient_above_control": 0.741,
    "interval_95": [
-    0.603,
-    0.911
+    0.556,
+    0.895
    ]
   },
   {
@@ -61,38 +61,38 @@
    "task": "talk",
    "patients": 15,
    "controls": 21,
-   "patient_median": 2.619,
-   "control_median": 2.864,
-   "patient_above_control": 0.321,
+   "patient_median": 2.63,
+   "control_median": 2.895,
+   "patient_above_control": 0.314,
    "interval_95": [
-    0.146,
-    0.511
+    0.14,
+    0.502
    ]
   },
   {
    "measure": "pause_share",
    "task": "talk",
-   "patients": 14,
+   "patients": 15,
    "controls": 21,
-   "patient_median": 0.291,
-   "control_median": 0.199,
-   "patient_above_control": 0.653,
+   "patient_median": 0.319,
+   "control_median": 0.196,
+   "patient_above_control": 0.644,
    "interval_95": [
-    0.459,
-    0.84
+    0.457,
+    0.822
    ]
   },
   {
    "measure": "longest_pause_s",
    "task": "talk",
-   "patients": 14,
+   "patients": 15,
    "controls": 21,
-   "patient_median": 1.775,
-   "control_median": 1.04,
-   "patient_above_control": 0.599,
+   "patient_median": 1.335,
+   "control_median": 0.9,
+   "patient_above_control": 0.603,
    "interval_95": [
-    0.395,
-    0.799
+    0.406,
+    0.8
    ]
   }
  ],
@@ -108,7 +108,7 @@
   {
    "measure": "pitch_sd_st",
    "true_change_db": 0,
-   "recordings": 5,
+   "recordings": 8,
    "said_changed": 0,
    "days_median": 12,
    "days_most": 14
@@ -116,7 +116,7 @@
   {
    "measure": "pause_share",
    "true_change_db": 0,
-   "recordings": 5,
+   "recordings": 7,
    "said_changed": 0,
    "days_median": 12,
    "days_most": 14
@@ -143,20 +143,22 @@
    "group": "parkinson",
    "speakers": 10,
    "pieces": 109,
-   "voice_above_room_db": 33.2,
+   "voice_above_room_db": 35.4,
    "answered": {
     "loudness_db": 1.0,
-    "pitch_sd_st": 0.936,
+    "pitch_sd_st": 0.954,
     "pause_share": 0.936
    },
    "why_not": {
-    "sudden_noise": 4,
-    "other_voice": 3
+    "sudden_noise": 3,
+    "unclear_voice": 2,
+    "other_voice": 1,
+    "noisy": 1
    },
    "known_change": {
     "n": 330,
-    "right": 0.415,
-    "refused": 0.561,
+    "right": 0.421,
+    "refused": 0.555,
     "wrong_unwarned": 0.024,
     "median_error_db": 0.2
    },
@@ -164,41 +166,41 @@
     "reading": {
      "loudness_db": {
       "recordings": 15,
-      "sd": 1.409,
-      "middle": 1.296,
+      "sd": 1.408,
+      "middle": 1.295,
       "p90": 1.858
      },
      "pitch_sd_st": {
       "recordings": 16,
-      "sd": 0.835,
-      "middle": 0.37,
-      "p90": 1.474
+      "sd": 0.831,
+      "middle": 0.383,
+      "p90": 1.441
      },
      "pause_share": {
       "recordings": 14,
-      "sd": 0.1,
-      "middle": 0.084,
-      "p90": 0.162
+      "sd": 0.105,
+      "middle": 0.086,
+      "p90": 0.163
      }
     },
     "talk": {
      "loudness_db": {
       "recordings": 14,
-      "sd": 1.696,
-      "middle": 1.627,
+      "sd": 1.705,
+      "middle": 1.702,
       "p90": 1.951
      },
      "pitch_sd_st": {
       "recordings": 14,
-      "sd": 1.31,
-      "middle": 0.809,
+      "sd": 1.323,
+      "middle": 0.786,
       "p90": 1.926
      },
      "pause_share": {
       "recordings": 14,
-      "sd": 0.222,
-      "middle": 0.199,
-      "p90": 0.292
+      "sd": 0.212,
+      "middle": 0.19,
+      "p90": 0.284
      }
     }
    }
@@ -207,64 +209,64 @@
    "group": "control",
    "speakers": 9,
    "pieces": 108,
-   "voice_above_room_db": 30.6,
+   "voice_above_room_db": 32.0,
    "answered": {
     "loudness_db": 0.972,
-    "pitch_sd_st": 0.917,
-    "pause_share": 0.889
+    "pitch_sd_st": 0.972,
+    "pause_share": 0.926
    },
    "why_not": {
-    "noisy": 6,
-    "other_voice": 6,
+    "sudden_noise": 4,
+    "noisy": 3,
     "very_noisy": 2,
-    "sudden_noise": 1
+    "unclear_voice": 1
    },
    "known_change": {
     "n": 324,
-    "right": 0.41,
-    "refused": 0.574,
-    "wrong_unwarned": 0.015,
-    "median_error_db": 0.24
+    "right": 0.457,
+    "refused": 0.506,
+    "wrong_unwarned": 0.037,
+    "median_error_db": 0.28
    },
    "within_a_recording": {
     "reading": {
      "loudness_db": {
       "recordings": 21,
-      "sd": 1.464,
+      "sd": 1.468,
       "middle": 1.195,
-      "p90": 2.023
+      "p90": 2.032
      },
      "pitch_sd_st": {
       "recordings": 21,
-      "sd": 0.866,
-      "middle": 0.476,
+      "sd": 0.862,
+      "middle": 0.496,
       "p90": 1.079
      },
      "pause_share": {
       "recordings": 21,
-      "sd": 0.118,
+      "sd": 0.115,
       "middle": 0.096,
-      "p90": 0.172
+      "p90": 0.161
      }
     },
     "talk": {
      "loudness_db": {
       "recordings": 21,
-      "sd": 2.265,
-      "middle": 1.832,
-      "p90": 3.469
+      "sd": 2.371,
+      "middle": 1.834,
+      "p90": 3.502
      },
      "pitch_sd_st": {
       "recordings": 21,
-      "sd": 1.336,
-      "middle": 0.845,
-      "p90": 1.997
+      "sd": 1.35,
+      "middle": 1.079,
+      "p90": 1.957
      },
      "pause_share": {
       "recordings": 20,
-      "sd": 0.202,
-      "middle": 0.169,
-      "p90": 0.29
+      "sd": 0.196,
+      "middle": 0.186,
+      "p90": 0.262
      }
     }
    }
@@ -272,8 +274,8 @@
  ],
  "run": {
   "command": "python -m bench.patients",
-  "at": "2026-12-25T15:46+00:00",
-  "seconds": 92.9,
+  "at": "2026-12-26T16:31+00:00",
+  "seconds": 576.4,
   "python": "3.13.18",
   "packages": {
    "numpy": "2.5.5",

@@ -4,9 +4,11 @@
 // ask the phone directly: it plays a buzz at two levels, exactly 12 dB apart, and listens to
 // itself.  Whatever comes back closer together than that was changed on the way.
 // Nothing leaves the phone.  English only: this page is for whoever sets the phone up.
-import { attempt } from "../js/api.js";
-import { h, pill, show, tell } from "../js/dom.js";
+import { applyEase, attempt } from "../js/api.js";
+import { dock } from "../js/dock.js";
+import { h, icon, pill, show, tell } from "../js/dom.js";
 import { MicError, processingState, record } from "../js/mic.js";
+import { stage } from "../js/scene.js";
 import { audioContext, unlock } from "../js/sound.js";
 
 const STEP_DB = 12;
@@ -73,7 +75,7 @@ export function judge(blocks) {
   return { step: 10 * Math.log10((best.strong - best.room) / (best.quiet - best.room)), over_room_db: 10 * Math.log10(best.quiet / best.room), late_s: best.late };
 }
 
-export async function listenToItself(onReady = () => {}) {
+export async function listenToItself(onReady = () => {}, onAsk = () => {}) {
   const context = audioContext();
   const source = context.createBufferSource();
   source.buffer = signal(context);
@@ -82,7 +84,7 @@ export async function listenToItself(onReady = () => {}) {
   let began = 0;
   const take = await record({
     quietSeconds: 60, maxSeconds: TIMES * 2 * (SOUND_S + GAP_S) + 2.2,
-    onReady: () => { source.start(); onReady(); },
+    onAsk, onReady: () => { source.start(); onReady(); },
     onBlock: (data, rate, now) => {
       began ||= now - data.length / rate;
       let sum = 0;
@@ -103,11 +105,13 @@ function verdict(step, state) {
 }
 
 function page(result) {
+  const bar = dock();
   const run = async () => {
     unlock();
-    line.textContent = "Listening to itself. About 16 seconds.";
+    const say = (asks) => bar.busy(asks ? "Choose “Allow” for the microphone" : "Listening to itself. About 16 seconds.");
+    say(false);
     try {
-      const found = await listenToItself();
+      const found = await listenToItself(undefined, say);
       page(found);
     } catch (error) {
       if (!(error instanceof MicError)) throw error;
@@ -116,7 +120,7 @@ function page(result) {
         mic_silent: "The microphone is on but sends no sound. Close this browser fully and open it again.", mic_insecure: "The microphone needs a secure (https) address." }[error.message] || "The microphone did not start. Close other apps that use it and try again.");
     }
   };
-  const line = h("p", { class: "live-line", role: "status" });
+  bar.offer({ text: result ? "Run it again" : "Start the check", act: run, look: "speak" });
   let report = null;
   if (result) {
     const { settings, rate, worklet } = result.take.details;
@@ -133,13 +137,14 @@ function page(result) {
       await navigator.clipboard.writeText(facts.map((f) => f.join(": ")).join("\n"));
       copy.textContent = "Copied";
     }));
-    report = [h("div", { class: `result ${kind}` }, h("strong", {}, title), h("p", {}, why)),
-      h("div", { class: "scroll" }, h("table", {}, h("tbody", {}, facts.map(([a, b]) => h("tr", {}, h("th", { scope: "row" }, a), h("td", {}, b)))))), copy];
+    report = [h("div", { class: `result ${kind}` }, icon(kind ? "check" : result.step === null ? "ear" : "warn"), h("strong", {}, title), h("p", {}, why)),
+      h("div", {}, copy), h("details", { class: "report" }, h("summary", {}, "What the report says"), h("table", {}, h("tbody", {}, facts.map(([a, b]) => h("tr", {}, h("th", { scope: "row" }, a), h("td", {}, b))))))];
   }
-  show(h("div", { class: "page" }, h("h1", {}, "Check this phone's microphone"),
+  show(stage({ kind: "listen", look: "forms", bar }, h("h1", {}, "Check this phone's microphone"), report ?? [
     h("p", {}, "The phone plays a soft and a strong buzz, exactly 12 dB apart, and listens to itself. If they come back closer together, the phone is changing loudness, and practice numbers from it would be wrong."),
-    h("p", { class: "soft" }, "Put it on a table in a quiet room, volume at three quarters, no headphones. Nothing is stored or sent."),
-    report, line, h("button", { type: "button", class: "capsule", onclick: run }, result ? "Run it again" : "Start the check"), h("a", { class: "pill plain", href: "/" }, "Back to Kuhu")));
+    h("p", { class: "soft" }, "Put it on a table in a quiet room, volume at three quarters, no headphones. Nothing is stored or sent.")],
+  h("div", {}, h("a", { class: "pill plain back", href: "/" }, icon("back"), h("span", {}, "Back to Kuhu")))));
 }
 
+applyEase();
 if (document.getElementById("app")) page();

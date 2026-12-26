@@ -1,6 +1,6 @@
 # Recordings: licences, and what is missing for India
 
-Checked on 25 December 2026 at each publisher's own page. This is an engineer's reading of the licences, not legal advice.
+Checked on 25 and 26 December 2026 at each publisher's own page. This is an engineer's reading of the licences, not legal advice.
 
 ## What Kuhu was tested on
 
@@ -11,6 +11,10 @@ Checked on 25 December 2026 at each publisher's own page. This is an engineer's 
 | [AVID](https://zenodo.org/records/10524873) (volunteers at four strengths, true levels, English) | CC BY 4.0 | Yes, with credit | Open |
 | [UCLA measurements](https://zenodo.org/records/3308312) (100 volunteers, three days, no sound) | CC BY 4.0 | Yes, with credit | Open |
 | [AphasiaBD](https://zenodo.org/records/21863777) (after a stroke, Bengali, phones) | CC BY 4.0 | Yes, with credit | Open |
+| [Saarbruecken Voice Database](https://zenodo.org/records/16874898) (dysarthria and other disorders of the voice, healthy speakers, German; only a part is used) | CC BY 4.0 | Yes, with credit | Open |
+| [Emozionalmente](https://zenodo.org/records/12616095) (157 of its amateur actors, seven moods, at home, Italian) | CC BY 4.0 | Yes, with credit | Open |
+| [SUBESCO](https://zenodo.org/records/4526477) (20 actors, seven moods, Bengali) | CC BY 4.0 | Yes, with credit | Open |
+| [HESD](https://zenodo.org/records/22674064) (eight older speakers, Central Henan Mandarin) | CC BY 4.0 | Yes, with credit | Open |
 | [MS-SNSD noises](https://github.com/microsoft/MS-SNSD) | Code MIT. The noises come from Freesound (CC0) and DEMAND (CC BY-SA 3.0), says its README | Yes; a mix that is passed on must keep CC BY-SA | Used to test, never passed on |
 | [TORGO](https://www.cs.toronto.edu/~complingweb/data/TORGO/torgo.html) (dysarthria, English) | "Free for academic (non-profit) purposes" | **No** | **Restricted**, see below |
 | DisVoice sample files | The toolkit is MIT, but the file names show that the sound comes from PC-GITA, which needs a signed agreement | Unclear | **Removed in v0.3** |
@@ -32,7 +36,10 @@ A company that wants to use TORGO has to ask the University of Toronto first.
 At run time Kuhu needs FastAPI (MIT), uvicorn and numpy (BSD) and Sarvam's SDK. **The SDK (0.1.52) states no licence on PyPI or in its
 package**: ask Sarvam before selling anything that contains it. Praat-parselmouth is GPL 3: it is only used by the benchmarks, is
 not needed to run Kuhu, and must stay out of the product. Silero VAD (MIT), librosa (ISC) and pyroomacoustics (MIT) are also only for the
-benchmarks. Fonts are under the SIL Open Font License, with their licences beside them. **Kuhu has no licence of its own yet**: until its owner
+benchmarks. The photographs in the interface come from iNaturalist's open data and are under CC BY 4.0 or CC0; `/credits/` names the photographer, the
+licence, the original and the changes for each, and a test fails if one is missing there. Two programs prepared them and are not part of Kuhu: Depth
+Anything V2 small (Apache 2.0) for what is near and what is far, and BiRefNet (MIT) for cutting out the bird. Icons are Phosphor (MIT). Fonts are under
+the SIL Open Font License, with their licences beside them. **Kuhu has no licence of its own yet**: until its owner
 adds one, nobody else may reuse it.
 
 ## The gap: dysarthric speech in Indian languages

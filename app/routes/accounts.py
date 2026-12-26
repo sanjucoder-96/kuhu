@@ -55,7 +55,7 @@ def _remember(request: Request, response: Response, ctx: Context, account: dict[
 
 @api.get("/status")
 def status(ctx: Ctx):
-    return {"version": VERSION, "sarvam": ctx.sarvam.online}
+    return {"version": VERSION, "sarvam": ctx.sarvam.online} | ({"diagnostics": True} if ctx.settings.diagnostics else {})
 
 
 @api.get("/words/{lang}")

@@ -8,7 +8,7 @@ from typing import Annotated, Any, Literal
 
 from fastapi import Depends, HTTPException, Path, Query, Request
 
-from .. import acoustics, practice, words
+from .. import acoustics, diagnostics, practice, words
 from ..config import Settings
 from ..sarvam import Sarvam
 from ..security import COOKIE, Limiter
@@ -16,9 +16,11 @@ from ..store import Store
 
 Lang = Literal["en", "hi", "te"]
 Processing = Literal["off", "unverified", "unknown", "on"]
-#: a record number; larger ones cannot exist and would overflow the database
 #: share of samples stuck at the top, counted by the recorder at the microphone's own rate
 Overload = Annotated[float, Query(ge=0, le=1, allow_inf_nan=False)]
+#: seconds between the end of the app's own voice and the beginning of the recording, when it spoke
+Playback = Annotated[float | None, Query(ge=0, le=3600, allow_inf_nan=False)]
+#: a record number; larger ones cannot exist and would overflow the database
 Id = Annotated[int, Path(ge=1, le=2**53)]
 
 
@@ -101,6 +103,16 @@ async def sound(ctx: Context, request: Request):
         return data, acoustics.read_wav(data, max_seconds=ctx.settings.max_seconds)
     except acoustics.BadRecording as exc:
         raise HTTPException(422, "bad_recording") from exc
+
+
+def outcome(result: acoustics.Result) -> dict[str, Any]:
+    """How much could be measured, what went wrong, and which number it cost."""
+    return {"measured": "none" if result.empty else "some" if result.problems else "all", "problems": result.problems, "withheld": result.withheld}
+
+
+def for_developers(ctx: Context, result: acoustics.Result) -> dict[str, Any]:
+    """Everything that was heard, when the server was started for that.  Added to an answer, never stored with it."""
+    return {"diagnostics": diagnostics.explain(result)} if ctx.settings.diagnostics else {}
 
 
 def microphone(name: str, quality: dict[str, Any]) -> str:

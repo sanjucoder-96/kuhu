@@ -7,27 +7,48 @@ import { hush } from "./sound.js";
 
 const number = () => crypto.randomUUID?.() ?? [...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.toString(16).padStart(2, "0")).join("");
 
+/** The server is told when the app's own voice ended shortly before, in case a little of it can still be heard. */
+const playback = (seconds) => (seconds >= 0 && seconds < 10 ? { since_playback: seconds.toFixed(2) } : {});
+const address = (path, query) => `${path}${path.includes("?") ? "&" : "?"}${new URLSearchParams(query)}`;
+
 /**
- * ui: { dock, line } where ``line`` is the live text; gone(): the person has left this screen.
+ * ui: { dock, line, words } where ``line`` is the live text and ``words`` what the person reads while they
+ * speak: in a low window it must not stay behind the capsule.  gone(): the person has left this screen.
+ * ahead: where to send what was said so far while the person pauses, so that an answer is ready sooner.
  * Returns the server's answer, or null when there is nothing to show (the person was told why).
  */
-export async function capture(path, { dock, line, gone = () => false }, { onLevel = () => null, range = null, stopper, busy, ...options } = {}) {
+export async function capture(path, { dock, line, words, gone = () => false }, { onLevel = () => null, range = null, stopper, busy, ahead, ...options } = {}) {
   hush();
   stopper ??= new AbortController();
   line.textContent = t("get_ready");
   const draw = dock.listen(() => stopper.abort(), range);
+  const inView = () => {
+    if (!words) return;
+    words.style.scrollMarginBottom = `calc(${dock.node.offsetHeight}px + 1.2rem)`;
+    words.scrollIntoView({ block: "nearest" });
+  };
+  inView();
   const follow = follower();
   let take;
   try {
     take = await record({
-      ...options, signal: stopper.signal,
-      onReady: () => (line.textContent = t("listening")),
+      ...options, signal: stopper.signal, buzz: true,
+      onPause: ahead && ((makeWav, since) => call("POST", address(ahead, playback(since)), makeWav()).catch(() => {})),
+      onAsk: (asks) => {
+        line.textContent = t(asks ? "mic_ask" : "get_ready");
+        line.classList.toggle("ask", asks);
+        inView();
+      },
+      onReady: () => {
+        line.textContent = t("listening");
+        inView();
+      },
       onLevel: (level, voice) => {
         const strength = follow(level, voice);
         draw(level, voice, strength);
         const over = onLevel(level, voice, strength) === "over";
-        const words = t(over ? "too_strong_live" : "listening");
-        if (line.textContent !== words) line.textContent = words;
+        const now = t(over ? "too_strong_live" : "listening");
+        if (line.textContent !== now) line.textContent = now;
       },
     });
   } catch (error) {
@@ -36,17 +57,20 @@ export async function capture(path, { dock, line, gone = () => false }, { onLeve
     return null;
   } finally {
     line.textContent = "";
+    line.classList.remove("ask");
   }
   return gone() ? null : send(path, take, { dock, gone, busy });
 }
 
 async function send(path, take, { dock, gone, busy }) {
-  const query = new URLSearchParams({ take: number(), processing: take.processing, device: take.device.slice(0, 380), clipped: take.clipped.toFixed(6), interrupted: take.interrupted });
-  const address = `${path}${path.includes("?") ? "&" : "?"}${query}`;
+  const to = address(path, {
+    take: number(), processing: take.processing, device: take.device.slice(0, 380), clipped: take.clipped.toFixed(6), interrupted: take.interrupted,
+    ...playback(take.sincePlayback),
+  });
   for (;;) {
     dock.busy(t(busy || "checking"));
     try {
-      return await call("POST", address, take.wav, { tries: 3 });
+      return await call("POST", to, take.wav, { tries: 3 });
     } catch (error) {
       if (!(error instanceof ApiError)) throw error;
       if (gone()) return null;

@@ -27,6 +27,7 @@ log = logging.getLogger("kuhu")
 mimetypes.add_type("text/javascript", ".js")
 mimetypes.add_type("application/manifest+json", ".webmanifest")
 mimetypes.add_type("font/woff2", ".woff2")
+mimetypes.add_type("image/webp", ".webp")
 
 
 def create_app(settings: Settings | None = None, store: Store | None = None, sarvam: Sarvam | None = None) -> FastAPI:

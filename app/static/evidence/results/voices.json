@@ -1,0 +1,961 @@
+{
+ "name": "voices",
+ "evidence": "volunteers",
+ "about": "120 volunteers reading in Hindi, Telugu and English: alone, with a strength that comes and goes, with a second real voice, and just after the app's own voice.",
+ "limits": [
+  "Healthy volunteers. The weak syllables, the fading vowels, the room and the mixing were made by computer.",
+  "The second voice does not answer the first one, as a person in the room would."
+ ],
+ "sets": [
+  {
+   "name": "FLEURS, development part",
+   "licence": "CC BY 4.0",
+   "source": "https://storage.googleapis.com/xtreme_translations/FLEURS102/{lang}.tar.gz"
+  }
+ ],
+ "overall": {
+  "one person, strength changed": {
+   "n": 600,
+   "before": {
+    "lost_a_number": 0.1683,
+    "pause_share": {
+     "n": 342,
+     "refused": 0.2222,
+     "wrong_unwarned": 0.4064
+    },
+    "pitch_sd_st": {
+     "n": 476,
+     "refused": 0.1303,
+     "wrong_unwarned": 0.063
+    }
+   },
+   "after": {
+    "lost_a_number": 0.0133,
+    "pause_share": {
+     "n": 342,
+     "refused": 0.0292,
+     "wrong_unwarned": 0.2719
+    },
+    "pitch_sd_st": {
+     "n": 476,
+     "refused": 0.0021,
+     "wrong_unwarned": 0.0756
+    }
+   }
+  },
+  "a second person": {
+   "n": 960,
+   "before": {
+    "lost_a_number": 0.2896,
+    "loudness_db": {
+     "n": 952,
+     "refused": 0.1261,
+     "wrong_unwarned": 0.0021
+    },
+    "pause_share": {
+     "n": 912,
+     "refused": 0.3443,
+     "wrong_unwarned": 0.3092
+    },
+    "pitch_sd_st": {
+     "n": 954,
+     "refused": 0.2851,
+     "wrong_unwarned": 0.1184
+    }
+   },
+   "after": {
+    "lost_a_number": 0.3802,
+    "loudness_db": {
+     "n": 952,
+     "refused": 0.1933,
+     "wrong_unwarned": 0.0011
+    },
+    "pause_share": {
+     "n": 912,
+     "refused": 0.5164,
+     "wrong_unwarned": 0.1952
+    },
+    "pitch_sd_st": {
+     "n": 954,
+     "refused": 0.2285,
+     "wrong_unwarned": 0.0702
+    }
+   }
+  },
+  "the app's own voice": {
+   "n": 240,
+   "before": {
+    "lost_a_number": 0.0125,
+    "loudness_db": {
+     "n": 238,
+     "refused": 0.0168,
+     "wrong_unwarned": 0.0
+    },
+    "pause_share": {
+     "n": 228,
+     "refused": 0.0307,
+     "wrong_unwarned": 0.2456
+    },
+    "pitch_sd_st": {
+     "n": 238,
+     "refused": 0.0042,
+     "wrong_unwarned": 0.0126
+    }
+   },
+   "after": {
+    "lost_a_number": 0.0083,
+    "loudness_db": {
+     "n": 238,
+     "refused": 0.0084,
+     "wrong_unwarned": 0.0
+    },
+    "pause_share": {
+     "n": 228,
+     "refused": 0.0088,
+     "wrong_unwarned": 0.0
+    },
+    "pitch_sd_st": {
+     "n": 238,
+     "refused": 0.0084,
+     "wrong_unwarned": 0.0
+    }
+   }
+  }
+ },
+ "wrong_when": {
+  "loudness_db": 1.5,
+  "pause_share": 0.05,
+  "pitch_sd_st": 0.6
+ },
+ "rows": [
+  {
+   "kind": "as recorded",
+   "below_the_voice_db": null,
+   "n": 120,
+   "before": {
+    "another_voice_claimed": 1,
+    "claimed_interval_95": [
+     0.0002,
+     0.0456
+    ],
+    "called_unclear": 0,
+    "loudness_db": {
+     "n": 119,
+     "refused": 0.0,
+     "wrong_unwarned": 0.0,
+     "right": 1.0
+    },
+    "pause_share": {
+     "n": 114,
+     "refused": 0.0,
+     "wrong_unwarned": 0.0,
+     "right": 1.0
+    },
+    "pitch_sd_st": {
+     "n": 119,
+     "refused": 0.0,
+     "wrong_unwarned": 0.0,
+     "right": 1.0
+    }
+   },
+   "after": {
+    "another_voice_claimed": 0,
+    "claimed_interval_95": [
+     0.0,
+     0.0303
+    ],
+    "called_unclear": 1,
+    "loudness_db": {
+     "n": 119,
+     "refused": 0.008,
+     "wrong_unwarned": 0.0,
+     "right": 0.992
+    },
+    "pause_share": {
+     "n": 114,
+     "refused": 0.009,
+     "wrong_unwarned": 0.0,
+     "right": 0.991
+    },
+    "pitch_sd_st": {
+     "n": 119,
+     "refused": 0.008,
+     "wrong_unwarned": 0.0,
+     "right": 0.992
+    }
+   }
+  },
+  {
+   "kind": "weak syllables",
+   "below_the_voice_db": null,
+   "n": 120,
+   "before": {
+    "another_voice_claimed": 16,
+    "claimed_interval_95": [
+     0.0782,
+     0.2075
+    ],
+    "called_unclear": 0,
+    "pause_share": {
+     "n": 114,
+     "refused": 0.132,
+     "wrong_unwarned": 0.5,
+     "right": 0.368
+    },
+    "pitch_sd_st": {
+     "n": 119,
+     "refused": 0.126,
+     "wrong_unwarned": 0.067,
+     "right": 0.807
+    }
+   },
+   "after": {
+    "another_voice_claimed": 1,
+    "claimed_interval_95": [
+     0.0002,
+     0.0456
+    ],
+    "called_unclear": 1,
+    "pause_share": {
+     "n": 114,
+     "refused": 0.009,
+     "wrong_unwarned": 0.219,
+     "right": 0.772
+    },
+    "pitch_sd_st": {
+     "n": 119,
+     "refused": 0.0,
+     "wrong_unwarned": 0.076,
+     "right": 0.924
+    }
+   }
+  },
+  {
+   "kind": "voice dies away",
+   "below_the_voice_db": null,
+   "n": 120,
+   "before": {
+    "another_voice_claimed": 5,
+    "claimed_interval_95": [
+     0.0137,
+     0.0946
+    ],
+    "called_unclear": 0,
+    "pitch_sd_st": {
+     "n": 119,
+     "refused": 0.034,
+     "wrong_unwarned": 0.05,
+     "right": 0.916
+    }
+   },
+   "after": {
+    "another_voice_claimed": 0,
+    "claimed_interval_95": [
+     0.0,
+     0.0303
+    ],
+    "called_unclear": 0,
+    "pitch_sd_st": {
+     "n": 119,
+     "refused": 0.0,
+     "wrong_unwarned": 0.05,
+     "right": 0.95
+    }
+   }
+  },
+  {
+   "kind": "weak syllables, dies away",
+   "below_the_voice_db": null,
+   "n": 120,
+   "before": {
+    "another_voice_claimed": 20,
+    "claimed_interval_95": [
+     0.1049,
+     0.2456
+    ],
+    "called_unclear": 0,
+    "pitch_sd_st": {
+     "n": 119,
+     "refused": 0.16,
+     "wrong_unwarned": 0.101,
+     "right": 0.739
+    }
+   },
+   "after": {
+    "another_voice_claimed": 1,
+    "claimed_interval_95": [
+     0.0002,
+     0.0456
+    ],
+    "called_unclear": 1,
+    "pitch_sd_st": {
+     "n": 119,
+     "refused": 0.0,
+     "wrong_unwarned": 0.134,
+     "right": 0.866
+    }
+   }
+  },
+  {
+   "kind": "some phrases softer",
+   "below_the_voice_db": null,
+   "n": 120,
+   "before": {
+    "another_voice_claimed": 25,
+    "claimed_interval_95": [
+     0.1396,
+     0.292
+    ],
+    "called_unclear": 0,
+    "pause_share": {
+     "n": 114,
+     "refused": 0.228,
+     "wrong_unwarned": 0.351,
+     "right": 0.421
+    },
+    "pitch_sd_st": {
+     "n": 119,
+     "refused": 0.202,
+     "wrong_unwarned": 0.034,
+     "right": 0.765
+    }
+   },
+   "after": {
+    "another_voice_claimed": 1,
+    "claimed_interval_95": [
+     0.0002,
+     0.0456
+    ],
+    "called_unclear": 3,
+    "pause_share": {
+     "n": 114,
+     "refused": 0.053,
+     "wrong_unwarned": 0.254,
+     "right": 0.693
+    },
+    "pitch_sd_st": {
+     "n": 119,
+     "refused": 0.008,
+     "wrong_unwarned": 0.042,
+     "right": 0.95
+    }
+   }
+  },
+  {
+   "kind": "some phrases softer and lower",
+   "below_the_voice_db": null,
+   "n": 120,
+   "before": {
+    "another_voice_claimed": 35,
+    "claimed_interval_95": [
+     0.2123,
+     0.3816
+    ],
+    "called_unclear": 0,
+    "pause_share": {
+     "n": 114,
+     "refused": 0.307,
+     "wrong_unwarned": 0.368,
+     "right": 0.325
+    }
+   },
+   "after": {
+    "another_voice_claimed": 0,
+    "claimed_interval_95": [
+     0.0,
+     0.0303
+    ],
+    "called_unclear": 0,
+    "pause_share": {
+     "n": 114,
+     "refused": 0.026,
+     "wrong_unwarned": 0.342,
+     "right": 0.632
+    }
+   }
+  },
+  {
+   "kind": "television",
+   "below_the_voice_db": 30,
+   "n": 120,
+   "before": {
+    "another_voice_claimed": 1,
+    "claimed_interval_95": [
+     0.0002,
+     0.0456
+    ],
+    "called_unclear": 0,
+    "loudness_db": {
+     "n": 119,
+     "refused": 0.008,
+     "wrong_unwarned": 0.0,
+     "right": 0.992
+    },
+    "pause_share": {
+     "n": 114,
+     "refused": 0.018,
+     "wrong_unwarned": 0.079,
+     "right": 0.904
+    },
+    "pitch_sd_st": {
+     "n": 119,
+     "refused": 0.0,
+     "wrong_unwarned": 0.008,
+     "right": 0.992
+    }
+   },
+   "after": {
+    "another_voice_claimed": 5,
+    "claimed_interval_95": [
+     0.0137,
+     0.0946
+    ],
+    "called_unclear": 3,
+    "loudness_db": {
+     "n": 119,
+     "refused": 0.017,
+     "wrong_unwarned": 0.0,
+     "right": 0.983
+    },
+    "pause_share": {
+     "n": 114,
+     "refused": 0.079,
+     "wrong_unwarned": 0.07,
+     "right": 0.851
+    },
+    "pitch_sd_st": {
+     "n": 119,
+     "refused": 0.017,
+     "wrong_unwarned": 0.008,
+     "right": 0.975
+    }
+   }
+  },
+  {
+   "kind": "television",
+   "below_the_voice_db": 20,
+   "n": 120,
+   "before": {
+    "another_voice_claimed": 51,
+    "claimed_interval_95": [
+     0.3353,
+     0.5185
+    ],
+    "called_unclear": 0,
+    "loudness_db": {
+     "n": 119,
+     "refused": 0.017,
+     "wrong_unwarned": 0.0,
+     "right": 0.983
+    },
+    "pause_share": {
+     "n": 114,
+     "refused": 0.5,
+     "wrong_unwarned": 0.254,
+     "right": 0.246
+    },
+    "pitch_sd_st": {
+     "n": 119,
+     "refused": 0.42,
+     "wrong_unwarned": 0.067,
+     "right": 0.513
+    }
+   },
+   "after": {
+    "another_voice_claimed": 31,
+    "claimed_interval_95": [
+     0.1828,
+     0.3462
+    ],
+    "called_unclear": 13,
+    "loudness_db": {
+     "n": 119,
+     "refused": 0.025,
+     "wrong_unwarned": 0.0,
+     "right": 0.975
+    },
+    "pause_share": {
+     "n": 114,
+     "refused": 0.579,
+     "wrong_unwarned": 0.14,
+     "right": 0.281
+    },
+    "pitch_sd_st": {
+     "n": 119,
+     "refused": 0.118,
+     "wrong_unwarned": 0.042,
+     "right": 0.84
+    }
+   }
+  },
+  {
+   "kind": "television",
+   "below_the_voice_db": 15,
+   "n": 120,
+   "before": {
+    "another_voice_claimed": 92,
+    "claimed_interval_95": [
+     0.6807,
+     0.839
+    ],
+    "called_unclear": 0,
+    "loudness_db": {
+     "n": 119,
+     "refused": 0.185,
+     "wrong_unwarned": 0.008,
+     "right": 0.807
+    },
+    "pause_share": {
+     "n": 114,
+     "refused": 0.833,
+     "wrong_unwarned": 0.079,
+     "right": 0.088
+    },
+    "pitch_sd_st": {
+     "n": 119,
+     "refused": 0.765,
+     "wrong_unwarned": 0.101,
+     "right": 0.134
+    }
+   },
+   "after": {
+    "another_voice_claimed": 40,
+    "claimed_interval_95": [
+     0.2499,
+     0.4252
+    ],
+    "called_unclear": 24,
+    "loudness_db": {
+     "n": 119,
+     "refused": 0.227,
+     "wrong_unwarned": 0.0,
+     "right": 0.773
+    },
+    "pause_share": {
+     "n": 114,
+     "refused": 0.877,
+     "wrong_unwarned": 0.061,
+     "right": 0.061
+    },
+    "pitch_sd_st": {
+     "n": 119,
+     "refused": 0.328,
+     "wrong_unwarned": 0.101,
+     "right": 0.571
+    }
+   }
+  },
+  {
+   "kind": "television",
+   "below_the_voice_db": 10,
+   "n": 120,
+   "before": {
+    "another_voice_claimed": 94,
+    "claimed_interval_95": [
+     0.6989,
+     0.8533
+    ],
+    "called_unclear": 0,
+    "loudness_db": {
+     "n": 119,
+     "refused": 0.723,
+     "wrong_unwarned": 0.008,
+     "right": 0.269
+    },
+    "pause_share": {
+     "n": 114,
+     "refused": 0.825,
+     "wrong_unwarned": 0.07,
+     "right": 0.105
+    },
+    "pitch_sd_st": {
+     "n": 119,
+     "refused": 0.782,
+     "wrong_unwarned": 0.143,
+     "right": 0.076
+    }
+   },
+   "after": {
+    "another_voice_claimed": 33,
+    "claimed_interval_95": [
+     0.1975,
+     0.364
+    ],
+    "called_unclear": 43,
+    "loudness_db": {
+     "n": 119,
+     "refused": 0.538,
+     "wrong_unwarned": 0.008,
+     "right": 0.454
+    },
+    "pause_share": {
+     "n": 114,
+     "refused": 0.868,
+     "wrong_unwarned": 0.035,
+     "right": 0.096
+    },
+    "pitch_sd_st": {
+     "n": 119,
+     "refused": 0.538,
+     "wrong_unwarned": 0.151,
+     "right": 0.311
+    }
+   }
+  },
+  {
+   "kind": "a remark in a pause",
+   "below_the_voice_db": 20,
+   "n": 120,
+   "before": {
+    "another_voice_claimed": 18,
+    "claimed_interval_95": [
+     0.0914,
+     0.2267
+    ],
+    "called_unclear": 0,
+    "loudness_db": {
+     "n": 119,
+     "refused": 0.0,
+     "wrong_unwarned": 0.0,
+     "right": 1.0
+    },
+    "pause_share": {
+     "n": 114,
+     "refused": 0.158,
+     "wrong_unwarned": 0.439,
+     "right": 0.404
+    },
+    "pitch_sd_st": {
+     "n": 120,
+     "refused": 0.15,
+     "wrong_unwarned": 0.025,
+     "right": 0.825
+    }
+   },
+   "after": {
+    "another_voice_claimed": 30,
+    "claimed_interval_95": [
+     0.1755,
+     0.3373
+    ],
+    "called_unclear": 6,
+    "loudness_db": {
+     "n": 119,
+     "refused": 0.008,
+     "wrong_unwarned": 0.0,
+     "right": 0.992
+    },
+    "pause_share": {
+     "n": 114,
+     "refused": 0.316,
+     "wrong_unwarned": 0.333,
+     "right": 0.351
+    },
+    "pitch_sd_st": {
+     "n": 120,
+     "refused": 0.05,
+     "wrong_unwarned": 0.017,
+     "right": 0.933
+    }
+   }
+  },
+  {
+   "kind": "a remark in a pause",
+   "below_the_voice_db": 12,
+   "n": 120,
+   "before": {
+    "another_voice_claimed": 3,
+    "claimed_interval_95": [
+     0.0052,
+     0.0713
+    ],
+    "called_unclear": 0,
+    "loudness_db": {
+     "n": 119,
+     "refused": 0.008,
+     "wrong_unwarned": 0.0,
+     "right": 0.992
+    },
+    "pause_share": {
+     "n": 114,
+     "refused": 0.07,
+     "wrong_unwarned": 0.649,
+     "right": 0.281
+    },
+    "pitch_sd_st": {
+     "n": 120,
+     "refused": 0.025,
+     "wrong_unwarned": 0.317,
+     "right": 0.658
+    }
+   },
+   "after": {
+    "another_voice_claimed": 41,
+    "claimed_interval_95": [
+     0.2576,
+     0.4338
+    ],
+    "called_unclear": 9,
+    "loudness_db": {
+     "n": 119,
+     "refused": 0.328,
+     "wrong_unwarned": 0.0,
+     "right": 0.672
+    },
+    "pause_share": {
+     "n": 114,
+     "refused": 0.465,
+     "wrong_unwarned": 0.386,
+     "right": 0.149
+    },
+    "pitch_sd_st": {
+     "n": 120,
+     "refused": 0.367,
+     "wrong_unwarned": 0.125,
+     "right": 0.508
+    }
+   }
+  },
+  {
+   "kind": "a remark after the end",
+   "below_the_voice_db": 20,
+   "n": 120,
+   "before": {
+    "another_voice_claimed": 17,
+    "claimed_interval_95": [
+     0.0847,
+     0.2171
+    ],
+    "called_unclear": 0,
+    "loudness_db": {
+     "n": 119,
+     "refused": 0.025,
+     "wrong_unwarned": 0.0,
+     "right": 0.975
+    },
+    "pause_share": {
+     "n": 114,
+     "refused": 0.219,
+     "wrong_unwarned": 0.36,
+     "right": 0.421
+    },
+    "pitch_sd_st": {
+     "n": 119,
+     "refused": 0.134,
+     "wrong_unwarned": 0.008,
+     "right": 0.857
+    }
+   },
+   "after": {
+    "another_voice_claimed": 29,
+    "claimed_interval_95": [
+     0.1682,
+     0.3283
+    ],
+    "called_unclear": 7,
+    "loudness_db": {
+     "n": 119,
+     "refused": 0.034,
+     "wrong_unwarned": 0.0,
+     "right": 0.966
+    },
+    "pause_share": {
+     "n": 114,
+     "refused": 0.43,
+     "wrong_unwarned": 0.237,
+     "right": 0.333
+    },
+    "pitch_sd_st": {
+     "n": 119,
+     "refused": 0.059,
+     "wrong_unwarned": 0.0,
+     "right": 0.941
+    }
+   }
+  },
+  {
+   "kind": "a remark after the end",
+   "below_the_voice_db": 12,
+   "n": 120,
+   "before": {
+    "another_voice_claimed": 2,
+    "claimed_interval_95": [
+     0.002,
+     0.0589
+    ],
+    "called_unclear": 0,
+    "loudness_db": {
+     "n": 119,
+     "refused": 0.042,
+     "wrong_unwarned": 0.0,
+     "right": 0.958
+    },
+    "pause_share": {
+     "n": 114,
+     "refused": 0.132,
+     "wrong_unwarned": 0.544,
+     "right": 0.325
+    },
+    "pitch_sd_st": {
+     "n": 119,
+     "refused": 0.008,
+     "wrong_unwarned": 0.277,
+     "right": 0.714
+    }
+   },
+   "after": {
+    "another_voice_claimed": 42,
+    "claimed_interval_95": [
+     0.2652,
+     0.4424
+    ],
+    "called_unclear": 9,
+    "loudness_db": {
+     "n": 119,
+     "refused": 0.37,
+     "wrong_unwarned": 0.0,
+     "right": 0.63
+    },
+    "pause_share": {
+     "n": 114,
+     "refused": 0.518,
+     "wrong_unwarned": 0.298,
+     "right": 0.184
+    },
+    "pitch_sd_st": {
+     "n": 119,
+     "refused": 0.353,
+     "wrong_unwarned": 0.118,
+     "right": 0.529
+    }
+   }
+  },
+  {
+   "kind": "the app's own voice",
+   "below_the_voice_db": 12,
+   "n": 120,
+   "before": {
+    "another_voice_claimed": 2,
+    "claimed_interval_95": [
+     0.002,
+     0.0589
+    ],
+    "called_unclear": 0,
+    "loudness_db": {
+     "n": 119,
+     "refused": 0.034,
+     "wrong_unwarned": 0.0,
+     "right": 0.966
+    },
+    "pause_share": {
+     "n": 114,
+     "refused": 0.061,
+     "wrong_unwarned": 0.474,
+     "right": 0.465
+    },
+    "pitch_sd_st": {
+     "n": 119,
+     "refused": 0.008,
+     "wrong_unwarned": 0.025,
+     "right": 0.966
+    }
+   },
+   "after": {
+    "another_voice_claimed": 0,
+    "claimed_interval_95": [
+     0.0,
+     0.0303
+    ],
+    "called_unclear": 1,
+    "loudness_db": {
+     "n": 119,
+     "refused": 0.008,
+     "wrong_unwarned": 0.0,
+     "right": 0.992
+    },
+    "pause_share": {
+     "n": 114,
+     "refused": 0.009,
+     "wrong_unwarned": 0.0,
+     "right": 0.991
+    },
+    "pitch_sd_st": {
+     "n": 119,
+     "refused": 0.008,
+     "wrong_unwarned": 0.0,
+     "right": 0.992
+    }
+   }
+  },
+  {
+   "kind": "the app's own voice",
+   "below_the_voice_db": 24,
+   "n": 120,
+   "before": {
+    "another_voice_claimed": 1,
+    "claimed_interval_95": [
+     0.0002,
+     0.0456
+    ],
+    "called_unclear": 0,
+    "loudness_db": {
+     "n": 119,
+     "refused": 0.0,
+     "wrong_unwarned": 0.0,
+     "right": 1.0
+    },
+    "pause_share": {
+     "n": 114,
+     "refused": 0.0,
+     "wrong_unwarned": 0.018,
+     "right": 0.982
+    },
+    "pitch_sd_st": {
+     "n": 119,
+     "refused": 0.0,
+     "wrong_unwarned": 0.0,
+     "right": 1.0
+    }
+   },
+   "after": {
+    "another_voice_claimed": 0,
+    "claimed_interval_95": [
+     0.0,
+     0.0303
+    ],
+    "called_unclear": 1,
+    "loudness_db": {
+     "n": 119,
+     "refused": 0.008,
+     "wrong_unwarned": 0.0,
+     "right": 0.992
+    },
+    "pause_share": {
+     "n": 114,
+     "refused": 0.009,
+     "wrong_unwarned": 0.0,
+     "right": 0.991
+    },
+    "pitch_sd_st": {
+     "n": 119,
+     "refused": 0.008,
+     "wrong_unwarned": 0.0,
+     "right": 0.992
+    }
+   }
+  }
+ ],
+ "run": {
+  "command": "python -m bench.voices",
+  "at": "2026-12-26T16:05+00:00",
+  "seconds": 336.1,
+  "python": "3.13.18",
+  "packages": {
+   "numpy": "2.5.5",
+   "praat-parselmouth": "0.4.7",
+   "librosa": "1.1.0",
+   "pyroomacoustics": "0.11.1",
+   "sarvamai": "0.1.52"
+  }
+ }
+}

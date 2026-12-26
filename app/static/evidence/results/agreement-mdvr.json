@@ -16,7 +16,7 @@
    "source": "https://zenodo.org/records/2867216"
   }
  ],
- "cost_ms_per_second": 5.4,
+ "cost_ms_per_second": 14.1,
  "rows": [
   {
    "group": "parkinson",
@@ -24,74 +24,76 @@
    "speakers": 10,
    "answered": {
     "loudness_db": 1.0,
-    "pitch_sd_st": 0.933,
+    "pitch_sd_st": 0.96,
     "pause_share": 0.92
    },
    "why_not": {
-    "other_voice": 3,
-    "sudden_noise": 3
+    "sudden_noise": 3,
+    "other_voice": 1,
+    "unclear_voice": 1,
+    "noisy": 1
    },
    "pitch_percent": {
     "Kuhu and Praat": {
-     "n": 70,
-     "bias": 0.299,
-     "median": 0.202,
-     "p95": 0.782
+     "n": 73,
+     "bias": 0.444,
+     "median": 0.19,
+     "p95": 0.943
     },
     "Kuhu and pYIN": {
-     "n": 70,
-     "bias": -0.874,
-     "median": 0.78,
-     "p95": 3.015
+     "n": 73,
+     "bias": -0.995,
+     "median": 0.81,
+     "p95": 4.134
     },
     "Praat and pYIN": {
      "n": 75,
-     "bias": -1.408,
+     "bias": -1.335,
      "median": 0.841,
-     "p95": 5.172
+     "p95": 4.741
     }
    },
    "pitch_spread_st": {
     "Kuhu and Praat": {
-     "n": 70,
-     "bias": -0.127,
+     "n": 72,
+     "bias": -0.132,
      "median": 0.043,
-     "p95": 0.328
+     "p95": 0.481
     },
     "Kuhu and pYIN": {
-     "n": 70,
-     "bias": 0.379,
-     "median": 0.21,
-     "p95": 2.51
+     "n": 72,
+     "bias": 0.369,
+     "median": 0.218,
+     "p95": 2.461
     },
     "Praat and pYIN": {
      "n": 75,
-     "bias": 0.504,
+     "bias": 0.494,
      "median": 0.269,
-     "p95": 3.32
+     "p95": 3.522
     }
    },
    "pause_share": {
     "Kuhu and Praat": {
      "n": 69,
-     "bias": -0.0278,
-     "median": 0.0209,
-     "p95": 0.1105,
-     "correlation": 0.979
+     "bias": -0.0569,
+     "median": 0.0368,
+     "p95": 0.14,
+     "correlation": 0.922
     },
     "Kuhu and Silero": {
      "n": 69,
-     "bias": 0.0015,
-     "median": 0.0516,
-     "p95": 0.4313,
-     "correlation": 0.528
+     "bias": -0.0022,
+     "median": 0.0541,
+     "p95": 0.1729,
+     "correlation": 0.65
     },
     "Praat and Silero": {
      "n": 69,
-     "bias": 0.0293,
-     "median": 0.0712,
-     "p95": 0.4373,
-     "correlation": 0.53
+     "bias": 0.0547,
+     "median": 0.0745,
+     "p95": 0.4048,
+     "correlation": 0.583
     }
    }
   },
@@ -101,84 +103,84 @@
    "speakers": 9,
    "answered": {
     "loudness_db": 0.986,
-    "pitch_sd_st": 0.944,
-    "pause_share": 0.917
+    "pitch_sd_st": 0.986,
+    "pause_share": 0.931
    },
    "why_not": {
-    "other_voice": 3,
-    "noisy": 2,
-    "sudden_noise": 2,
-    "very_noisy": 1
+    "sudden_noise": 3,
+    "noisy": 1,
+    "very_noisy": 1,
+    "unclear_voice": 1
    },
    "pitch_percent": {
     "Kuhu and Praat": {
-     "n": 68,
-     "bias": 1.218,
-     "median": 0.337,
-     "p95": 3.976
+     "n": 71,
+     "bias": 0.702,
+     "median": 0.291,
+     "p95": 3.127
     },
     "Kuhu and pYIN": {
-     "n": 68,
-     "bias": -1.606,
-     "median": 0.904,
-     "p95": 4.956
+     "n": 71,
+     "bias": -1.964,
+     "median": 1.014,
+     "p95": 5.196
     },
     "Praat and pYIN": {
      "n": 72,
-     "bias": -0.976,
-     "median": 1.52,
-     "p95": 14.14
+     "bias": -0.782,
+     "median": 1.466,
+     "p95": 13.823
     }
    },
    "pitch_spread_st": {
     "Kuhu and Praat": {
-     "n": 68,
-     "bias": -0.185,
-     "median": 0.049,
-     "p95": 1.23
+     "n": 71,
+     "bias": -0.161,
+     "median": 0.045,
+     "p95": 1.152
     },
     "Kuhu and pYIN": {
-     "n": 68,
-     "bias": 0.443,
-     "median": 0.243,
-     "p95": 3.935
+     "n": 71,
+     "bias": 0.521,
+     "median": 0.25,
+     "p95": 3.894
     },
     "Praat and pYIN": {
      "n": 72,
-     "bias": 0.565,
+     "bias": 0.643,
      "median": 0.38,
-     "p95": 4.117
+     "p95": 4.101
     }
    },
    "pause_share": {
     "Kuhu and Praat": {
-     "n": 66,
-     "bias": -0.0196,
-     "median": 0.0185,
-     "p95": 0.2797,
-     "correlation": 0.886
+     "n": 67,
+     "bias": -0.0418,
+     "median": 0.0345,
+     "p95": 0.2837,
+     "correlation": 0.868
     },
     "Kuhu and Silero": {
-     "n": 66,
-     "bias": 0.0755,
-     "median": 0.0753,
-     "p95": 0.3846,
-     "correlation": 0.691
+     "n": 67,
+     "bias": 0.0731,
+     "median": 0.076,
+     "p95": 0.3554,
+     "correlation": 0.724
     },
     "Praat and Silero": {
-     "n": 66,
-     "bias": 0.0952,
-     "median": 0.0875,
-     "p95": 0.3904,
-     "correlation": 0.704
+     "n": 67,
+     "bias": 0.1149,
+     "median": 0.094,
+     "p95": 0.4215,
+     "correlation": 0.747
     }
    }
   }
  ],
  "run": {
   "command": "python -m bench.agreement",
-  "at": "2026-12-25T15:48+00:00",
-  "seconds": 32.6,
+  "at": "2026-12-26T17:32+00:00",
+  "seconds": 54.8,
   "python": "3.13.18",
   "packages": {
    "numpy": "2.5.5",

@@ -10,7 +10,7 @@ from pydantic import BaseModel, Field
 
 from .. import acoustics, practice, words
 from ..sarvam import SarvamError
-from .context import Ctx, Id, Overload, Person, Processing, microphone, open_visit, sound, usual
+from .context import Ctx, Id, Overload, Person, Playback, Processing, for_developers, microphone, open_visit, outcome, sound, usual
 
 api = APIRouter(prefix="/api")
 
@@ -80,7 +80,7 @@ def resume(visit_id: Id, person: Person, ctx: Ctx):
 
 @api.post("/visits/{visit_id}/recordings", status_code=201)
 async def record(visit_id: Id, step: str, take: Take, person: Person, request: Request, ctx: Ctx, processing: Processing = "unknown",
-                 device: DeviceName = "", clipped: Overload = 0, interrupted: bool = False):
+                 device: DeviceName = "", clipped: Overload = 0, interrupted: bool = False, since_playback: Playback = None):
     ctx.limit("recording", person["id"], 90, 600)
     visit = open_visit(ctx, visit_id, person)
     item = next((s for s in visit["plan"] if s["id"] == step), None)
@@ -94,11 +94,12 @@ async def record(visit_id: Id, step: str, take: Take, person: Person, request: R
         raise HTTPException(409, "enough_tries")
     wav, samples = await sound(ctx, request)
     length = words.syllables(item["text"], person["lang"]) if item["kind"] == "reading" else 0
-    result = await run_in_threadpool(acoustics.measure, samples, task=item["task"], processing=processing, syllables=length, clipped=clipped, interrupted=interrupted)
+    result = await run_in_threadpool(acoustics.measure, samples, task=item["task"], processing=processing, syllables=length, clipped=clipped, interrupted=interrupted,
+                                     since_playback=since_playback)
     mic = microphone(device, result.quality)
     base = usual(ctx, person, mic)
     met, feedback = (None, "done") if item.get("check") else practice.judge(item["kind"], result.values, base, ctx.limits_of(person), item)
-    if "no_speech" in result.problems or "very_noisy" in result.problems:
+    if result.empty and result.problems:
         met, feedback = None, "again"
 
     heard = None
@@ -115,7 +116,7 @@ async def record(visit_id: Id, step: str, take: Take, person: Person, request: R
 
     def answer(recording: int) -> dict[str, Any]:
         return {
-            "id": recording, "values": result.values, "problems": result.problems, "met": met, "feedback": feedback,
+            "id": recording, "values": result.values, "met": met, "feedback": feedback, **outcome(result),
             "above_usual_db": above, "felt_truth": practice.felt_scale(above) if above is not None else None,
             "caught": {"words": heard[0], "of": heard[1]} if heard else None, "usual": usual(ctx, person, mic),
             "more_tries": practice.TRIES_PER_STEP - tried - 1,
@@ -124,7 +125,8 @@ async def record(visit_id: Id, step: str, take: Take, person: Person, request: R
     ctx.store.add_recording(
         visit_id, take=take, step=step, kind=item["kind"], device=mic, measured=result.values, problems=result.problems, met=met,
         caught=heard[0] if heard else None, words=heard[1] if heard else None, answer=answer)
-    return ctx.store.answer_for(visit_id, take)  # read back: the same take may have arrived twice at the same moment
+    # read back: the same take may have arrived twice at the same moment
+    return ctx.store.answer_for(visit_id, take) | for_developers(ctx, result)
 
 
 @api.put("/recordings/{recording_id}/felt", status_code=204)

@@ -110,7 +110,8 @@ def between(rows, measure, task):
 
 
 def main() -> None:
-    names = chosen(sys.argv[1:], tuple(n for n, s in SETS.items() if s.evidence == "patients"))
+    # the Saarbruecken voices say one short sentence each, too little for these questions: they are in bench/alone.py
+    names = chosen(sys.argv[1:], ("mdvr", "italian", "bengali", "torgo"))
     if not names:
         raise SystemExit("No recordings of patients are here. Run: python -m bench.fetch mdvr")
     for name in names:

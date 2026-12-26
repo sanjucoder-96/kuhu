@@ -35,6 +35,34 @@ def test_processed_sound_still_counts_as_practice_but_has_no_loudness(site):
     assert r["values"]["loudness_db"] is None and "processed" in r["problems"] and r["feedback"] == "not_measured"
 
 
+def test_a_missing_number_says_why(site):
+    person = site.join()
+    visit = person.visit()
+    person.check_in(visit)
+    r = person.record(visit, "loudness-1", spoken(), processing="on").json()
+    assert r["measured"] == "some" and r["withheld"] == {"loudness_db": "processed", "balance_db": "processed"}
+    r = person.record(visit, "loudness-1", spoken()).json()
+    assert r["measured"] == "all" and r["withheld"] == {} and r["problems"] == []
+
+
+def test_weak_syllables_are_measured_and_bring_no_warning(site):
+    """The voice of many people with Parkinson's fades within a sentence.  That is theirs, not somebody else's."""
+    person = site.join()
+    visit = person.visit()
+    fading = room(np.r_[quiet(0.7), tone(1.4, 0.1), tone(0.4, 0.01), tone(1.1, 0.1), quiet(0.5), tone(1.2, 0.1), tone(0.5, 0.012), quiet(1)])
+    r = person.record(visit, "reading", fading).json()
+    assert r["problems"] == [] and r["feedback"] == "done" and r["values"]["pauses"] == 1
+
+
+@pytest.mark.parametrize("sound", [room(quiet(3)), room(np.r_[quiet(0.7), tone(0.25), quiet(1)]), spoken(noise=0.05), spoken(level=0.05) + room(np.r_[tone(4.8, 0.02, 230)])])
+def test_a_try_that_gave_no_number_at_all_is_asked_for_again(site, sound):
+    person = site.join()
+    visit = person.visit()
+    person.check_in(visit)
+    r = person.record(visit, "loudness-1", sound).json()
+    assert r["measured"] == "none" and r["feedback"] == "again" and r["met"] is None and r["problems"]
+
+
 def test_comfort_and_daily_limits(site):
     person = site.join()
     start = lambda comfort: person("POST", "/api/visits", json={"comfort": comfort})  # noqa: E731

@@ -5,6 +5,8 @@ import pytest
 
 from app import words
 from app.acoustics import BadRecording, measure, read_wav
+from app.frames import pitch_track, quick_length
+from bench.legacy import acoustics_v03
 from tests.conftest import RATE, quiet, room, spoken, tone, wav
 
 
@@ -61,6 +63,22 @@ def test_pitch(pitch):
     assert speech(spoken(pitch=pitch)).values["pitch_hz"] == pytest.approx(pitch, rel=0.02)
 
 
+@pytest.mark.parametrize("x", [spoken(), spoken(noise=0.02), spoken(0.02) + 0.3 * np.roll(spoken(), 700), room(quiet(2), 0.05), quiet(1), tone(0.05)])
+def test_pitch_is_the_same_as_in_v03_to_the_last_digit(x):
+    """The way through the candidates was written anew, for speed only."""
+    for new, old in zip(pitch_track(x), acoustics_v03.pitch_track(x), strict=True):
+        np.testing.assert_array_equal(new, old)
+
+
+def test_a_quick_length_is_long_enough_and_has_only_small_factors():
+    for count in (*range(1, 3000), 96_037, 163_211, 403_201, 960_001):
+        size = left = quick_length(count)
+        for factor in (2, 3, 5):
+            while left % factor == 0:
+                left //= factor
+        assert left == 1 and count <= size <= 1.25 * count
+
+
 def test_pauses_rate_and_hold():
     v = speech(spoken(), syllables=13).values
     assert v["pauses"] == 1 and v["pause_share"] == pytest.approx(0.5 / 3.1, abs=0.02)
@@ -85,6 +103,15 @@ def test_bad_uploads():
     assert len(read_wav(wav(quiet(1)), max_seconds=2)) == RATE
 
 
+@pytest.mark.parametrize("task", ["hold", "train", "speech"])
+@pytest.mark.parametrize("sound", [lambda s: tone(s, 0.1), lambda s: tone(s, 0.01, 210), lambda s: 0.05 * np.random.default_rng(1).normal(0, 1, int(s * RATE))], ids=["voice", "soft voice", "breath"])
+def test_a_tap_on_done_at_once_is_too_short_and_no_accident(task, sound):
+    for hundredths in range(30, 61, 2):
+        result = measure(room(sound(hundredths / 100)), task=task, processing="off")
+        assert result.problems and all(v is None for v in result.values.values()), hundredths
+        assert hundredths > 40 or {"too_short", "no_speech"} & set(result.problems), hundredths
+
+
 def test_an_iphone_is_scored_only_while_its_room_level_holds_still():
     """Safari cannot say whether gain control is on, so the room is used as the witness."""
     steady = spoken()
@@ -95,10 +122,13 @@ def test_an_iphone_is_scored_only_while_its_room_level_holds_still():
     assert result.values["loudness_db"] is None and "room_changed" in result.problems
 
 
-def test_another_voice_in_the_pause_is_noticed():
-    tv = np.r_[tone(0.7, 0.012, 210), quiet(3.1), tone(1.0, 0.012, 210)]
+@pytest.mark.parametrize(("level", "pitch_given"), [(0.012, True), (0.02, False), (0.03, False)])
+def test_another_voice_before_and_after_is_noticed(level, pitch_given):
+    tv = np.r_[tone(0.7, level, 210), quiet(3.1), tone(1.0, level, 210)]
     result = speech(spoken() + tv)
-    assert "other_voice" in result.problems and result.values["pitch_sd_st"] is None and result.values["pause_share"] is None
+    assert "other_voice" in result.problems and result.values["pause_share"] is None
+    # 18 dB below the voice, and never in its pauses, it cannot have touched the pitch
+    assert result.values["pitch_sd_st"] == (pytest.approx(speech(spoken()).values["pitch_sd_st"], abs=0.05) if pitch_given else None)
 
 
 def test_a_bang_in_a_pause_does_not_hide_the_pause():

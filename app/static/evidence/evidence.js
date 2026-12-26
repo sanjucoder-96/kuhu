@@ -1,9 +1,9 @@
 // Draws the results of bench/ exactly as the scripts wrote them.  No measured number is typed into
-// this page: when a result file is missing its section says so.  Every section stands in the
+// this page: without its result file a section is not there.  Every section stands in the
 // chapter of its kind of proof and carries that kind on its face, so that a picture of one part of
 // this page cannot pass for more than it is.
-import { h } from "../js/dom.js";
-import { koel } from "../js/koel.js";
+import { applyEase } from "../js/api.js";
+import { bar, h, icon, link, photo, pill } from "../js/dom.js";
 import { bars, fixed, lines, more, percent, ranges, shares, sharesKey, table } from "./parts.js";
 
 /* ------------------------------------------------------------------ kinds of proof */
@@ -12,7 +12,7 @@ const KINDS = {
   patients: {
     name: "Patients' voices", title: "Voices of people with a diagnosis",
     asks: "Does it still measure the voices it is meant for?",
-    can: "Whether the ruler works on voices changed by Parkinson's or by a stroke: how often a number can be given, and how often it is wrong.",
+    can: "Whether the ruler works on voices changed by Parkinson's, by a stroke or by a disorder of the voice: how often a number can be given, and how often it is wrong.",
     not: "Anything about treatment. Each person was recorded once, by other researchers, for another purpose. Nobody in these recordings has ever used Kuhu.",
   },
   volunteers: {
@@ -40,37 +40,52 @@ const KINDS = {
     not: "Whether the conversation helps anyone.",
   },
 };
-const kind = (name, extra) => h("span", { class: `kind is-${name}` }, KINDS[name].name, extra ? `, ${extra}` : null);
+KINDS.open = { name: "People practising", asks: "Does practising with Kuhu help anyone?" };
+
+/** A sign for each kind of proof: full for patients' voices, and fainter the further away from them it is. */
+const SIGNS = {
+  patients: [["circle", { r: 8 }]], volunteers: [["circle", { r: 7, class: "ring" }], ["circle", { r: 3.5 }]],
+  synthetic: [["circle", { r: 7, class: "ring" }], ["path", { d: "M-5 5 5-5M-7 0 0-7M0 7 7 0", class: "ring" }]],
+  simulated: [["circle", { r: 7, class: "ring", "stroke-dasharray": "4.4 2.9" }]], service: [["circle", { r: 7, class: "ring" }]], open: [["circle", { r: 7, class: "ring", "stroke-dasharray": "0.1 4.3" }]],
+};
+const sign = (name) => h("svg", { class: `sign is-${name}`, viewBox: "-9 -9 18 18", "aria-hidden": "true" }, SIGNS[name].map(([shape, props]) => h(shape, props)));
+const kind = (name, extra) => h("span", { class: "kind" }, sign(name), h("span", {}, KINDS[name].name, extra ? `, ${extra}` : null));
 
 /** Finding first, then the picture, then what it cannot show and how to run it again. */
 function section(result, title, text, ...body) {
   const how = CHANGED[result.name];
-  return h("section", { class: `finding is-${result.evidence}` }, h("div", { class: "words" }, kind(result.evidence, how), h("h3", { class: "claim" }, title), text.filter(Boolean).map((p) => h("p", {}, p)),
-    h("p", { class: "small soft" }, h("b", {}, "Limits. "), result.limits.join(" ")),
-    result.sets?.length ? h("p", { class: "small soft" }, h("b", {}, "Recordings. "), result.sets.map((s) => `${s.name} (${s.licence})`).join(", ")) : null,
-    h("p", { class: "small soft" }, h("code", {}, result.run.command), ` ${result.run.at.slice(0, 10)}`)),
-  h("div", { class: "proof" }, body));
+  return h("section", { class: "finding", id: result.name }, h("div", { class: "words" }, kind(result.evidence, how), h("h3", { class: "claim" }, title), text.filter(Boolean).map((p) => h("p", {}, p)),
+    h("div", { class: "source" }, h("p", {}, h("b", {}, "Limits. "), result.limits.join(" ")),
+      result.sets?.length ? h("p", {}, h("b", {}, "Recordings. "), result.sets.map((s) => `${s.name} (${s.licence})`).join(", ")) : null,
+      h("p", {}, h("code", {}, result.run.command), ` ${result.run.at.slice(0, 10)}`))),
+  h("details", { class: "behind", open: wide.matches }, h("summary", {}, "See the numbers"), h("div", { class: "proof" }, body)));
 }
+/** On a phone the tables and charts open when they are asked for.  Beside the words there is room for them. */
+const wide = matchMedia("(min-width: 700px)");
+wide.addEventListener("change", () => wide.matches && document.querySelectorAll(".behind").forEach((d) => { d.open = true; }));
 /** What a program did to the recordings, where it did something.  It belongs on the face of the section. */
 const CHANGED = {
+  alone: "and volunteers', some joined by computer", talk: "and others', as recorded",
   "patients-mdvr": "noise added by computer", "patients-bengali": "noise added by computer", "agreement-mdvr": "as recorded", conventional: "and volunteers', altered by computer",
-  overload: "and volunteers', altered by computer", heldout: "as recorded", days: "as recorded", browser: "played through Chrome", noise: "noise added by computer", distance: "in simulated rooms",
+  overload: "and volunteers', altered by computer", heldout: "as recorded", days: "as recorded", browser: "played through Chrome", noise: "noise added by computer", voices: "altered and mixed by computer", distance: "in simulated rooms",
   devices: "altered by computer", "agreement-fleurs": "as recorded",
 };
 
-/* ------------------------------------------------------------------ the bridge */
+/* --------------------------------------------------------------- the far shore */
 
-const ARCH = "M0 0H100V44H93C93 22 74 13 50 13S7 22 7 44H0Z";
-/** How far the proof reaches towards the only thing that matters in the end. */
-function bridge(found) {
-  const count = (name) => Object.values(found).filter((r) => r.evidence === name).length;
-  const spans = ["simulated", "synthetic", "volunteers", "patients"].map((name) => ({ name, title: KINDS[name].name, asks: KINDS[name].asks, n: count(name) })).filter((s) => s.n);
-  return h("nav", { class: "bridge", "aria-label": "Kinds of proof" }, h("ol", {},
-    spans.map((s, i) => h("li", { class: `span is-${s.name}` }, i === spans.length - 1 ? h("span", { class: "bird", "aria-hidden": "true" }, koel("rest").node) : null,
-      h("svg", { viewBox: "0 0 100 44", preserveAspectRatio: "none", "aria-hidden": "true" }, h("path", { d: ARCH })),
-      h("a", { href: `#${s.name}` }, s.title), h("span", { class: "small" }, s.asks), h("b", { class: "small" }, `${s.n} ${s.n === 1 ? "test" : "tests"}`))),
-    h("li", { class: "span is-open" }, h("svg", { viewBox: "0 0 100 44", preserveAspectRatio: "none", "aria-hidden": "true" }, h("path", { d: ARCH })),
-      h("a", { href: "#people" }, "People practising"), h("span", { class: "small" }, "Does practice with Kuhu help anyone?"), h("b", { class: "small" }, "Not built. No test yet"))));
+const tests = (n) => `${n} ${n === 1 ? "test" : "tests"}`;
+/** The question that matters stands on the other side of the water. */
+const shore = (all) => h("div", { class: "shore" }, h("div", { class: "water" }, h("div", { class: "lake" }, photo("shore", { wide: true, eager: true }))),
+  h("div", { class: "lake" }, h("p", { class: "far" }, h("b", {}, "Does practising with it help anyone?"), " Not tested yet."),
+    all ? h("p", { class: "near" }, h("b", {}, tests(all)), " of how it measures, all on this side of the water.") : null));
+
+/** Every finding in a line, by kind of proof, nearest to a patient first. */
+function overview(chapters, all) {
+  const row = (name, asks, count) => [sign(name), h("b", {}, KINDS[name].name), h("span", { class: "asks" }, asks), h("span", { class: "count" }, count)];
+  return h("section", { class: "overview", "aria-labelledby": "overview" }, h("header", {}, h("h2", { id: "overview" }, `What ${all} tests found`), h("p", {}, "Open a kind of proof to see its findings. The further down, the further away from a person with a speech difficulty.")),
+    h("div", { class: "folds" }, h("a", { class: "row", href: "#people" }, row("open", KINDS.open.asks, "No test yet"), icon("more")),
+      chapters.map(({ name, sections }, i) => h("details", { open: i === 0 }, h("summary", { class: "row" }, row(name, KINDS[name].asks, tests(sections.length)), icon("more")),
+        h("ul", { class: "claims" }, sections.map((s) => h("li", {}, h("a", { href: `#${s.id}` }, s.querySelector(".claim").textContent))))))));
 }
 
 const NEEDED = [
@@ -83,16 +98,16 @@ const NEEDED = [
   ["The Hindi and Telugu words sound natural and kind", "Native speakers. The sheets for them are ready"],
 ];
 function people() {
-  return h("section", { class: "chapter is-open", id: "people" }, h("header", {}, h("span", { class: "kind is-open" }, "Not validated"), h("h2", {}, "People practising: nothing is shown yet"),
+  return h("section", { class: "chapter", id: "people" }, h("header", {}, h("div", {}, kind("open", "not validated"), h("h2", {}, "Nothing is shown yet")),
     h("p", {}, "These are the claims that matter most, and there is no evidence for any of them. Nothing further down this page fills the gap, however good it looks.")),
-  h("ul", { class: "entries two" }, NEEDED.map(([claim, takes]) => h("li", {}, h("p", { class: "what" }, claim), h("p", {}, h("span", { class: "small soft" }, "It would take: "), takes)))));
+  h("ul", { class: "entries two" }, NEEDED.map(([claim, takes]) => h("li", {}, h("p", { class: "what" }, claim), h("p", {}, h("span", { class: "soft" }, "It would take: "), takes)))));
 }
 
 /* ------------------------------------------------------------------ what went against us */
 
 function against(found) {
-  const { heldout, conventional, change, devices, noise } = found, rows = [];
-  const say = (r, what, number, extra) => rows.push(h("li", {}, h("p", { class: "what" }, what), h("b", {}, number), kind(r.evidence, extra)));
+  const { heldout, conventional, change, devices, noise, voices } = found, rows = [];
+  const say = (r, what, number, extra) => rows.push(h("li", {}, h("b", { class: "number" }, number), h("p", { class: "what" }, what), kind(r.evidence, extra)));
   if (heldout) {
     const five = heldout.rows.find((r) => r.series.startsWith("5 dB")), [now, old] = ["Kuhu v0.3", "Kuhu v0.2"].map((n) => five.rules[n]);
     say(heldout, "The stricter rule misses real changes that the old one found. A step of 5 dB was noticed within one short session in fewer people.", `${now.called} of ${five.people}, was ${old.called}`);
@@ -104,6 +119,12 @@ function against(found) {
     if (talk.length) say(conventional, "With neighbours talking softly in the background, the simple average is steadier than Kuhu.", `${fixed(of("Plain RMS"), 2)} dB against ${fixed(of("Kuhu"), 2)} dB`, "and volunteers'");
   }
   if (noise) say(noise, "In deliberately noisy recordings Kuhu often gives no number at all, and pauses are still wrong without a warning too often.", `${percent(noise.overall.new.pause_share.refused)} refused, ${percent(noise.overall.new.pause_share.wrong_unwarned)} wrong`);
+  if (noise?.overall["v0.3"]) {
+    const now = noise.overall.new, was = noise.overall["v0.3"];
+    const worse = [["loudness", "loudness"], ["pitch_spread", "melody"], ["pause_share", "pauses"]].filter(([key]) => now[key].wrong_unwarned > was[key].wrong_unwarned);
+    if (worse.length) say(noise, "In noise Kuhu now measures what version 0.3 refused as another voice, and some of that is wrong without a warning. It was the one goal of that change that was missed.", worse.map(([key, name], i) => [i ? h("br") : null, `${name} ${percent(now[key].wrong_unwarned, 1)}, was ${percent(was[key].wrong_unwarned, 1)}`]));
+  }
+  if (voices) say(voices, "With a second voice in the room the pauses are still often wrong without a warning, most of all when that voice is as low as the person's own and speaks only while they pause.", `${percent(voices.overall["a second person"].after.pause_share.wrong_unwarned)} wrong`);
   if (change) {
     const phone = change.traps.find((t) => t.trap.startsWith("phone moved")), all = change.any_of_seven["carry0.6"];
     if (phone) say(change, "Someone who starts holding the phone 10 cm closer is told that their loudness changed. Only a note about effort warns them.", percent(phone.false_change["Kuhu v0.3"]));
@@ -119,14 +140,15 @@ function against(found) {
 /* ------------------------------------------------------------------ volunteers */
 
 const NEW = "Kuhu v0.3", OLD = "Kuhu v0.2", TTEST = "t-test at every visit";
-const RULES = { [NEW]: "Kuhu, this version", [OLD]: "Kuhu, version before", [TTEST]: "t-test at each visit", "Mann-Whitney at every visit": "Mann-Whitney test", "Trend line at every visit": "Trend line", CUSUM: "CUSUM chart", "Reliable change index": "Reliable change index", "3 SD off the usual": "Beyond 3 SD", "2 dB off the usual": "More than 2 dB off" };
+const LOOKS = { [NEW]: "one", [OLD]: "three", [TTEST]: "two" }; // the same colour for the same rule everywhere
+const RULES = { [NEW]: "Kuhu, this version", [OLD]: "Kuhu, version 0.2", [TTEST]: "t-test at each visit", "Mann-Whitney at every visit": "Mann-Whitney test", "Trend line at every visit": "Trend line", CUSUM: "CUSUM chart", "Reliable change index": "Reliable change index", "3 SD off the usual": "Beyond 3 SD", "2 dB off the usual": "More than 2 dB off" };
 
 function heldout(r) {
   const at = (start) => r.rows.find((row) => row.series.startsWith(start)), none = at("nothing"), loud = at("normal to loud"), five = at("5 dB"), three = at("3 dB");
   const plot = (row) => ranges(Object.entries(RULES).map(([key, name]) => [name, row.rules[key], key === NEW]), row.people, row.series);
   const shift = none.calibrated_shift_between_sessions_db;
   return section(r, `On ${none.people} new speakers it raised ${none.called} false alarms, where a t-test raised ${none.rules[TTEST].called}`, [
-    "The questions, the numbers that would count as success and the method were written down before these voices were opened. Nothing was adjusted afterwards.",
+    "The questions, the numbers that would count as success and the method were written down before these voices were opened, and the rule has not been touched since. The check for other voices was later rebuilt, partly on these recordings, so the figures here come from repeating the test with the measuring as it is now.",
     `Nothing changed on purpose between two sessions, and Kuhu called a change in ${none.called} of ${none.people} people (95% interval ${percent(none.interval_95[0], 1)} to ${percent(none.interval_95[1], 1)}). A calibrated meter shows that both had really shifted, by ${shift.people_called.map((v) => fixed(Math.abs(v))).join(" and ")} dB.`,
     `When the speakers were asked to read louder it noticed ${loud.called} of ${loud.people}. The price of caution is in the third picture: a step of 5 dB, made by computer, was noticed in ${five.called} of ${five.people}, and one of 3 dB in ${three.called}, before the session ran out. The other rules notice nearly all, and also what is not there.`],
   h("h4", {}, "Nothing changed: who was told that it did?"), h("p", { class: "small soft" }, "Fewer is better. Dot: this test. Line: 95% interval."), plot(none),
@@ -149,13 +171,40 @@ function days(r) {
 function noise(r) {
   const names = { loudness: "Loudness", pause_share: "Pauses", pitch_spread: "Melody" };
   const rows = (which) => Object.entries(names).map(([key, name]) => { const o = r.overall[which][key]; return shares(name, [["right", o.right, "main"], ["refused", o.refused, "quiet"], ["wrong without a warning", o.wrong_unwarned, "wrong"]]); });
-  const was = r.overall.old, now = r.overall.new;
+  const was = r.overall.old, before = r.overall["v0.3"], now = r.overall.new;
   return section(r, "In noise it would rather say nothing than be wrong", [
     `Real noises were added to real voices at four strengths, and the true change was known. A wrong number shown without any warning is the worst result. For loudness that happened in ${percent(now.loudness.wrong_unwarned, 1)} of the recordings, down from ${percent(was.loudness.wrong_unwarned, 1)} in the first version; for pauses in ${percent(now.pause_share.wrong_unwarned, 1)}, down from ${percent(was.pause_share.wrong_unwarned, 1)}.`,
-    `The price is refusing: ${percent(now.loudness.refused)} of loudness numbers and ${percent(now.pause_share.refused)} of pause numbers in this deliberately noisy set. Neighbours talking and a television are still the hardest.`],
-  sharesKey(), h("h4", {}, "This version"), rows("new"), h("h4", {}, "First version"), rows("old"),
+    `The price is refusing: ${percent(now.loudness.refused)} of loudness numbers and ${percent(now.pause_share.refused)} of pause numbers in this deliberately noisy set. Neighbours talking and a television are still the hardest.`,
+    before ? `Version 0.3 was wrong without a warning in ${percent(before.loudness.wrong_unwarned, 1)} for loudness, ${percent(before.pause_share.wrong_unwarned, 1)} for pauses and ${percent(before.pitch_spread.wrong_unwarned, 1)} for melody.${["loudness", "pitch_spread"].every((m) => now[m].wrong_unwarned > before[m].wrong_unwarned) ? " So loudness and melody have become slightly worse, because Kuhu now measures what it used to refuse as another voice." : ""}` : null],
+  sharesKey(), h("h4", {}, "This version"), rows("new"), before ? [h("h4", {}, "Version 0.3"), rows("v0.3")] : null, h("h4", {}, "First version"), rows("old"),
   more("Every noise and strength", table(["Noise", "Voice above noise", "Loudness wrong / refused", "Pauses wrong / refused", "Melody wrong / refused"], r.rows.map((row) => [row.noise, `${row.speech_above_noise_db} dB`,
     ...["loudness", "pause_share", "pitch_spread"].map((m) => `${percent(row[m].wrong_unwarned)} / ${percent(row[m].refused)}`)]), "Share of wrong and refused numbers for every noise")));
+}
+
+const ALONE = { "as recorded": "As recorded", "weak syllables": "Weak syllables", "voice dies away": "The last sound dies away", "weak syllables, dies away": "Both", "some phrases softer": "Some phrases softer", "some phrases softer and lower": "Some phrases softer and lower" };
+const VERSIONS = { before: "version\u00a00.3", after: "now" };
+const SECOND = { television: "Television", "a remark in a pause": "A remark in a pause", "a remark after the end": "A remark after the end", "the app's own voice": "Kuhu's own voice" };
+
+/** Before is version 0.3, whose measuring is kept in bench/legacy; now is what the app does. */
+function voices(r) {
+  const alone = r.rows.filter((w) => ALONE[w.kind]), second = r.rows.filter((w) => w.kind.startsWith("a remark") || w.kind === "television");
+  const of = (some, version, what) => some.reduce((n, w) => n + w[version][what], 0) / some.reduce((n, w) => n + w.n, 0);
+  const claimed = (some, version, digits = 0) => percent(of(some, version, "another_voice_claimed"), digits);
+  const part = (some, version, key) => { const asked = some.map((w) => w[version].pause_share).filter(Boolean); return asked.reduce((n, m) => n + m[key] * m.n, 0) / asked.reduce((n, m) => n + m.n, 0); };
+  const wrong = (group) => ["after", "before"].map((v) => percent(r.overall[group][v].pause_share.wrong_unwarned));
+  const [weak, weakWas] = wrong("one person, strength changed"), [two, twoWas] = wrong("a second person"), [own, ownWas] = wrong("the app's own voice");
+  const pauses = (name, some) => ["before", "after"].map((v) => shares(`${name}, ${VERSIONS[v]}`, [["right", part(some, v, "right"), "main"], ["refused", part(some, v, "refused"), "quiet"], ["wrong without a warning", part(some, v, "wrong_unwarned"), "wrong"]]));
+  const name = (w) => `${ALONE[w.kind] ?? SECOND[w.kind]}${w.below_the_voice_db ? `, ${w.below_the_voice_db} dB weaker` : ""}`;
+  const both = (w, v, m) => (w[v][m] ? `${percent(w[v][m].wrong_unwarned)} / ${percent(w[v][m].refused)}` : "truth unknown");
+  return section(r, `One person was taken for two in ${claimed(alone, "before")} of recordings. Now it is ${claimed(alone, "after", 1)}`, [
+    `A voice with Parkinson's can lose its strength in the middle of a sentence and come back. Version 0.3 took such quiet syllables for somebody else. The weakest of them can still pass for silence: where a computer had changed the strength of one voice, the pauses were wrong without a warning in ${weak}, against ${weakWas} with version 0.3.`,
+    `With a real second voice, a television or a remark, the pauses were wrong without a warning in ${two} of recordings, against ${twoWas}. That is still far too many. Kuhu knows nobody's voice, so a remark that is as low as the person's own counts as theirs. Where Kuhu cannot tell, it says so, and holds back only the numbers that depend on it.`,
+    `Kuhu's own voice, still dying away when listening began, made the pauses wrong in ${ownWas}, and now in ${own}.`],
+  h("h4", {}, "One person alone: who was told of another voice?"), h("p", { class: "small soft" }, "Fewer is better. Dot: this test. Line: 95% interval."),
+  ranges(alone.flatMap((w) => ["before", "after"].map((v) => [`${ALONE[w.kind]}, ${VERSIONS[v]}`, { called: w[v].another_voice_claimed, share: w[v].another_voice_claimed / w.n, interval_95: w[v].claimed_interval_95 }, v === "after"])), alone[0].n, "told of another voice"),
+  h("h4", {}, "A second voice: what became of the pause numbers"), sharesKey(), pauses("Television", second.filter((w) => w.kind === "television")), pauses("A remark", second.filter((w) => w.kind !== "television")),
+  more("Another voice, claimed or in doubt", table(["What was heard", "Claimed, version 0.3", "Claimed, now", "In doubt, now"], r.rows.map((w) => [name(w), ...["before", "after"].map((v) => `${w[v].another_voice_claimed} of ${w.n}`), `${w.after.called_unclear} of ${w.n}`]), "Another voice claimed or in doubt")),
+  more("Numbers wrong without a warning, and numbers refused", table(["What was heard", ...["Pauses", "Melody", "Loudness"].flatMap((m) => [`${m}, version 0.3`, `${m}, now`])], r.rows.map((w) => [name(w), ...["pause_share", "pitch_sd_st", "loudness_db"].flatMap((m) => [both(w, "before", m), both(w, "after", m)])]), "Share of wrong and refused numbers with one and two voices")));
 }
 
 function browser(r) {
@@ -166,7 +215,7 @@ function browser(r) {
     `When the browser says it changes the sound, Kuhu gives no loudness number: ${r.table.reduce((n, t) => n + t.loudness_refused, 0)} of ${r.table.reduce((n, t) => n + (t.loudness_refused ? t.n : 0), 0)} such recordings were refused. And because a browser can be wrong about itself, a page lets the phone listen to its own loudspeaker.`],
   h("h4", {}, `How much of an ${kuhu.played_step_db} dB change came through`), bars(r.table.map((t) => [short[t.way] ?? t.way, t.measured_step_db, t.browser_says.includes("on") ? "wrong" : "main"]), 20, " dB", { mark: kuhu.played_step_db }),
   r.self_check.length ? [h("h4", {}, "The phone check, on a virtual phone"), table(["Phone", "Played", "Heard", "What the page said"], r.self_check.map((c) => [c.phone, `${c.played_db} dB`, c.heard ?? "none", c.verdict]), "The phone check on honest and dishonest browsers"),
-    h("p", { class: "small" }, h("a", { href: "/check/" }, "Check this phone"))] : null);
+    h("p", {}, h("a", { href: "/check/" }, "Check this phone"))] : null);
 }
 
 function distance(r) {
@@ -174,7 +223,7 @@ function distance(r) {
   return section(r, "Moving the phone looks like a stronger voice, so distance is watched", [
     `Bringing the phone from 30 cm to ${near.distance_m * 100} cm adds ${fixed(near.loudness_db.mean)} dB although the voice is the same. That could pass for progress.`,
     "A truly stronger voice also gets brighter, and a nearer one does not. When loudness rises without that change in balance, Kuhu says that the cause is unclear instead of calling it progress. Melody and pauses hardly move with distance."],
-  lines([{ name: "What Kuhu hears", points: withUsual(points((d) => d.loudness_db.mean)) }, { name: "Open air, by physics", points: withUsual(points((d) => d.expected_loudness_db)) }], { x: Math.log, xs: [0.15, 0.2, 0.3, 0.5, 1], ys: [-12, -6, 0, 6], xName: "Distance from mouth to phone", yName: "Change in loudness against 30 cm", label: "Loudness falls as the phone moves away", xTick: (v) => `${Math.round(v * 100)} cm`, yTick: (v) => `${v > 0 ? "+" : ""}${Number(v.toFixed(1))} dB` }));
+  lines([{ name: "What Kuhu hears", look: "one", points: withUsual(points((d) => d.loudness_db.mean)) }, { name: "Open air, by physics", look: "reference", points: withUsual(points((d) => d.expected_loudness_db)) }], { x: Math.log, xs: [0.15, 0.2, 0.3, 0.5, 1], ys: [-12, -6, 0, 6], xName: "Distance from mouth to phone", yName: "Change in loudness against 30 cm", label: "Loudness falls as the phone moves away", xTick: (v) => `${Math.round(v * 100)} cm`, yTick: (v) => `${v > 0 ? "+" : ""}${Number(v.toFixed(1))} dB` }));
 }
 
 function devices(r) {
@@ -206,7 +255,7 @@ function agreement(r) {
     h("p", { class: "small" }, `A number was given for loudness in ${percent(g.answered.loudness_db)}, melody in ${percent(g.answered.pitch_sd_st)} and pauses in ${percent(g.answered.pause_share)} of the recordings.`)]));
 }
 
-const REASONS = { sudden_noise: "a sudden noise", noisy: "background noise", very_noisy: "loud background noise", other_voice: "another voice", clipped: "an overloaded microphone", no_speech: "too little speech", room_changed: "a changing room" };
+const REASONS = { unclear_voice: "a quiet voice that may have been the person's own", other_voice: "a voice that sounded like another speaker", sudden_noise: "a sudden noise", noisy: "background noise", very_noisy: "loud background noise", clipped: "an overloaded microphone", no_speech: "too little speech", too_short: "too little voice to measure", room_changed: "a changing room" };
 const TITLES = { "patients-mdvr": "Parkinson's voices on a phone can be measured", "patients-bengali": "Bengali voices after a stroke: the nearest open recordings to India" };
 
 function patients(r) {
@@ -251,9 +300,9 @@ function overload(r) {
 function change(r) {
   const row = (start) => r.rows.find((w) => w.shape.startsWith(start) && w.sd_db === 2), alike = [[0, row("Bell")], [0.3, row("Days resemble the day before (0.3)")], [0.6, row("Days resemble the day before (0.6)")], [0.7, row("Days resemble the day before (0.7)")]];
   const find = (sd, step) => r.found.find((f) => f.sd_db === sd && f.true_change_db === step).found, days = ["5", "7", "10", "14", "21", "24"], three = [NEW, OLD, TTEST];
-  const spans = (of, xs) => three.map((n) => ({ name: RULES[n], points: xs.map((x) => of(n, x)) }));
+  const spans = (of, xs) => three.map((n) => ({ name: RULES[n], look: LOOKS[n], points: xs.map((x) => of(n, x)) }));
   return section(r, "“Clearly higher” has to be earned, even when days resemble each other", [
-    `A good day is often followed by another good day. The rule of the version before did not know that, and with strongly alike days it announced a change that was not there to ${percent(alike[2][1].false_change[OLD])} of simulated people within a month. Now it is ${percent(alike[2][1].false_change[NEW])}. A t-test repeated at each visit reaches ${percent(alike[2][1].false_change[TTEST])}.`,
+    `A good day is often followed by another good day. The rule of version 0.2 did not know that, and with strongly alike days it announced a change that was not there to ${percent(alike[2][1].false_change[OLD])} of simulated people within a month. Now it is ${percent(alike[2][1].false_change[NEW])}. A t-test repeated at each visit reaches ${percent(alike[2][1].false_change[TTEST])}.`,
     `The price is time. A true step of 5 dB, with 2 dB of ordinary variation, is noticed in ${percent(find(2, 5)[NEW]["10"])} of people after 10 more check-ins and in ${percent(find(2, 5)[NEW]["21"])} after 21. A step of 3 dB takes longer than a month for most.`],
   h("h4", {}, "Told of a change that is not there, within a month"),
   lines(spans((n, [x, w]) => [x, w.false_change[n]], alike), { xs: [0, 0.3, 0.6, 0.7], ys: [0, 0.2, 0.4, 0.6, 0.8], xName: "How much a day resembles the day before (correlation)", yName: "Share of people. Lower is better", label: "False changes against the resemblance between days for three rules", yTick: (v) => percent(v) }),
@@ -274,7 +323,7 @@ function conversation(r) {
   return section(r, "It waits for this person, and thinks while it waits", [
     `Someone whose longest pauses last ${slow} s would be cut off in ${percent(at("1.5 s", slow).cut_off)} of their turns by a fixed wait of 1.5 s, and in ${percent(at(mine, slow).cut_off)} by Kuhu, which learns the wait from their own reading.`,
     `A longer wait would make the answer slow. So during the pause Kuhu already sends what it has, and drops the answer if the person goes on. With assumed service times that shortens the silence before an answer from ${silence(false)} s to ${silence(true)} s.`],
-  lines([mine, ...rules.filter((n) => n !== mine).reverse()].map((name) => ({ name: name === mine ? "Kuhu, learnt from the person" : `Fixed ${name}`, points: r.cut_offs.filter((c) => c.rule === name).map((c) => [c.longest_pause_s, c.cut_off]) })),
+  lines([mine, ...rules.filter((n) => n !== mine).reverse()].map((name, i) => ({ name: name === mine ? "Kuhu, learnt from the person" : `Fixed ${name}`, look: ["one", "two", "three", "four"][i], points: r.cut_offs.filter((c) => c.rule === name).map((c) => [c.longest_pause_s, c.cut_off]) })),
     { xs: [0.5, 1, 1.5, 2, 2.5], ys: [0, 0.25, 0.5, 0.75, 1], xName: "This person's usual longest pause", yName: "Turns cut off too early", label: "Share of turns cut off for people with longer pauses", xTick: (v) => `${v} s`, yTick: (v) => percent(v) }),
   more("Silence before an answer", table(["Service", "Wait at the end", "Thinking after", "Thinking ahead"], [...new Set(r.rows.map((w) => `${w.service}|${w.pause_before_the_turn_ends_s}`))].map((key) => { const [service, wait] = key.split("|"); const some = r.rows.filter((w) => w.service === service && String(w.pause_before_the_turn_ends_s) === wait); return [service, `${wait} s`, ...[false, true].map((a) => `${some.find((w) => w.ahead === a).silence_median_s} s`)]; }), "Silence before an answer")));
 }
@@ -292,35 +341,85 @@ function sarvam(r) {
     r.rows.map((w) => [{ en: "English", hi: "Hindi", te: "Telugu" }[w.lang], `${w.listen_s} s`, `${w.think_s} s`, `${w.speak_s} s`, `${w.answer_s} s`, w.words_heard, w.lines_kept]), "Times of the live service"));
 }
 
+const SET = { svd: "Voice clinic", svd2: "Voice clinic", emozionalmente: "Actors at home", emozionalmente2: "Actors at home", subesco: "Bengali actors", hesd: "Older speakers", avid: "Readers", mdvr: "London, phone", bengali: "After a stroke" };
+const GROUP = { control: "healthy", "weak voice": "weak voice", dysarthria: "dysarthria", "voice disorder": "another disorder", parkinson: "Parkinson's" };
+
+/** Only one person speaks, so every warning about another voice is false. */
+function alone(r) {
+  const moving = r.overall["new voices, changing on the way"], single = r.overall["new voices, single sentences"];
+  const lost = (o, v) => o[v].another_voice_claimed + o[v].called_unclear, both = (d, v) => `${lost(d, v)} of ${d.recordings.toLocaleString("en-US")}`;
+  const who = (d) => [SET[d.set], GROUP[d.group]].filter(Boolean).join(", "), rows = (seen) => r.rows.filter((d) => d.alone && d.seen_before === seen).sort((a, b) => (a.what === "one sentence") - (b.what === "one sentence"));
+  const people = (seen, caption) => table(["Voices", "What they did", "Version 0.3", "Now"], rows(seen).map((d) => [who(d), d.what, ...["before", "after"].map((v) => `${d[v].people_who_lost_a_number} of ${d.people}`)]), caption);
+  return section(r, "A weak moment is now hardly ever taken for somebody else", [
+    `Only one person speaks in these recordings, so every warning about another voice is false and every number lost to it is lost for nothing. Where the voice changed on the way, that happened in ${both(moving, "before")} recordings with version 0.3, and in ${both(moving, "after")} now.`,
+    `In single sentences it was rare and still is: ${both(single, "before")} with version 0.3, ${both(single, "after")} now.`,
+    "A first replacement failed the same kind of test and was thrown away. The rule shown here, its goals and the voices were written down before any of these voices was opened."],
+  h("h4", {}, "Who lost a number because their own voice was taken for somebody else's?"), h("p", { class: "small soft" }, "People whose voice changes on the way: vowels in a row at the clinic, sentences in five moods in a row for the others. Fewer is better. Dot: this test. Line: 95% interval."),
+  ranges(rows(false).filter((d) => d.what !== "one sentence").flatMap((d) => ["before", "after"].map((v) => [`${who(d)}, ${VERSIONS[v]}`, { called: d[v].people_who_lost_a_number, share: d[v].people_who_lost_a_number / d.people, interval_95: d[v].lost_interval_95, of: d.people }, v === "after"])), null, "lost a number"),
+  more("Every group, with single sentences", people(false, "People who lost a number to a false warning")),
+  more("The voices that the rule was made on", people(true, "The same on voices used to choose the rule"), h("p", { class: "small" }, "These are no test. They are shown because the first replacement failed on them.")));
+}
+
+/** How often the partner would say "Sorry, I couldn't hear you" to somebody who could be heard. */
+function talk(r) {
+  const held = r.rows.filter((d) => d.held_out), sum = (get) => held.reduce((n, d) => n + get(d), 0), who = (d) => (d.group === "parkinson" ? "With Parkinson's" : "Without Parkinson's");
+  return section(r, "The partner now rarely asks people to repeat what it could hear", [
+    `${sum((d) => d.people)} people with and without Parkinson's talked freely on a phone, and each piece was taken for one turn of a conversation. None of the pieces is silent, so every “Sorry, I couldn't hear you” is one too many. Version 0.3 would have said it in ${sum((d) => d.before.asked_again)} of ${sum((d) => d.turns)} turns; now it is ${sum((d) => d.after.asked_again)}.`,
+    "It used to ask whenever a turn was not stronger than the person's usual reading. Now it asks only when there was next to no sound, or when the voice was clearly below their usual, and never because of a doubt about the measuring."],
+  h("h4", {}, "Turns that people would have had to repeat"), h("p", { class: "small soft" }, "Only voices that were never used to choose the rule. Fewer is better."),
+  bars(held.flatMap((d) => ["before", "after"].map((v) => [`${who(d)}, ${VERSIONS[v]}`, (100 * d[v].asked_again) / d.turns, v === "after" ? "main" : "quiet"])), 100, "%", { digits: 0 }),
+  more("In numbers, and for the voices the rule was made on", table(["Who", "Turns", "Version 0.3", "Now"], r.rows.map((d) => [`${who(d)}, ${d.held_out ? "new voices" : "voices the rule was made on"}`, String(d.turns), String(d.before.asked_again), String(d.after.asked_again)]), "Turns that would have to be repeated")));
+}
+
 /* -------------------------------------------------------------------------- page */
 
 // nearest to a patient first
 const CHAPTERS = [
-  ["patients", [["patients-mdvr", patients], ["patients-bengali", patients], ["conventional", conventional], ["agreement-mdvr", agreement], ["overload", overload]]],
-  ["volunteers", [["heldout", heldout], ["browser", browser], ["noise", noise], ["days", days], ["distance", distance], ["devices", devices], ["agreement-fleurs", agreement]]],
+  ["patients", [["patients-mdvr", patients], ["patients-bengali", patients], ["alone", alone], ["talk", talk], ["conventional", conventional], ["agreement-mdvr", agreement], ["overload", overload]]],
+  ["volunteers", [["heldout", heldout], ["voices", voices], ["browser", browser], ["noise", noise], ["days", days], ["distance", distance], ["devices", devices], ["agreement-fleurs", agreement]]],
   ["synthetic", [["timing", timing]]],
   ["simulated", [["change", change], ["conversation", conversation]]],
   ["service", [["sarvam", sarvam]]],
 ];
 
-const get = (name) => fetch(`results/${name}.json`).then((r) => { if (!r.ok) throw new Error(name); return r.json(); });
-const found = Object.fromEntries((await Promise.all((await get("index")).map((n) => get(n).then((r) => [n, r], () => null)))).filter(Boolean));
-
-function chapter([name, sections]) {
-  const here = sections.filter(([n]) => found[n]), k = KINDS[name];
-  if (!here.length) return null;
-  return h("section", { class: `chapter is-${name}`, id: name }, h("header", {}, h("h2", {}, k.title), h("dl", {}, h("div", {}, h("dt", {}, "Can show"), h("dd", {}, k.can)), h("div", {}, h("dt", {}, "Cannot show"), h("dd", {}, k.not)))),
-    here.map(([n, draw]) => draw(found[n])));
+function chapter({ name, sections }) {
+  const k = KINDS[name];
+  return h("section", { class: "chapter", id: name }, h("header", {}, h("div", {}, h("h2", {}, k.title)), h("dl", {}, h("div", {}, h("dt", {}, "Can show"), h("dd", {}, k.can)), h("div", {}, h("dt", {}, "Cannot show"), h("dd", {}, k.not)))), sections);
 }
 
-document.getElementById("app").replaceChildren(h("div", { class: "evidence" },
-  h("header", { class: "top" }, h("a", { class: "back", href: "/" }, "Kuhu"), h("h1", {}, "How far the proof reaches"),
-    h("p", { class: "lead" }, "Kuhu's measuring has been tested on made-up sounds, on healthy volunteers and on recordings of people with Parkinson's. Whether practising with it helps anyone has not been tested at all."),
-    h("p", {}, h("a", { href: "/demo/" }, "Try to fool it yourself"))),
-  bridge(found), people(), against(found), CHAPTERS.map(chapter),
-  found.sarvam ? null : h("section", { class: "chapter is-open" }, h("header", {}, h("span", { class: "kind is-open" }, "Not tested"), h("h2", {}, "Real phones, and Sarvam's live service"),
-    h("p", {}, "Neither could be reached from the machine that ran these tests. The phone check runs on any phone, and ", h("code", {}, "scripts/check_sarvam.py"), " times the live service with your own key and adds its result to this page.")), h("p", {}, h("a", { href: "/check/" }, "Check this phone"))),
-  h("section", { class: "chapter" }, h("header", {}, h("h2", {}, "Run it yourself"), h("p", {}, "Every number above comes from a script in the folder bench. The recordings are downloaded from their publishers and are not part of Kuhu. Results that rest on recordings for academic use only are left out of this page.")),
-    h("pre", { tabindex: "0" }, "pip install -r requirements-bench.txt\npython -m bench.fetch fleurs noise mdvr avid ucla bengali\npython -m bench.run_all"))));
+const opening = (words, all) => h("header", { class: "opening" }, bar(["Try to fool it", "/demo/"], ["Practise", "/"]), h("div", { class: "words" }, h("h1", {}, "How far the proof reaches"), words), shore(all));
+
+function page(found) {
+  const chapters = CHAPTERS.map(([name, sections]) => ({ name, sections: sections.filter(([n]) => found[n]).map(([n, draw]) => draw(found[n])) })).filter((c) => c.sections.length);
+  const all = chapters.reduce((n, c) => n + c.sections.length, 0);
+  return [
+    opening(h("p", { class: "lead" }, "Kuhu's measuring has been tested on made-up sounds, on healthy volunteers and on recordings of people with Parkinson's. Whether practising with it helps anyone has not been tested at all."), all),
+    overview(chapters, all), people(), against(found), chapters.map(chapter),
+    found.sarvam ? null : h("section", { class: "chapter" }, h("header", {}, h("div", {}, kind("open", "not tested"), h("h2", {}, "Real phones, and Sarvam's live service")),
+      h("p", {}, "Neither could be reached from the machine that ran these tests. The phone check runs on any phone, and ", h("code", {}, "scripts/check_sarvam.py"), " times the live service with your own key and adds its result to this page."))),
+    h("section", { class: "chapter" }, h("header", {}, h("div", {}, h("h2", {}, "Run it yourself")), h("p", {}, "Every number above comes from a script in the folder bench. The recordings are downloaded from their publishers and are not part of Kuhu. Results that rest on recordings for academic use only are left out of this page.")),
+      h("pre", { tabindex: "0" }, "pip install -r requirements-bench.txt\npython -m bench.fetch fleurs noise mdvr avid ucla bengali svd svd2 emozionalmente emozionalmente2 subesco hesd\npython -m bench.run_all")),
+    h("footer", {}, h("h2", {}, "See for yourself"), h("div", { class: "lines" }, link("ear", "Try to fool it", "/demo/"), link("phone", "Check this phone", "/check/"), link("voice", "Practise", "/"), link("image", "Photographs and licences", "/credits/"))),
+  ];
+}
+
+/** Rather nothing than a part of the results that someone could take for all of them. */
+const dropped = () => opening(h("div", { class: "stack" }, h("p", { class: "lead" }, "The results could not be fetched. The connection may have dropped."), h("div", {}, pill("Try again", () => location.reload(), "main"))), 0);
+
+/** null: this file does not exist.  An answer that never came, or a server in trouble, is an error. */
+async function get(name) {
+  const answer = await fetch(`results/${name}.json`);
+  if (answer.status >= 500) throw new Error(name);
+  return answer.ok ? answer.json() : null;
+}
+async function results() {
+  const names = await get("index");
+  const files = await Promise.all(names.map(get));
+  return Object.fromEntries(names.map((name, i) => [name, files[i]]));
+}
+
+applyEase();
+const found = await results().catch(() => null);
+document.getElementById("app").replaceChildren(h("div", { class: "tale evidence" }, found ? page(found) : dropped()));
 document.documentElement.dataset.ready = "1";
 if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();

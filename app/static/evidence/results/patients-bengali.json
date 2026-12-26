@@ -21,23 +21,24 @@
    "group": "aphasia",
    "speakers": 40,
    "pieces": 202,
-   "voice_above_room_db": 29.1,
+   "voice_above_room_db": 31.0,
    "answered": {
-    "loudness_db": 0.98,
-    "pitch_sd_st": 0.96,
-    "pause_share": 0.629
+    "loudness_db": 0.965,
+    "pitch_sd_st": 0.975,
+    "pause_share": 0.668
    },
    "why_not": {
-    "noisy": 69,
+    "noisy": 64,
     "sudden_noise": 9,
-    "other_voice": 7
+    "other_voice": 2,
+    "unclear_voice": 2
    },
    "known_change": {
     "n": 606,
-    "right": 0.404,
-    "refused": 0.589,
-    "wrong_unwarned": 0.007,
-    "median_error_db": 0.14
+    "right": 0.497,
+    "refused": 0.493,
+    "wrong_unwarned": 0.01,
+    "median_error_db": 0.16
    },
    "within_a_recording": {
     "talk": {
@@ -50,8 +51,8 @@
  ],
  "run": {
   "command": "python -m bench.patients",
-  "at": "2026-12-25T15:46+00:00",
-  "seconds": 22.2,
+  "at": "2026-12-26T16:32+00:00",
+  "seconds": 54.4,
   "python": "3.13.18",
   "packages": {
    "numpy": "2.5.5",

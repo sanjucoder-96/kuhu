@@ -19,7 +19,7 @@
   },
   {
    "name": "MS-SNSD test noises",
-   "licence": "MIT",
+   "licence": "code MIT, noises CC0 and CC BY-SA 3.0",
    "source": "https://github.com/microsoft/MS-SNSD"
   }
  ],
@@ -58,7 +58,7 @@
    "refused": 0.0,
    "median_error_db": 0.36,
    "p95_error_db": 2.78,
-   "wrong_by_more_than_1_5_db": 0.137
+   "wrong_by_more_than_1_5_db": 0.145
   },
   {
    "case": "three more seconds of silence",
@@ -74,7 +74,7 @@
    "tool": "Plain RMS",
    "n": 171,
    "refused": 0.0,
-   "median_error_db": 0.75,
+   "median_error_db": 0.76,
    "p95_error_db": 1.32,
    "wrong_by_more_than_1_5_db": 0.018
   },
@@ -83,7 +83,7 @@
    "tool": "Praat mean intensity",
    "n": 171,
    "refused": 0.0,
-   "median_error_db": 0.75,
+   "median_error_db": 0.76,
    "p95_error_db": 1.33,
    "wrong_by_more_than_1_5_db": 0.018
   },
@@ -94,15 +94,15 @@
    "refused": 0.0,
    "median_error_db": 0.62,
    "p95_error_db": 1.7,
-   "wrong_by_more_than_1_5_db": 0.076
+   "wrong_by_more_than_1_5_db": 0.082
   },
   {
    "case": "a door in a pause",
    "tool": "Kuhu",
    "n": 117,
-   "refused": 0.402,
+   "refused": 0.41,
    "median_error_db": 0.01,
-   "p95_error_db": 0.1,
+   "p95_error_db": 0.09,
    "wrong_by_more_than_1_5_db": 0.0
   },
   {
@@ -110,8 +110,8 @@
    "tool": "Plain RMS",
    "n": 117,
    "refused": 0.0,
-   "median_error_db": 0.57,
-   "p95_error_db": 1.27,
+   "median_error_db": 0.58,
+   "p95_error_db": 1.28,
    "wrong_by_more_than_1_5_db": 0.043
   },
   {
@@ -119,8 +119,8 @@
    "tool": "Praat mean intensity",
    "n": 117,
    "refused": 0.0,
-   "median_error_db": 0.54,
-   "p95_error_db": 1.2,
+   "median_error_db": 0.55,
+   "p95_error_db": 1.21,
    "wrong_by_more_than_1_5_db": 0.026
   },
   {
@@ -137,9 +137,9 @@
    "tool": "Kuhu",
    "n": 171,
    "refused": 0.023,
-   "median_error_db": 0.07,
+   "median_error_db": 0.06,
    "p95_error_db": 0.44,
-   "wrong_by_more_than_1_5_db": 0.0
+   "wrong_by_more_than_1_5_db": 0.006
   },
   {
    "case": "a fan, 20 dB below the voice",
@@ -172,10 +172,10 @@
    "case": "a fan, 12 dB below the voice",
    "tool": "Kuhu",
    "n": 171,
-   "refused": 0.211,
-   "median_error_db": 0.39,
-   "p95_error_db": 0.95,
-   "wrong_by_more_than_1_5_db": 0.029
+   "refused": 0.105,
+   "median_error_db": 0.37,
+   "p95_error_db": 1.04,
+   "wrong_by_more_than_1_5_db": 0.035
   },
   {
    "case": "a fan, 12 dB below the voice",
@@ -183,7 +183,7 @@
    "n": 171,
    "refused": 0.0,
    "median_error_db": 0.44,
-   "p95_error_db": 0.97,
+   "p95_error_db": 0.96,
    "wrong_by_more_than_1_5_db": 0.012
   },
   {
@@ -201,17 +201,17 @@
    "n": 171,
    "refused": 0.0,
    "median_error_db": 0.17,
-   "p95_error_db": 1.14,
+   "p95_error_db": 1.15,
    "wrong_by_more_than_1_5_db": 0.035
   },
   {
    "case": "neighbours, 20 dB below the voice",
    "tool": "Kuhu",
    "n": 171,
-   "refused": 0.041,
-   "median_error_db": 0.11,
-   "p95_error_db": 0.85,
-   "wrong_by_more_than_1_5_db": 0.035
+   "refused": 0.175,
+   "median_error_db": 0.12,
+   "p95_error_db": 0.47,
+   "wrong_by_more_than_1_5_db": 0.018
   },
   {
    "case": "neighbours, 20 dB below the voice",
@@ -243,8 +243,8 @@
  ],
  "run": {
   "command": "python -m bench.conventional",
-  "at": "2026-12-25T15:41+00:00",
-  "seconds": 26.6,
+  "at": "2026-12-26T16:12+00:00",
+  "seconds": 116.5,
   "python": "3.13.18",
   "packages": {
    "numpy": "2.5.5",

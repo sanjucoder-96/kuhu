@@ -162,8 +162,8 @@
  ],
  "run": {
   "command": "python -m bench.timing",
-  "at": "2026-12-25T15:50+00:00",
-  "seconds": 23.9,
+  "at": "2026-12-26T16:08+00:00",
+  "seconds": 79.9,
   "python": "3.13.18",
   "packages": {
    "numpy": "2.5.5",
